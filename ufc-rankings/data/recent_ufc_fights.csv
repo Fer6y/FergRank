@@ -1,4 +1,16 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+58b6dee880eed3f4,Brendan Allen,ba40e07b06503a8c,Christian Leroy Duncan,2026-10-10,W,L,SUB,5,Middleweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,51,106,4,0,2,0
+f00ed05472a7e699,Jai Herbert,1ec908c218b0c556,Matheus Camilo,2026-10-10,W,L,U-DEC,3,Lightweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,54,43,0,2,0,0
+b0959ad762762a12,Loopy Godinez,987a31b24ac333ea,Ketlen Souza,2026-10-10,W,L,U-DEC,3,Women's Strawweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,67,63,2,0,0,0
+37965f5e8d73ed22,Andre Fili,us:eee0ef3e2b14816b,Kai Kamaka III,2026-10-10,W,L,KO/TKO,2,Featherweight,UFC Fight Night: Allen vs. Duncan,ufcstats,1,0,50,33,0,0,0,0
+us:b9124c308671e303,Otari Tanzilovi,d4d40a862922e25b,Malcolm Wellmaker,2026-10-10,W,L,KO/TKO,2,Bantamweight,UFC Fight Night: Allen vs. Duncan,ufcstats,1,1,38,17,2,0,0,0
+98007087a1199703,Julius Walker,cbb08748dd6bbe66,Gerald Meerschaert,2026-10-10,W,L,KO/TKO,2,Light Heavyweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,38,9,3,0,1,0
+505fe82b2d6baf48,Francisco Prado,20fbdf9a7df6c950,Ismael Bonfim,2026-10-10,W,L,KO/TKO,1,Lightweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,25,13,2,0,0,0
+e3116e06ecdcad09,Niko Price,us:9eed2bcc9e0b92af,Leon Shahbazyan,2026-10-10,W,L,KO/TKO,1,Welterweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,41,0,0,0,0,0
+af48657df8015e6d,Brendson Ribeiro,dad9b43cf7480f68,Felipe Franco,2026-10-10,W,L,SUB,1,Light Heavyweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,6,1,0,1,1,0
+36d7983b38d6c225,Allen Frye Jr.,us:e03187ec8b5b6abc,RJ Harris,2026-10-10,W,L,KO/TKO,1,Heavyweight,UFC Fight Night: Allen vs. Duncan,ufcstats,1,0,40,20,0,0,0,0
+17614fce44112efa,Alice Pereira,d2806a494d582f8d,Daria Zhelezniakova,2026-10-10,W,L,KO/TKO,1,Women's Bantamweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,20,6,1,0,0,0
+3c972c6d8123294c,Ernesta Kareckaite,8f8896b8e9a60609,Melissa Gatto,2026-10-10,D,D,M-DEC,3,Women's Flyweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,48,41,0,1,0,2
 a47925a4d8ea3a25,Natalia Silva,58cfe90363989b8f,Wang Cong,2026-10-03,W,L,U-DEC,5,Women's Flyweight,UFC 332: Silva vs. Wang,ufcstats,1,0,109,98,3,0,0,0
 2b3745a0444dcd17,Payton Talbott,087d5e2b3912bfd6,Deiveson Figueiredo,2026-10-03,W,L,KO/TKO,1,Bantamweight,UFC 332: Silva vs. Wang,ufcstats,2,0,25,5,0,0,0,0
 b64c3d4ac407dfce,Esteban Ribovics,70838bdc207b5308,King Green,2026-10-03,W,L,KO/TKO,1,Lightweight,UFC 332: Silva vs. Wang,ufcstats,3,0,35,27,0,0,0,0
