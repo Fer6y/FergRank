@@ -1,34 +1,36 @@
 event_id,event_name,event_date,bout_order,section,is_main_event,weight_class,fighter1_ourId,fighter1_name,fighter1_sherdogId,fighter2_ourId,fighter2_name,fighter2_sherdogId,fetched_at
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,1,main,1,Welterweight,9af1cc34b9b919f0,Joaquin Buckley,,b1cff96c18589464,Mike Malott,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,2,main,0,Women's Flyweight,aaa797b5b8da777b,Erin Blanchfield,,8652f0cd3584afd1,Jasmine Jasudavicius,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,3,main,0,Lightweight,14969e972edf065c,Kyle Nelson,,,Cristian Perez Gonzalez,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,4,main,0,Middleweight,f9f4bfae4f5773bb,Marc-Andre Barriault,,adc254e5ba385928,Kyle Daukaus,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,5,main,0,Bantamweight,,Louis Jourdain,,501823539d83d4eb,Timmy Cuamba,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,6,main,0,Lightweight,968f595eff08ecaa,Mandel Nallo,,01de2cb017a2285d,Nate Landwehr,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,7,prelim,0,Heavyweight,b1ef5cbd50ee7312,Tanner Boser,,460b5fa5b94b70bd,Jhonata Diniz,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,8,prelim,0,Middleweight,3428d93a94413bec,Julien Leblanc,,,Nick Galanti,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,9,prelim,0,Heavyweight,,Javad Mahjoub,,,Joel Faglier,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,10,prelim,0,Women's Flyweight,c9317300533eb973,Katlyn Cerminara,,,Mackenzie Stiller,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,11,prelim,0,Bantamweight,07437ba38048dad7,Chad Anheliger,,af39dff621338816,Steven Koslow,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,12,prelim,0,Women's Bantamweight,d2bf67f8a51c9545,Melissa Croden,,4068eabd52a7fa93,Chelsea Chandler,,2026-10-11
-ufc-fight-night-october-17-2026,UFC Fight Night - Buckley vs. Malott,2026-10-17,13,prelim,0,Bantamweight,,Cody Chovancek,,b93b710e2308d189,SuYoung You,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,1,main,1,Featherweight Title,00ccd78f83230b09,Alexander Volkanovski,,eb764bb66e7f3030,Movsar Evloev,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,2,main,0,Bantamweight Title,e5c5bf33b9961606,Petr Yan,,5ea45965dcdfe486,Merab Dvalishvili,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,3,main,0,Flyweight,10a96d52c89b5469,Lone'er Kavanagh,,fea9efc9272d4900,Ramazan Temirov,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,4,main,0,Heavyweight,65960493f529fc58,Alexander Volkov,,16862aff18bed355,Rizvan Kuniev,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,5,main,0,Featherweight,c91e400809d7f272,Aaron Pico,,6654318100e87744,Losene Keita,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,6,prelim,0,Light Heavyweight,75591a46f79bc859,Azamat Murzakanov,,ae7ec1ba7a87231d,Dominick Reyes,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,7,prelim,0,Light Heavyweight,9dd8a4f62f227cb4,Nikita Krylov,,8d4cda2a290cc491,Abdul Rakhman Yakhyaev,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,8,prelim,0,Middleweight,1be0a07a75aba8b6,Abus Magomedov,,458a79c22325eee8,Cam Rowston,,2026-10-11
-ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,9,prelim,0,Lightweight,4baf4a920856545f,Grant Dawson,,9c6d0c42a7a85b51,Nurullo Aliev,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,1,,1,Lightweight,f91a8fe9ad32751f,Renato Moicano,,23819db9f489592d,Tom Nolan,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,2,,0,Welterweight,139240f3f69c1af6,Randy Brown,,1ca9af9ac078f0ba,Carlos Leal,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,3,,0,Women's Flyweight,,Lucia Szabova,,1a133fa4bd27aca5,Tainara Lisboa,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,4,,0,Women's Bantamweight,d8b0f82a920de5ac,Yana Santos,,a01276e067ddc553,Luana Santos,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,5,,0,Women's Strawweight,57931677b95d6279,Talita Alencar,,904ca6578a6ca8eb,Piera Rodriguez,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,6,,0,Middleweight,28061eae5a6884c3,Nick Klein,,,Joseph Kropschot,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,7,,0,Welterweight,6fb01bd765a34f04,Rodrigo Sezinando,,,Theodor Berggren,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,8,,0,Welterweight,113a883d66bceed8,Jean-Paul Lebosnoyani,,,Farman Hasanov,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,9,,0,Middleweight,938dc74b9de9c415,Azamat Bekoev,,805498e3922258c7,Andre Petroski,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,10,,0,Featherweight,7dbe9bb9a5b973b5,Julian Erosa,,be964441477111de,JeongYeong Lee,,2026-10-11
-ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,11,,0,Featherweight,d04397fab633dfbf,Francis Marshall,,9ffda31f36b02c95,Gaston Bolanos,,2026-10-11
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,1,main,1,Featherweight Title,00ccd78f83230b09,Alexander Volkanovski,,eb764bb66e7f3030,Movsar Evloev,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,2,main,0,Bantamweight Title,e5c5bf33b9961606,Petr Yan,,5ea45965dcdfe486,Merab Dvalishvili,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,3,main,0,Flyweight,10a96d52c89b5469,Lone'er Kavanagh,,fea9efc9272d4900,Ramazan Temirov,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,4,main,0,Heavyweight,65960493f529fc58,Alexander Volkov,,16862aff18bed355,Rizvan Kuniev,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,5,main,0,Featherweight,c91e400809d7f272,Aaron Pico,,6654318100e87744,Losene Keita,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,6,prelim,0,Light Heavyweight,75591a46f79bc859,Azamat Murzakanov,,ae7ec1ba7a87231d,Dominick Reyes,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,7,prelim,0,Light Heavyweight,9dd8a4f62f227cb4,Nikita Krylov,,8d4cda2a290cc491,Abdul Rakhman Yakhyaev,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,8,prelim,0,Middleweight,1be0a07a75aba8b6,Abus Magomedov,,458a79c22325eee8,Cam Rowston,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,9,prelim,0,Lightweight,4baf4a920856545f,Grant Dawson,,9c6d0c42a7a85b51,Nurullo Aliev,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,10,early,0,Bantamweight,a27631e299d32a0d,Colby Thicknesse,,,Asaf Chopurov,,2026-10-18
+ufc-333,UFC 333 - Volkanovski vs. Evloev,2026-10-24,11,early,0,Middleweight,,Abubakar Vagaev,,2a935daad3c30a59,Jacob Malkoun,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,1,main,1,Lightweight,f91a8fe9ad32751f,Renato Moicano,,23819db9f489592d,Tom Nolan,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,2,main,0,Welterweight,139240f3f69c1af6,Randy Brown,,1ca9af9ac078f0ba,Carlos Leal,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,3,main,0,Women's Bantamweight,d8b0f82a920de5ac,Yana Santos,,a01276e067ddc553,Luana Santos,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,4,main,0,Welterweight,113a883d66bceed8,Jean-Paul Lebosnoyani,,,Farman Hasanov,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,5,prelim,0,Featherweight,d04397fab633dfbf,Francis Marshall,,9ffda31f36b02c95,Gaston Bolanos,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,6,prelim,0,Middleweight,938dc74b9de9c415,Azamat Bekoev,,805498e3922258c7,Andre Petroski,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,7,prelim,0,Welterweight,6fb01bd765a34f04,Rodrigo Sezinando,,,Theodor Berggren,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,8,prelim,0,Featherweight,7dbe9bb9a5b973b5,Julian Erosa,,be964441477111de,JeongYeong Lee,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,9,prelim,0,Middleweight,28061eae5a6884c3,Nick Klein,,,Joseph Kropschot,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,10,prelim,0,Women's Strawweight,57931677b95d6279,Talita Alencar,,904ca6578a6ca8eb,Piera Rodriguez,,2026-10-18
+ufc-fight-night-october-31-2026,UFC Fight Night - Moicano vs. Nolan,2026-10-31,11,prelim,0,Women's Flyweight,,Lucia Szabova,,1a133fa4bd27aca5,Tainara Lisboa,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,1,main,1,Welterweight,03b527306e0b57c8,Gabriel Bonfim,,25398aa8ac7d221b,Sean Brady,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,2,main,0,Women's Strawweight,950f97f606ad601f,Tatiana Suarez,,c677e653df81851a,Virna Jandiroba,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,3,main,0,Bantamweight,f27c5b17ac15dad0,Davey Grant,,28922ab0ce7d617b,Elijah Smith,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,4,main,0,Welterweight,55fc81a9753e8a87,Seokhyeon Ko,,93635f958774e503,Wellington Turman,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,5,main,0,Light Heavyweight,9bb21a6ce26860ff,Billy Elekana,,,Lucas Fernando,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,6,main,0,Middleweight,a2abca58544b6a7b,Mantas Kondratavičius,,019629d59f9a2c45,Wes Schultz,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,7,prelim,0,Heavyweight,,Gabriel Lorenco,,184b150c59c5539d,Alvin Hines,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,8,prelim,0,Women's Flyweight,06b4c878c2624c4d,Karine Silva,,99ea8e8d3db8f1a9,Gabriella Fernandes,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,9,prelim,0,Featherweight,2ccab022787c0132,Jose Delano,,,Murtazali Magomedov,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,10,prelim,0,Featherweight,9f4cf806ebcfa00e,Keiichiro Nakamura,,c3fda37faec200fb,Ollie Schmid,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,11,prelim,0,Featherweight,87bd1fc4820e6e6f,Austin Bashi,,3a27b01f0d23a3c9,Lucas Brennan,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,12,prelim,0,Women's Bantamweight,29f2d5ce1eef7082,Priscila Cachoeira,,,Nina Milošević,,2026-10-18
+ufc-fight-night-november-07-2026,UFC Fight Night - Bonfim vs. Brady,2026-11-07,13,prelim,0,Welterweight,4eb7dddb4cd45ec1,Jonny Parsons,,,José Souza,,2026-10-18

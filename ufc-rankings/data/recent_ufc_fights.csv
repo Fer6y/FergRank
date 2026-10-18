@@ -1,4 +1,17 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+b1cff96c18589464,Mike Malott,9af1cc34b9b919f0,Joaquin Buckley,2026-10-17,W,L,KO/TKO,2,Welterweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,37,14,0,0,0,0
+8652f0cd3584afd1,Jasmine Jasudavicius,aaa797b5b8da777b,Erin Blanchfield,2026-10-17,W,L,U-DEC,3,Women's Flyweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,43,62,5,1,3,0
+us:d84033157714ee94,Cristian Perez,14969e972edf065c,Kyle Nelson,2026-10-17,W,L,KO/TKO,1,Lightweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,10,5,0,0,0,0
+f9f4bfae4f5773bb,Marc-Andre Barriault,adc254e5ba385928,Kyle Daukaus,2026-10-17,W,L,KO/TKO,1,Middleweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,32,5,0,1,0,0
+501823539d83d4eb,Timmy Cuamba,us:91cd52cb92dfdd52,Louis Jourdain,2026-10-17,W,L,SUB,2,Bantamweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,22,9,4,0,1,1
+968f595eff08ecaa,Mandel Nallo,01de2cb017a2285d,Nate Landwehr,2026-10-17,W,L,KO/TKO,2,Lightweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,58,13,1,0,1,0
+b1ef5cbd50ee7312,Tanner Boser,460b5fa5b94b70bd,Jhonata Diniz,2026-10-17,W,L,KO/TKO,3,Heavyweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,44,14,3,0,1,0
+us:8988705468d04ef7,Nick Galanti,3428d93a94413bec,Julien Leblanc,2026-10-17,W,L,SUB,1,Middleweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,1,0,2,0,1,0
+us:6188ad39d85a8bf8,Joel Faglier,us:e9f9add1481fc11c,Javad Mahjoub,2026-10-17,W,L,KO/TKO,2,Heavyweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,2,51,60,1,1,0,0
+c9317300533eb973,Katlyn Cerminara,us:55896e25df067f9d,Mackenzie Stiller,2026-10-17,W,L,KO/TKO,1,Women's Flyweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,32,19,0,0,0,0
+af39dff621338816,Steven Koslow,07437ba38048dad7,Chad Anheliger,2026-10-17,W,L,SUB,3,Bantamweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,51,34,4,0,2,0
+4068eabd52a7fa93,Chelsea Chandler,d2bf67f8a51c9545,Melissa Croden,2026-10-17,W,L,SUB,1,Women's Bantamweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,12,11,0,1,1,0
+b93b710e2308d189,SuYoung You,us:3c4320a1b6106611,Cody Chovancek,2026-10-17,W,L,SUB,3,Bantamweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,5,1,6,0,1,0
 58b6dee880eed3f4,Brendan Allen,ba40e07b06503a8c,Christian Leroy Duncan,2026-10-10,W,L,SUB,5,Middleweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,51,106,4,0,2,0
 f00ed05472a7e699,Jai Herbert,1ec908c218b0c556,Matheus Camilo,2026-10-10,W,L,U-DEC,3,Lightweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,54,43,0,2,0,0
 b0959ad762762a12,Loopy Godinez,987a31b24ac333ea,Ketlen Souza,2026-10-10,W,L,U-DEC,3,Women's Strawweight,UFC Fight Night: Allen vs. Duncan,ufcstats,0,0,67,63,2,0,0,0
