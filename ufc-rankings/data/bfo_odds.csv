@@ -1950,7 +1950,7 @@ date,event_slug,fighter1,fighter2,open1,open2,close1,close2,n_books
 2026-09-19,ufc-331-4303,Joo Sang Yoo,Michael Aswell,,,1.5587,2.5000,6
 2026-09-19,ufc-331-4303,Ozzy Diaz,Ryan Gandra,,,4.9750,1.1836,6
 2026-09-19,ufc-331-4303,Brunno Ferreira,Edmen Shahbazyan,,,2.5250,1.5373,6
-2026-09-19,ufc-331-4303,Casey O'Neill,Eduarda Moura,,,1.4168,2.9000,6
+2026-09-19,ufc-331-4303,Casey O&#039;Neill,Eduarda Moura,,,1.4168,2.9000,6
 2026-09-19,ufc-331-4303,Giga Chikadze,Joanderson Brito,,,4.3500,1.2274,6
 2026-09-19,ufc-331-4303,Brian Ortega,Renato Moicano,,,2.5800,1.5236,1
 2026-09-19,ufc-331-4302,Alexandre Pantoja,Joshua van,,,2.2750,1.6369,6
@@ -1963,7 +1963,7 @@ date,event_slug,fighter1,fighter2,open1,open2,close1,close2,n_books
 2026-09-19,ufc-331-4302,Joo Sang Yoo,Michael Aswell,,,1.5587,2.5000,6
 2026-09-19,ufc-331-4302,Ozzy Diaz,Ryan Gandra,,,4.9750,1.1836,6
 2026-09-19,ufc-331-4302,Brunno Ferreira,Edmen Shahbazyan,,,2.5250,1.5373,6
-2026-09-19,ufc-331-4302,Casey O'Neill,Eduarda Moura,,,1.4168,2.9000,6
+2026-09-19,ufc-331-4302,Casey O&#039;Neill,Eduarda Moura,,,1.4168,2.9000,6
 2026-09-19,ufc-331-4302,Giga Chikadze,Joanderson Brito,,,4.3500,1.2274,6
 2026-09-19,ufc-331-4302,Brian Ortega,Renato Moicano,,,2.5800,1.5236,1
 2026-09-26,ufc-vegas-121-4368,Raoni Barcelos,Raul Rosas Jr,,,2.2500,1.6411,6
@@ -2014,3 +2014,23 @@ date,event_slug,fighter1,fighter2,open1,open2,close1,close2,n_books
 2026-10-17,ufc-edmonton-4402,Chad Anheliger,Steven Koslow,,,2.4900,1.5376,6
 2026-10-17,ufc-edmonton-4402,Chelsea Chandler,Melissa Croden,,,3.6500,1.2778,6
 2026-10-17,ufc-edmonton-4402,Cody Chovancek,Suyoung You,,,1.7968,2.0400,6
+2026-10-18,ufc-edmonton-4403,Joaquin Buckley,Mike Malott,,,2.0700,1.7664,6
+2026-10-18,ufc-edmonton-4403,Erin Blanchfield,Jasmine Jasudavicius,,,1.2994,3.5000,6
+2026-10-18,ufc-edmonton-4403,Kyle Daukaus,Marc-Andre Barriault,,,1.4820,2.6650,6
+2026-10-18,ufc-edmonton-4403,Louis Jourdain,Timmy Cuamba,,,1.5869,2.4000,6
+2026-10-18,ufc-edmonton-4403,Mandel Nallo,Nate Landwehr,,,1.3472,3.2750,6
+2026-10-24,ufc-333-4321,Cody Durden,Ode Osbourne,2.0400,1.9259,2.0350,1.7905,5
+2026-10-24,ufc-333-4321,Alexander Volkanovski,Movsar Evloev,2.0000,1.9615,1.8929,1.9091,7
+2026-10-24,ufc-333-4321,Merab Dvalishvili,Petr Yan,2.0000,1.8850,2.3000,1.6173,7
+2026-10-24,ufc-333-4321,Loneer Kavanagh,Ramazan Temirov,2.2700,1.7519,1.8893,1.9346,7
+2026-10-24,ufc-333-4321,Alexander Volkov,Rizvan Kuniev,1.1764,5.5600,1.7204,2.1500,7
+2026-10-24,ufc-333-4321,Aaron Pico,Losene Keita,1.4292,3.0300,1.6712,2.2100,7
+2026-10-24,ufc-333-4321,Azamat Murzakanov,Dominick Reyes,1.7519,2.1700,1.4661,2.7250,7
+2026-10-24,ufc-333-4321,Abdul Rakhman Yakhyaev,Nikita Krylov,1.3891,3.3300,1.1786,4.9000,7
+2026-10-24,ufc-333-4321,Abus Magomedov,Cam Rowston,1.8850,2.0800,1.8264,2.0000,7
+2026-10-24,ufc-333-4321,Grant Dawson,Nurullo Aliev,1.2193,4.0000,1.8678,1.9484,7
+2026-10-24,ufc-333-4321,Asaf Chopurov,Colby Thicknesse,1.8197,2.0800,1.1695,5.2000,7
+2026-10-24,ufc-333-4321,Abubakar Vagaev,Jacob Malkoun,1.5155,2.7800,1.6349,2.2950,7
+2026-10-24,ufc-333-4321,Bolaji Oki,Daniel Santos,2.7000,1.4484,1.9303,1.8903,7
+2026-10-24,ufc-333-4321,Kody Steele,Noah Gugnon,1.7246,2.3300,1.6211,2.3000,7
+2026-10-24,ufc-333-4321,Lasmin Lucindo,Nicolle Caliari,1.2660,4.5500,1.2299,4.2750,7

@@ -1,4 +1,30 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+23819db9f489592d,Tom Nolan,f91a8fe9ad32751f,Renato Moicano,2026-10-31,W,L,KO/TKO,3,Lightweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,1,0,69,9,1,3,0,1
+ef56a8f712d971ef,Jacobe Smith,139240f3f69c1af6,Randy Brown,2026-10-31,W,L,U-DEC,3,Welterweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,40,16,3,0,0,0
+a242f92577351a3c,Cody Durden,cb862700e7767b56,Ode Osbourne,2026-10-31,W,L,U-DEC,3,Flyweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,35,15,6,0,1,1
+a01276e067ddc553,Luana Santos,d8b0f82a920de5ac,Yana Santos,2026-10-31,W,L,U-DEC,3,Women's Bantamweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,15,17,5,0,0,0
+113a883d66bceed8,Jean-Paul Lebosnoyani,us:c88f8a9c1ea7165d,Farman Hasanov,2026-10-31,W,L,KO/TKO,3,Welterweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,104,53,0,2,0,0
+598430d5dbee5664,Dakota Hope,d04397fab633dfbf,Francis Marshall,2026-10-31,W,L,S-DEC,3,Featherweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,44,25,0,1,0,0
+6fb01bd765a34f04,Rodrigo Sezinando,us:feef5f8f5629e5e7,Theodor Berggren,2026-10-31,W,L,KO/TKO,2,Welterweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,29,18,3,0,0,0
+7dbe9bb9a5b973b5,Julian Erosa,be964441477111de,JeongYeong Lee,2026-10-31,W,L,KO/TKO,1,Featherweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,1,0,16,9,0,0,0,0
+3278a31624e0082e,Zach Reese,8b5a35b5b96d68de,Mickey Gall,2026-10-31,W,L,U-DEC,3,Middleweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,110,67,0,0,0,0
+us:8a81a0707350c4a8,Joe Kropschot,28061eae5a6884c3,Nick Klein,2026-10-31,W,L,SUB,2,Middleweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,17,13,1,2,3,0
+904ca6578a6ca8eb,Piera Rodriguez,57931677b95d6279,Talita Alencar,2026-10-31,W,L,U-DEC,3,Women's Strawweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,89,44,0,3,0,0
+us:184f6ec4ee712e9f,Lucia Szabova,1a133fa4bd27aca5,Tainara Lisboa,2026-10-31,W,L,KO/TKO,3,Women's Flyweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,70,14,5,1,1,1
+00ccd78f83230b09,Alexander Volkanovski,eb764bb66e7f3030,Movsar Evloev,2026-10-24,W,L,KO/TKO,2,Featherweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,56,40,1,3,0,0
+e5c5bf33b9961606,Petr Yan,5ea45965dcdfe486,Merab Dvalishvili,2026-10-24,W,L,U-DEC,5,Bantamweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,128,131,0,5,0,0
+10a96d52c89b5469,Lone'er Kavanagh,fea9efc9272d4900,Ramazan Temirov,2026-10-24,W,L,KO/TKO,1,Flyweight,UFC 333: Volkanovski vs. Evloev,ufcstats,1,0,23,18,0,0,0,0
+65960493f529fc58,Alexander Volkov,16862aff18bed355,Rizvan Kuniev,2026-10-24,W,L,U-DEC,3,Heavyweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,74,51,0,0,1,0
+c91e400809d7f272,Aaron Pico,6654318100e87744,Losene Keita,2026-10-24,W,L,KO/TKO,1,Featherweight,UFC 333: Volkanovski vs. Evloev,ufcstats,1,0,6,2,1,0,0,0
+ae7ec1ba7a87231d,Dominick Reyes,75591a46f79bc859,Azamat Murzakanov,2026-10-24,W,L,KO/TKO,1,Light Heavyweight,UFC 333: Volkanovski vs. Evloev,ufcstats,1,0,14,3,0,0,0,0
+8d4cda2a290cc491,Abdul Rakhman Yakhyaev,9dd8a4f62f227cb4,Nikita Krylov,2026-10-24,W,L,KO/TKO,1,Light Heavyweight,UFC 333: Volkanovski vs. Evloev,ufcstats,1,0,6,4,1,0,1,0
+1be0a07a75aba8b6,Abus Magomedov,458a79c22325eee8,Cam Rowston,2026-10-24,W,L,SUB,1,Middleweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,11,1,0,1,1,0
+4baf4a920856545f,Grant Dawson,9c6d0c42a7a85b51,Nurullo Aliev,2026-10-24,W,L,U-DEC,3,Lightweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,95,65,5,1,1,0
+a27631e299d32a0d,Colby Thicknesse,us:a24bc9922ee76e9f,Asaf Chopurov,2026-10-24,W,L,S-DEC,3,Bantamweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,77,54,1,8,0,0
+us:f7adc1fd115f8fdd,Abubakar Vagaev,2a935daad3c30a59,Jacob Malkoun,2026-10-24,W,L,U-DEC,3,Middleweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,71,106,6,0,0,0
+536f76dbf452163c,Daniel Santos,8973247f6808fbfd,Bolaji Oki,2026-10-24,W,L,U-DEC,3,Featherweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,76,69,2,2,1,0
+d0867cbe48a86c11,Kody Steele,us:6266abf6e4245c72,Noah Gugnon,2026-10-24,W,L,KO/TKO,1,Lightweight,UFC 333: Volkanovski vs. Evloev,ufcstats,1,0,25,31,1,0,0,0
+49c2ef91fb4491f6,Iasmin Lucindo,c93e341dc99799ec,Nicolle Caliari,2026-10-24,W,L,U-DEC,3,Women's Strawweight,UFC 333: Volkanovski vs. Evloev,ufcstats,0,0,31,27,3,2,0,0
 b1cff96c18589464,Mike Malott,9af1cc34b9b919f0,Joaquin Buckley,2026-10-17,W,L,KO/TKO,2,Welterweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,37,14,0,0,0,0
 8652f0cd3584afd1,Jasmine Jasudavicius,aaa797b5b8da777b,Erin Blanchfield,2026-10-17,W,L,U-DEC,3,Women's Flyweight,UFC Fight Night: Buckley vs. Malott,ufcstats,0,0,43,62,5,1,3,0
 us:d84033157714ee94,Cristian Perez,14969e972edf065c,Kyle Nelson,2026-10-17,W,L,KO/TKO,1,Lightweight,UFC Fight Night: Buckley vs. Malott,ufcstats,1,0,10,5,0,0,0,0

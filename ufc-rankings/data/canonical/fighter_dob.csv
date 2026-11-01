@@ -1,5 +1,6 @@
 canonical_id,fullName,dob,precision,source
 7b2ab75a34942757,Arnold Allen,1994-01-17,day,wikidata
+c47a2d5c6f119c26,Melquizael Costa,1996-09-14,day,wikidata
 d4d40a862922e25b,Malcolm Wellmaker,1994-06-04,day,wikidata
 bd1074ae3ea8a76e,Juan Diaz,1998-06-03,day,wikidata
 d8a13b497377e7a9,Modestas Bukauskas,1994-02-10,day,wikidata
@@ -45,6 +46,7 @@ ffc82991174b4d0d,Robert Bryczek,1990-07-04,day,wikidata
 3d3b451081ce16e9,Junior Tafa,1996-09-21,day,wikidata
 2a935daad3c30a59,Jacob Malkoun,1995-08-26,day,wikidata
 cbb08748dd6bbe66,Gerald Meerschaert,1987-12-18,day,wikidata
+a27631e299d32a0d,Colby Thicknesse,1999-01-01,year,wikidata
 19054dc278194e7b,Vince Morales,1990-11-12,day,wikidata
 fac4af1fb11deb16,Themba Gorimbo,1991-01-01,year,wikidata
 9cbf77b62e6769c8,Aljamain Sterling,1989-07-31,day,wikidata
@@ -207,7 +209,7 @@ deb2e9b4a9179872,Rob Font,1987-06-25,day,wikidata
 4eb5d85bfd99d0f5,Drew Dober,1988-10-19,day,wikidata
 6539dfcd12383095,Michael Johnson,1986-06-04,day,wikidata
 2127684a702c4006,Gregory Rodrigues,1992-02-17,day,wikidata
-b4fb66059bd82743,Brunno Ferreira,1992-11-04,day,sherdog
+b4fb66059bd82743,Brunno Ferreira,1992-11-04,day,wikidata
 2dcc031de9b13dcc,Cody Garbrandt,1991-07-07,day,wikidata
 d11e3f2e5deb833f,Xiao Long,1998-04-13,day,sherdog
 62eb06895e1e4b0b,Donte Johnson,1999-01-25,day,wikidata
@@ -241,7 +243,7 @@ e7adbb01bdaae78c,Ailin Perez,1994-10-05,day,wikidata
 eb6ce9814e356bfb,Regina Tarin,2004-10-19,day,wikidata
 3c972c6d8123294c,Ernesta Kareckaite,1998-07-05,day,sherdog
 acee921186a58206,Erik Silva,1987-03-16,day,wikidata
-c212ca8a9b232259,Damian Pinas,2002-03-12,day,sherdog
+c212ca8a9b232259,Damian Pinas,2002-03-12,day,wikidata
 9583d6bf13318f23,Anthony Hernandez,1993-10-18,day,wikidata
 deee560a8bc1dd80,Geoff Neal,1990-08-28,day,wikidata
 84ded26cb00e17cf,Uros Medic,1993-04-25,day,wikidata
@@ -326,7 +328,7 @@ e180666d3423c42b,Cezary Oleksiejczuk,2000-01-06,day,sherdog
 07691b03bb22f0a9,Morgan Charriere,1995-10-26,day,wikidata
 3efa6683f90baf91,Kennedy Nzechukwu,1992-06-13,day,wikidata
 3fd27e0b217d2b7b,Neil Magny,1987-08-03,day,wikidata
-5817d60924c7a7e0,Joanderson Brito,1995-02-11,day,sherdog
+5817d60924c7a7e0,Joanderson Brito,1995-02-15,day,wikidata
 984bd4298fe632ae,Isaac Thomson,2002-05-03,day,sherdog
 93fc17b97f4b66d2,Sean Sharaf,1993-07-11,day,wikidata
 a01276e067ddc553,Luana Santos,2000-04-22,day,wikidata
@@ -439,7 +441,7 @@ fe17d41e2b27900b,Patchy Mix,1993-08-16,day,wikidata
 f4544d57a0c93b7c,Edmen Shahbazyan,1997-11-20,day,wikidata
 74fd8194bb19e2bf,Andre Muniz,1990-02-17,day,wikidata
 d8b0f82a920de5ac,Yana Santos,1989-11-11,day,wikidata
-e9c6e0620732ca67,Chris Gutierrez,1992-05-09,day,wikidata
+e9c6e0620732ca67,Chris Gutierrez,1991-04-22,day,wikidata
 2d0d405ad62b34b7,Austin Vanderford,1990-03-21,day,wikidata
 f0a323d30b06e3a8,Veronica Hardy,1995-10-30,day,wikidata
 545699be41b1d282,Brogan Walker,1988-08-02,day,wikidata
@@ -733,7 +735,7 @@ f6b8314c88557af7,Zac Pauga,1988-02-25,day,sherdog
 1581a12ff499bd32,Aliaskhab Khizriev,1990-08-24,day,wikidata
 340ad4c65112927b,Makhmud Muradov,1990-02-08,day,wikidata
 53a21fcd399412c4,Pete Rodriguez,1996-11-13,day,wikidata
-a6b28b78bf4b32a5,Blake Bilder,1990-07-12,day,sherdog
+a6b28b78bf4b32a5,Blake Bilder,1990-07-12,day,wikidata
 1462bc5fa3cbce3c,Landon Quinones,1996-11-21,day,sherdog
 d662f90d5ab81f35,Yohan Lainesse,1992-08-14,day,sherdog
 6cc637cd5f5cb08b,Malcolm Gordon,1990-05-19,day,wikidata
