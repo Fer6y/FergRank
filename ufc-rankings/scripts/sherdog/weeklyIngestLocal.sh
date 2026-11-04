@@ -37,6 +37,11 @@ case " $* " in *" --dry "*) echo "dry run — skipping ages refresh + commit."; 
 node_modules/.bin/jiti scripts/registry/buildAges.ts \
   || echo "⚠  ages refresh failed (non-fatal) — fighter_dob.csv left as-is."
 
+# Self-healing photos (non-fatal): new fighters pick up a UFC.com photo as they appear.
+# Without this the file froze at its 2026-06-14 build and newly ranked fighters had none.
+node_modules/.bin/jiti scripts/registry/buildUfcPhotos.ts --retry-failed \
+  || echo "⚠  photo refresh failed (non-fatal) — ufc_photos.csv left as-is."
+
 # 3. Commit + push the refreshed data (same file set as the GitHub Action).
 git add data/recent_ufc_fights.csv \
         data/official_rankings.csv \
@@ -45,6 +50,8 @@ git add data/recent_ufc_fights.csv \
         data/sherdog_crosswalk_review.csv \
         data/canonical/fighter_dob.csv \
         data/canonical/ages_coverage.txt \
+        data/canonical/ufc_photos.csv \
+        data/canonical/ufc_photos_report.txt \
         data/bfo_odds.csv \
         data/odds_analysis.json \
         data/golden/rankings_snapshot.json 2>/dev/null || true
@@ -55,7 +62,10 @@ else
   git commit -m "chore(data): weekly UFC ingest $(date -u +%Y-%m-%d)"
   # Non-fatal: if the remote moved ahead, leave the commit for manual resolution
   # rather than failing the whole job.
-  git push || echo "⚠  push failed (remote ahead?) — commit is local; resolve manually."
-  echo "committed + pushed → Vercel redeploys."
+  if git push; then
+    echo "committed + pushed → Vercel redeploys."
+  else
+    echo "⚠  PUSH FAILED — commit is local only and the site will NOT update. Resolve manually."
+  fi
 fi
 echo "════════ done $(date -u +%Y-%m-%dT%H:%M:%SZ) ════════"

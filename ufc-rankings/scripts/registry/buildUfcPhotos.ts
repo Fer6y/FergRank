@@ -39,6 +39,7 @@ import fs from 'fs';
 import path from 'path';
 import Papa from 'papaparse';
 import { normalize } from '../../src/lib/nameResolver';
+import { loadAllData } from '../../src/lib/loadData';
 
 const DATA = path.join(process.cwd(), 'data');
 const OUT = path.join(DATA, 'canonical');
@@ -93,7 +94,8 @@ function imagesOfStyle(html: string, style: string): string[] {
 
 // Normalized name tokens in a UFC filename. e.g.
 //   MACHADO_GARRY_IAN_L_04-26.png → {machado, garry, ian}  (drops L/date/belt noise)
-const FILE_NOISE = new Set(['l', 'r', 'belt', 'cropped', 'jr', 'sr', 'ii', 'iii', 'iv']);
+const NAME_SUFFIX = new Set(['jr', 'sr', 'ii', 'iii', 'iv']);
+const FILE_NOISE = new Set(['l', 'r', 'belt', 'cropped', ...NAME_SUFFIX]);
 function fileNameTokens(url: string): Set<string> {
   const file = decodeURIComponent(url.split('/').pop() || '').replace(/\.[a-z]+$/i, '');
   const toks = file
@@ -105,8 +107,43 @@ function fileNameTokens(url: string): Set<string> {
 
 // Fighter name → [firstToken, lastToken] (normalized).
 function nameEnds(fullName: string): { first: string; last: string } {
-  const parts = fullName.trim().split(/\s+/).map((t) => normalize(t)).filter(Boolean);
+  // Suffixes are dropped: FILE_NOISE strips "jr" from UFC filenames, so keeping it
+  // as the "last name" made every suffixed fighter (Khalil Rountree Jr.) unmatchable.
+  // Hyphens split too, matching fileNameTokens: "Jean-Paul" must compare as jean + paul.
+  const parts = fullName.trim().split(/[\s-]+/).map((t) => normalize(t)).filter((t) => t && !NAME_SUFFIX.has(t));
   return { first: parts[0] || '', last: parts[parts.length - 1] || '' };
+}
+
+// The fighter named by the page itself ("Steven Asplund | UFC"); '' on UFC's search-results
+// fallback, which is what an unknown slug serves with a 200.
+function pageName(html: string): string {
+  const title = html.match(/<title>([^<|]*)\|/)?.[1]?.trim() ?? '';
+  return /search results/i.test(title) ? '' : title;
+}
+
+// Does the page's title name this fighter? Both of our name ends must appear in it, so
+// "Mairon Santos" accepts the page "Mairon Santos Alves" and rejects "Mairon Silva".
+function titleConfirms(title: string, fullName: string): boolean {
+  const { first, last } = nameEnds(fullName);
+  const toks = new Set(nameTokens(title));
+  return !!first && !!last && toks.has(first) && toks.has(last);
+}
+
+const nameTokens = (name: string): string[] =>
+  name.split(/[\s-]+/).map((t) => normalize(t)).filter((t) => t && !NAME_SUFFIX.has(t));
+
+// A filename belongs to a title-confirmed fighter if it carries their first name (or a short
+// form sharing 4+ leading letters: STEVE for Steven, MONTSE for Montserrat) AND another token
+// from the page's name. Opponents' images on the page fail: same surname alone is not enough.
+function pickByTitle(urls: string[], title: string, fullName: string): string | null {
+  const { first } = nameEnds(fullName);
+  const titleToks = nameTokens(title);
+  const firstLike = (t: string) =>
+    t === first || (Math.min(t.length, first.length) >= 4 && (t.startsWith(first) || first.startsWith(t)));
+  return urls.find((u) => {
+    const toks = [...fileNameTokens(u)];
+    return toks.some(firstLike) && toks.some((t) => !firstLike(t) && titleToks.includes(t));
+  }) ?? null;
 }
 
 // Choose the page image belonging to this fighter.
@@ -140,9 +177,23 @@ function slugify(s: string): string {
 }
 function derivedSlugs(fullName: string): string[] {
   const out = [slugify(fullName)];
-  const parts = fullName.trim().split(/\s+/);
+  const parts = fullName.trim().split(/\s+/).filter((t) => !NAME_SUFFIX.has(normalize(t)));
+  out.push(slugify(parts.join(' '))); // "Khalil Rountree Jr." → also khalil-rountree
+  // Hyphens survive in UFC slugs, and compound first names can run together.
+  out.push(slugify(parts.join(' ').replace(/-/g, ' ')));
+  if (parts.length === 3) out.push(slugify(`${parts[0]}${parts[1]} ${parts[2]}`));
   if (parts.length > 2) out.push(slugify(`${parts[0]} ${parts[parts.length - 1]}`)); // first+last
   return [...new Set(out)].filter(Boolean);
+}
+
+// Slugs UFC's athlete search returns for a name (best effort: [] on any failure).
+async function searchSlugs(fullName: string): Promise<string[]> {
+  const html = await fetchText(`https://www.ufc.com/athletes/all?search=${encodeURIComponent(fullName)}`);
+  if (!html) return [];
+  const { first, last } = nameEnds(fullName);
+  const slugs = [...new Set([...html.matchAll(/href="\/athlete\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
+  // Only hits sharing a name end: the listing also carries unrelated featured athletes.
+  return slugs.filter((slug) => slug.split('-').some((t) => t === first || t === last));
 }
 
 interface Target { canonical_id: string; fullName: string; ufc_id: string }
@@ -167,12 +218,28 @@ async function resolveOne(f: Target): Promise<PhotoRow> {
   }
 
   let any404 = false;
-  for (const c of candidates) {
+  // Tried in order; UFC's own athlete search is the last resort, for slugs a name can't
+  // predict (Mairon Santos → mairon-santos-alves). Its hits are held to the title check below.
+  let searched = false;
+  for (let i = 0; i < candidates.length || !searched; i++) {
+    if (i >= candidates.length) {
+      searched = true;
+      const tried = new Set(candidates.map((x) => x.slug));
+      candidates.push(...(await searchSlugs(f.fullName)).filter((slug) => !tried.has(slug)).map((slug) => ({ slug, strict: true })));
+      if (i >= candidates.length) break;
+    }
+    const c = candidates[i];
     const html = await fetchText(`https://www.ufc.com/athlete/${c.slug}`);
     if (html === null) { any404 = true; continue; }
 
-    const headshot = pickForFighter(imagesOfStyle(html, 'event_results_athlete_headshot'), f.fullName, c.strict);
-    const fullBody = pickForFighter(imagesOfStyle(html, 'athlete_bio_full_body'), f.fullName, c.strict);
+    const heads = imagesOfStyle(html, 'event_results_athlete_headshot');
+    const bodies = imagesOfStyle(html, 'athlete_bio_full_body');
+    const title = pageName(html);
+    const confirmed = titleConfirms(title, f.fullName);
+    const pick = (urls: string[]) =>
+      pickForFighter(urls, f.fullName, c.strict) ?? (confirmed ? pickByTitle(urls, title, f.fullName) : null);
+    const headshot = pick(heads);
+    const fullBody = pick(bodies);
     if (!headshot && !fullBody) continue; // wrong page / no confident match — try next candidate
 
     base.slug = c.slug;
@@ -203,6 +270,7 @@ async function runPool(items: Target[], worker: (r: Target) => Promise<PhotoRow>
 }
 
 const MIN_FIGHTS = 3; // ranking-eligibility floor — everyone who can appear in a division
+const RECENT_YEARS = 3; // newer fighters show on /prospects and /upcoming before they reach the floor
 
 async function main() {
   const registry = readCsv(path.join(OUT, 'fighter_registry.csv'));
@@ -214,10 +282,21 @@ async function main() {
     if (m.ufc_id) ufcIdById.set(m.canonical_id, m.ufc_id);
   }
 
-  // Target everyone ranking-eligible (3+ fights) — drives off the roster, NOT the
-  // Sherdog crosswalk, so big names without a crosswalk row are included.
+  // Fight counts come from the LIVE data, not registry.fightCount: the registry is frozen
+  // at its last build, which silently left every fighter who became eligible since with no
+  // photo (Aaron Pico and Rizvan Kuniev read 2 fights while ranked in the top 40).
+  const { fighterFights } = loadAllData();
+  const recentCutoff = Date.now() - RECENT_YEARS * 365.25 * 86_400_000;
+  const isTarget = (r: Row): boolean => {
+    const fights = fighterFights.get(r.canonical_id) ?? [];
+    if (Math.max(parseInt(r.fightCount || '0', 10) || 0, fights.length) >= MIN_FIGHTS) return true;
+    return fights.some((f) => (f.eventDate?.getTime() ?? 0) >= recentCutoff);
+  };
+
+  // Target everyone who can be displayed — drives off the roster, NOT the Sherdog
+  // crosswalk, so big names without a crosswalk row are included.
   const targets: Target[] = registry
-    .filter((r) => (parseInt(r.fightCount || '0', 10) || 0) >= MIN_FIGHTS)
+    .filter(isTarget)
     .map((r) => ({
       canonical_id: r.canonical_id,
       fullName: r.fullName,
@@ -257,7 +336,7 @@ async function main() {
 
   const lines = [
     `UFC.com photo coverage — ${new Date().toISOString().slice(0, 10)}`,
-    `Targets (${MIN_FIGHTS}+ UFC fights): ${targets.length}`,
+    `Targets (${MIN_FIGHTS}+ UFC fights, or a fight in the last ${RECENT_YEARS}y): ${targets.length}`,
     `  resolved with an image : ${withImg} (${((100 * withImg) / reg).toFixed(0)}% of full ${reg}-fighter registry)`,
     `    • headshot_url        : ${head}`,
     `    • full_body_url       : ${body}`,

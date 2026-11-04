@@ -228,7 +228,7 @@ registry (0 broken/dead URLs by construction).
 
 **Combined** ≈ 63% of all fighters get a real photo (higher among ranked
 fighters: ~69% photo / ~81% flag for the 3+-fight pool); the rest fall back to
-initials avatars. The photo cascade is UFC headshot → Commons → UFC full-body.
+initials avatars. The photo cascade is UFC headshot → UFC full-body → Commons. `buildUfcPhotos.ts --retry-failed` runs in the weekly wrapper (non-fatal) since 2026-11-04.
 
 > ⚠️ **Licensing**: Commons images are reusable; the UFC.com images are
 > copyrighted (fine for private use, a real exposure if this goes public).

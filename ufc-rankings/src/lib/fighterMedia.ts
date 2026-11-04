@@ -10,8 +10,10 @@
 //  attached to ranked-fighter payloads at the API boundary (attachMedia) and to
 //  the profile assembler, so the algorithm types stay media-free.
 //
-//  Photo cascade (best head-framing first, maximising coverage ~53%):
-//     UFC headshot → licensed Commons portrait → UFC full-body
+//  Photo cascade (head-framing first, then reliability):
+//     UFC headshot → UFC full-body → licensed Commons portrait
+//  Commons is last because the image optimizer's fetches get rate-limited there
+//  (429 → initials), while ufc.com serves the same requests fine.
 //  All render with object-fit:cover / position:top so a full-body crop still
 //  frames the head. Missing → '' (callers fall back to an initials avatar).
 // ─────────────────────────────────────────────────────────────────────────
@@ -101,10 +103,10 @@ function load(): Map<string, FighterMedia> {
     if (!id) continue;
     const cur = map.get(id) ?? { avatarUrl: '', fullBodyUrl: '', nationality: '', flag: '' };
     if (r.full_body_url) cur.fullBodyUrl = r.full_body_url;
-    // Prefer a UFC headshot for the circular avatar; else keep the Commons photo;
-    // else fall back to the UFC full-body so coverage isn't lost.
+    // Prefer a UFC headshot for the circular avatar; else the UFC full-body; the
+    // Commons photo from the layer above only stands if UFC has neither.
     if (r.headshot_url) cur.avatarUrl = r.headshot_url;
-    else if (!cur.avatarUrl && r.full_body_url) cur.avatarUrl = r.full_body_url;
+    else if (r.full_body_url) cur.avatarUrl = r.full_body_url;
     map.set(id, cur);
   }
 
