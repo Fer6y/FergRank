@@ -10,6 +10,23 @@ below; leave them where they are — scripts diff against them.
 
 ---
 
+## 2026-11-04
+
+- **Security: Next.js 16.3.0 → 16.4.5; `npm audit` production scope 6 → 0 (was 1 critical, 4 high,
+  1 moderate).** The 16.3.0 install sat inside advisories for unauthenticated remote code execution
+  (several via the Image Optimization API, which this public app uses for fighter photos). Not
+  individually triaged for reachability: one is Windows-only and the upgrade was the answer either
+  way. `eslint-config-next` moved with it; `npm audit fix` cleared the transitives without `--force`
+  (sharp 0.35.5, zod 4.6.7, nanoid 3.3.20). **Left alone deliberately:** 8 moderate dev-only
+  advisories in the eslint toolchain, whose only offered fix is downgrading `eslint-config-next` to
+  15.x. Verified: typecheck, `npm test`, golden master PASS with no re-bless, build route table and
+  ISR strategies identical to a pre-upgrade build taken minutes earlier, all 15 routes/APIs 200 in
+  the dev server, Evloev profile + photo through `/_next/image` at desktop, division page at 375px,
+  zero console errors, and a live `/api/chat` tool turn. `npm run lint` reports 4 errors in `research/`
+  scripts the upgrade did not touch (not in CI; assumed pre-existing, not re-run on the old version).
+
+---
+
 ## 2026-09-01
 
 - **MARKET-GAP SWEEP (pre-registered, multi-agent): six untested closing-line candidates
