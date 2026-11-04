@@ -34,7 +34,7 @@ async function main(): Promise<void> {
   console.log('/prospects sort-key backtest — ranked vs raw Elo (pre-registered bar:');
   console.log(`ΔAUC ≥ +${BAR} at both horizons, 90% CI excluding 0, no Spearman degradation)\n`);
 
-  let clearsAll: Record<string, boolean> = { ranked: true, unheld: true };
+  const clearsAll: Record<string, boolean> = { ranked: true, unheld: true };
   for (const T of HORIZONS) {
     const cohort = buildProspectCohort(data, T, top15);
 

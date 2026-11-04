@@ -39,7 +39,17 @@ const norm = (s: string) =>
 const tokens = (s: string) => norm(s).split(' ').filter(Boolean).sort().join(' ');
 const esc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
-async function getJson(url: string): Promise<any> {
+// ESPN's core API responses: only the fields these scripts read, all optional.
+interface EspnJson {
+  items?: { $ref?: string }[];
+  pageCount?: number;
+  dateOfBirth?: string;
+  fullName?: string;
+  citizenship?: string;
+  results?: { type?: string; contents?: { uid?: string; id?: string }[] }[];
+}
+
+async function getJson(url: string): Promise<EspnJson> {
   await sleep(DELAY_MS);
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

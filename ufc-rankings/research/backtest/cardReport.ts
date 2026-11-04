@@ -186,7 +186,8 @@ function main(): void {
       if (thin) { skipped.push(`${name} (+${((p - m) * 100).toFixed(0)}pt) — thin sample`); continue; }
       if (mover) { skipped.push(`${name} (+${((p - m) * 100).toFixed(0)}pt) — division mover`); continue; }
       const hit = side === 'a' ? t.aWon! : !t.aWon!;
-      staked += 1; ret += hit ? odds : 0; hit ? won++ : lost++;
+      staked += 1; ret += hit ? odds : 0;
+      if (hit) won++; else lost++;
       console.log(
         `  ${hit ? '✓ WON ' : '✗ LOST'}  ${name.padEnd(22)} @ ${odds.toFixed(2)}  ` +
         `(model ${(p * 100).toFixed(1)}% vs mkt ${(m * 100).toFixed(1)}%, +${((p - m) * 100).toFixed(1)}pt)`,

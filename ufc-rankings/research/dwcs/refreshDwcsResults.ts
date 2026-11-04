@@ -112,7 +112,8 @@ async function main(): Promise<void> {
     for (const r of rows) {
       fmByKey.set(`${[norm(r.nameA), norm(r.nameB)].sort().join('|')}|${dayNum(r.date)}`, r);
     }
-    let joined = 0, agree = 0, disagreeList: string[] = [];
+    let joined = 0, agree = 0;
+    const disagreeList: string[] = [];
     for (const s of sher) {
       if (!s.date || !s.winnerSherdogId) continue;
       const pair = [norm(s.nameA), norm(s.nameB)].sort().join('|');

@@ -24,6 +24,29 @@ below; leave them where they are — scripts diff against them.
   the dev server, Evloev profile + photo through `/_next/image` at desktop, division page at 375px,
   zero console errors, and a live `/api/chat` tool turn. `npm run lint` reports 4 errors in `research/`
   scripts the upgrade did not touch (not in CI; assumed pre-existing, not re-run on the old version).
+- **Fighter photos: ranked fighters with no photo 26 → 0, dead links 1 → 0 (430 ranked).** The
+  gaps were data, not rendering: `buildUfcPhotos.ts` last ran 2026-06-14 and was never in the weekly
+  ingest. Four defects fixed in it: (1) eligibility read `registry.fightCount`, frozen at build (Aaron
+  Pico, Kuniev read 2 fights while ranked) — now live fight counts, plus anyone with a fight in the
+  last 3 years so /prospects and /upcoming get photos; (2) suffixed names were unmatchable — "Jr" was
+  taken as the surname while `FILE_NOISE` strips it from filenames (Rountree); (3) hyphens collapsed
+  ("Jean-Paul" → `jeanpaul`), now split on both sides and kept in slugs; (4) slugs a name can't predict
+  (`mairon-santos-alves`, `montserrat-rendon`) now fall back to UFC's athlete search, gated on the
+  page's own `<title>` naming the fighter AND the filename carrying their first name plus a title
+  token, so an opponent's image on the page can't pass. 153 more fighters resolved; 0 previously-ok
+  rows changed. Cascade changed to UFC headshot → UFC full-body → Commons: the optimizer's fetches
+  get 429s from Wikimedia under load (initials fallback), and all 5 ranked fighters on Commons had a
+  UFC full-body. The photo refresh now runs in the weekly wrapper (non-fatal) and its files are in
+  the commit list. Display-only: golden master PASS, no re-bless. Not in scope: 154 of 430 ranked
+  fighters still lack a flag.
+- **`weeklyIngestLocal.sh` no longer reports "committed + pushed" after a failed push.** It had done
+  so on 2026-10-18 and 11-01. The push auth itself is still broken; see `APP_REVIEW_2026-10-31.md` O2.
+- **Tooling clean: `npm run lint` 0 errors/0 warnings, full `npm audit` 0.** Lint: type/const/expression
+  fixes in five `research/` scripts, no behavior change. Audit: the 8 moderate advisories all traced to
+  one package, minimatch <11.0.1 under typescript-estree; pinned with a scoped override (`^11.0.4`)
+  instead of the downgrade to `eslint-config-next` 15.x that `npm audit` offered. That is outside
+  typescript-estree's declared `^10.2.2` range, so drop the override once it allows 11. Lint running
+  clean is the evidence it works.
 
 ---
 
