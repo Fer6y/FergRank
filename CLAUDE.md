@@ -123,9 +123,52 @@ boundary and must never feed `eloEngine.ts`/`scoringEngine.ts`:
 - The weekly ingest runs **locally** (launchd: `scripts/sherdog/weeklyIngestLocal.sh`, Sundays
   7am), not in CI — datacenter IPs are bot-blocked. `weekly-update.yml` is manual-dispatch only.
 - Recency comes from **ufcstats.com** (`scripts/ufcstats/`); **upcoming cards come from ufc.com/event**
-  (`fetchUfcCards.ts` → `buildUpcomingFromUfcCom.ts`, 2026-07-09) — authoritative bout order + the
-  main/prelim/early `section` split (ufcstats gave neither). The Sherdog crawl is dead
+  (`fetchUfcCards.ts` → `buildUpcomingFromUfcCom.ts`, 2026-07-09) — authoritative bout order;
+  the main/prelim/early `section` column is **empty since ~2026-08** (ufc.com dropped the anchors;
+  /upcoming falls back to a flat list). The Sherdog crawl is dead
   (Cloudflare-blocked) — its frozen CSVs still serve pedigree/crosswalk. See `data/SOURCES.md`.
+
+## UI working practices (distilled from the Jul–Oct 2026 CHANGELOG lessons)
+
+- **Verify in the running app at desktop AND 375px** (browser pane `resize_window`), not by
+  typecheck: screenshot both, zero console errors, `scrollWidth === clientWidth` (no horizontal
+  page scroll). Hand-check at least one displayed number against an independent derivation.
+- **Sweep sibling surfaces before calling a visual fixed.** The same data renders on profile,
+  /compare, /upcoming, /prospects, /contender-series — grep for every consumer (the 2026-08-10
+  CompareGauntlet miss). When two surfaces show the same read, **extract one shared component
+  + one assembly function** (`ScoutCorner` + `fullScoutRead()` precedent) so they can't drift.
+- **Displays read the engine's arithmetic; they never re-derive it** (`FightTrace.carry*`,
+  `opponentRating`). A re-derivation is free to drift; a read can't.
+- **Keep pages static.** Prefer client-side re-sorting of pre-computed data over a
+  `searchParams` toggle (which makes the route dynamic and loses ISR). Check the build output
+  still shows `○` after any page change. **Offline-JSON loaders must not module-cache** — a
+  cache pins the first read for the process lifetime and defeats ISR revalidation.
+- **State absence, never guess.** Missing data renders as "unrated / ungraded / unknown", not a
+  default number; no win-prob meter where one side is outside our data. Don't render precision
+  the evidence doesn't support (coarse grades where the backtest can't separate fighters).
+- **The visible default must never contradict the data's meaning** (a win never renders as a
+  decline — Gauntlet in-cage default). Opt-in toggles don't satisfy a default-view requirement.
+- **Thesis first.** Every surface should make "our rank vs the UFC's, and why" visible fast;
+  DESIGN_VISION's locked decisions win over feature additions — if an addition pushes a locked
+  module down, update the layout or the doc, don't let them silently diverge.
+- **Display-only changes must pass the golden master with NO re-bless.** Needing one means the
+  change leaked into scoring.
+
+## Research / evidence practices
+
+- **Pre-register** the hypothesis, features and verdict rule in `docs/plans/` and commit it
+  BEFORE running any backtest. Verdicts: SHIP (clears the gate) / DIRECTIONAL (recorded, nothing
+  ships) / FLAT / REFUTED.
+- **Temporal splits, both-halves rule**: fit early, score late; a change ships only if it wins
+  in both halves — pooled data mis-picks across regime shifts (shade-floor 2026-08-11).
+- **Point-in-time everything**: read pre-fight ratings off the trace; settled ratings leak the
+  outcome (the 0.879-AUC regional-Elo leak). **Disbelieve a good number** until the leak check
+  passes.
+- **Dedupe odds-matched bouts on fighter-pair + date**, never slug (BFO lists some cards twice).
+- **Log negative results**: CHANGELOG entry + a breadcrumb at the config knob so a refuted idea
+  isn't re-proposed from intuition. A single card / n<30 result is an anecdote, not evidence.
+- **Worktrees have no `node_modules`** — run `npm ci` in `ufc-rankings/` (a symlink to the main
+  checkout breaks Turbopack).
 
 ## Tuning workflow
 
@@ -141,5 +184,6 @@ burden-of-proof rules that used to live in this file.
 - Dated history, post-mortems, superseded decisions: @docs/CHANGELOG.md
 - UI/UX system + locked design decisions: @DESIGN_VISION.md
 - Data provenance + alignment rules: @ufc-rankings/data/SOURCES.md
+- Current UI plan (proposed 2026-10-20): `docs/plans/UI_REFRESH_PLAN.md`
 - Plans (status index in `docs/plans/README.md`; ALGORITHM_PATCH.md is superseded — never
   implement from it): `docs/plans/`
