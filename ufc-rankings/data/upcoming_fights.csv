@@ -1,36 +1,28 @@
 event_id,event_name,event_date,bout_order,section,is_main_event,weight_class,fighter1_ourId,fighter1_name,fighter1_sherdogId,fighter2_ourId,fighter2_name,fighter2_sherdogId,fetched_at
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,1,main,1,Heavyweight,34808451782bc5ee,Waldo Cortes Acosta,,f52a77241dedd0fd,Johnny Walker,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,2,main,0,Women's Strawweight,950f97f606ad601f,Tatiana Suarez,,c677e653df81851a,Virna Jandiroba,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,3,main,0,Bantamweight,f27c5b17ac15dad0,Davey Grant,,28922ab0ce7d617b,Elijah Smith,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,4,main,0,Welterweight,55fc81a9753e8a87,Seokhyeon Ko,,93635f958774e503,Wellington Turman,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,5,main,0,Light Heavyweight,9bb21a6ce26860ff,Billy Elekana,,,Lucas Fernando,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,6,main,0,Middleweight,a2abca58544b6a7b,Mantas Kondratavičius,,805498e3922258c7,Andre Petroski,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,7,prelim,0,Heavyweight,,Gabriel Lorenco,,af733fdd68401f60,Thomas Petersen,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,8,prelim,0,Women's Flyweight,06b4c878c2624c4d,Karine Silva,,99ea8e8d3db8f1a9,Gabriella Fernandes,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,9,prelim,0,Flyweight,018e6efa6f1415a9,Mitch Raposo,,,Marcos Degli,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,10,prelim,0,Featherweight,2ccab022787c0132,Jose Delano,,,Murtazali Magomedov,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,11,prelim,0,Featherweight,9f4cf806ebcfa00e,Keiichiro Nakamura,,c3fda37faec200fb,Ollie Schmid,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,12,prelim,0,Featherweight,87bd1fc4820e6e6f,Austin Bashi,,3a27b01f0d23a3c9,Lucas Brennan,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,13,prelim,0,Women's Bantamweight,29f2d5ce1eef7082,Priscila Cachoeira,,,Nina Milošević,,2026-11-01
-ufc-fight-night-november-07-2026,UFC Fight Night - Acosta vs. Walker,2026-11-07,14,prelim,0,Welterweight,4eb7dddb4cd45ec1,Jonny Parsons,,,José Souza,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,1,main,1,Heavyweight Title,d405f6e1594c44db,Ciryl Gane,,d39a1677910874e9,Josh Hokit,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,2,main,0,Women's Bantamweight Title,e8904c85658949e8,Kayla Harrison,,011485d53d482aca,Amanda Nunes,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,3,main,0,Middleweight,b483569c9c54cfc6,Caio Borralho,,02e16570ff7efb38,Yousri Belgaroui,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,4,main,0,Welterweight,84ded26cb00e17cf,Uroš Medić,,b577c6fa8060ff5c,Kevin Holland,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,5,main,0,Flyweight,,Bilal Hasan,,7b5a6833c40aa5f4,Luis Gurule,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,6,prelim,0,Welterweight,c5156b7a02344aa1,Stephen Thompson,,b592dbfd55f9fa7c,Charles Radtke,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,7,prelim,0,Lightweight,4eb5d85bfd99d0f5,Drew Dober,,5d49240c45a2a624,Chris Duncan,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,8,prelim,0,Lightweight,797fa5336cd3ef3f,Jim Miller,,d75d3c014f3a0d70,Terrance McKinney,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,9,prelim,0,Middleweight,62eb06895e1e4b0b,Donte Johnson,,600dc8df28333450,Cesar Almeida,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,10,early,0,Women's Bantamweight,882b8b96d9e44fdf,Macy Chiasson,,531b1735dc9f2f60,Bia Mesquita,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,11,early,0,Bantamweight,f11750d4f48eb942,Adrian Yanez,,bd1074ae3ea8a76e,Juan Diaz,,2026-11-01
-ufc-334,Polymarket UFC 334 - Gane vs. Hokit,2026-11-14,12,early,0,Lightweight,f0427fab32e0994a,Nazim Sadykhov,,,Jefferson Nascimento,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,1,,1,Light Heavyweight,d649fe1ea4499ea7,Jiří Procházka,,0b43bf0acbd22ca3,Navajo Stirling,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,2,,0,Featherweight,9cbf77b62e6769c8,Aljamain Sterling,,f82c365cb6b6a2e8,Kevin Vallejos,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,3,,0,Lightweight,fc949bd38e5955fc,Dan Hooker,,3f3f90729e314479,Brian Ortega,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,4,,0,Middleweight,fef78cb6d5f39398,Jared Cannonier,,331d3f58e32980ad,Ikram Aliskerov,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,5,,0,Heavyweight,dcf805bf4b210fb9,Shamil Gaziev,,395835d15985848e,Tallison Teixeira,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,6,,0,Welterweight,be2f4c42148aaa0d,Jake Matthews,,,Tahir Abdullayev,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,7,,0,Bantamweight,d7d6ffc0db64fe1e,Aleksandre Topuria,,40a4d73f3a51ca65,Santiago Luna,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,8,,0,Flyweight,31bcb5ce3debb8df,Asu Almabayev,,c921a062105cb950,Kyoji Horiguchi,,2026-11-01
-ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,9,,0,Flyweight,693be865c2fb6f37,Amir Albazi,,14a2fa2dd23e71d3,Alessandro Costa,,2026-11-01
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,1,main,1,Heavyweight Title,d405f6e1594c44db,Ciryl Gane,,d39a1677910874e9,Josh Hokit,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,2,main,0,Women's Bantamweight Title,e8904c85658949e8,Kayla Harrison,,011485d53d482aca,Amanda Nunes,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,3,main,0,Middleweight,b483569c9c54cfc6,Caio Borralho,,02e16570ff7efb38,Yousri Belgaroui,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,4,main,0,Welterweight,84ded26cb00e17cf,Uroš Medić,,b577c6fa8060ff5c,Kevin Holland,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,5,main,0,Flyweight,,Bilal Hasan,,7b5a6833c40aa5f4,Luis Gurule,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,6,prelim,0,Welterweight,c5156b7a02344aa1,Stephen Thompson,,b592dbfd55f9fa7c,Charles Radtke,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,7,prelim,0,Lightweight,4eb5d85bfd99d0f5,Drew Dober,,5d49240c45a2a624,Chris Duncan,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,8,prelim,0,Lightweight,797fa5336cd3ef3f,Jim Miller,,d75d3c014f3a0d70,Terrance McKinney,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,9,prelim,0,Middleweight,62eb06895e1e4b0b,Donte Johnson,,600dc8df28333450,Cesar Almeida,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,10,early,0,Lightweight,b965911ecbb7ea65,Jared Gordon,,c47a2d5c6f119c26,Melquizael Costa,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,11,early,0,Women's Bantamweight,882b8b96d9e44fdf,Macy Chiasson,,531b1735dc9f2f60,Bia Mesquita,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,12,early,0,Bantamweight,f11750d4f48eb942,Adrian Yanez,,bd1074ae3ea8a76e,Juan Diaz,,2026-11-08
+ufc-334,UFC 334 - Gane vs. Hokit,2026-11-14,13,early,0,Lightweight,debe6f0d96121434,Evan Elder,,,Samuel Sanches,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,1,main,1,Light Heavyweight,d649fe1ea4499ea7,Jiří Procházka,,0b43bf0acbd22ca3,Navajo Stirling,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,2,main,0,Featherweight,9cbf77b62e6769c8,Aljamain Sterling,,f82c365cb6b6a2e8,Kevin Vallejos,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,3,main,0,Lightweight,fc949bd38e5955fc,Dan Hooker,,3f3f90729e314479,Brian Ortega,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,4,main,0,Flyweight,c921a062105cb950,Kyoji Horiguchi,,31bcb5ce3debb8df,Asu Almabayev,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,5,main,0,Middleweight,fef78cb6d5f39398,Jared Cannonier,,331d3f58e32980ad,Ikram Aliskerov,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,6,prelim,0,Bantamweight,d7d6ffc0db64fe1e,Aleksandre Topuria,,40a4d73f3a51ca65,Santiago Luna,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,7,prelim,0,Heavyweight,dcf805bf4b210fb9,Shamil Gaziev,,395835d15985848e,Tallison Teixeira,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,8,prelim,0,Flyweight,693be865c2fb6f37,Amir Albazi,,14a2fa2dd23e71d3,Alessandro Costa,,2026-11-08
+ufc-fight-night-november-21-2026,UFC Fight Night - Procházka vs. Stirling,2026-11-21,9,prelim,0,Welterweight,be2f4c42148aaa0d,Jake Matthews,,,Tahir Abdullayev,,2026-11-08
+ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,1,,1,Lightweight,01827249d3b138b8,Charles Oliveira,,bf14e890b46e0305,Diego Lopes,,2026-11-08
+ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,2,,0,Heavyweight,a38373934b735770,Alex Pereira,,d38d32acdb6c8ac2,Sergei Pavlovich,,2026-11-08
+ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,3,,0,Flyweight,37ac5668fa9f42aa,Brandon Moreno,,6b565d153901a9e1,Charles Johnson,,2026-11-08
+ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,4,,0,Light Heavyweight,,Quentin Pasley,,3d3b451081ce16e9,Junior Tafa,,2026-11-08
+ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,5,,0,Middleweight,154db60abecdd988,Joe Pyfer,,9a841327b5d824c6,Bo Nickal,,2026-11-08

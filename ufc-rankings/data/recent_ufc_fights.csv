@@ -1,4 +1,18 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+f52a77241dedd0fd,Johnny Walker,34808451782bc5ee,Waldo Cortes Acosta,2026-11-07,W,L,KO/TKO,3,Heavyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,1,51,40,0,0,0,0
+950f97f606ad601f,Tatiana Suarez,c677e653df81851a,Virna Jandiroba,2026-11-07,W,L,U-DEC,3,Women's Strawweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,28,17,0,1,0,1
+28922ab0ce7d617b,Elijah Smith,f27c5b17ac15dad0,Davey Grant,2026-11-07,W,L,KO/TKO,1,Bantamweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,0,11,8,0,0,0,0
+us:3df223aeaacecf3f,Lucas Fernando,9bb21a6ce26860ff,Billy Elekana,2026-11-07,W,L,U-DEC,3,Light Heavyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,64,20,0,1,0,0
+us:eabece0edc2d62ca,Nina Milosevic,29f2d5ce1eef7082,Priscila Cachoeira,2026-11-07,W,L,KO/TKO,2,Women's Bantamweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,45,11,2,0,0,0
+018e6efa6f1415a9,Mitch Raposo,us:0575068a0f83f963,Marcos Degli,2026-11-07,W,L,U-DEC,3,Flyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,71,48,1,0,0,0
+c3fda37faec200fb,Ollie Schmid,9f4cf806ebcfa00e,Keiichiro Nakamura,2026-11-07,W,L,U-DEC,3,Featherweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,1,71,94,1,0,0,0
+af733fdd68401f60,Thomas Petersen,us:e3fc6c1fab298561,Gabriel Lorenco,2026-11-07,W,L,KO/TKO,3,Heavyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,1,57,53,2,0,1,0
+06b4c878c2624c4d,Karine Silva,99ea8e8d3db8f1a9,Gabriella Fernandes,2026-11-07,W,L,U-DEC,3,Women's Flyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,52,44,0,0,0,0
+us:d436f5d55156a521,Murtazali Magomedov,2ccab022787c0132,Jose Delano,2026-11-07,W,L,U-DEC,3,Featherweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,0,43,86,4,0,0,0
+87bd1fc4820e6e6f,Austin Bashi,us:7d4d7583df7eebf9,Carlos Calderon,2026-11-07,W,L,SUB,1,Featherweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,2,1,1,0,1,0
+805498e3922258c7,Andre Petroski,a2abca58544b6a7b,Mantas Kondratavicius,2026-11-07,W,L,KO/TKO,2,Middleweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,56,23,2,0,0,0
+55fc81a9753e8a87,Seokhyeon Ko,93635f958774e503,Wellington Turman,2026-11-07,W,L,U-DEC,3,Welterweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,54,36,6,0,0,0
+us:20a0e4cc5227c117,Jose Souza,4eb7dddb4cd45ec1,Jonny Parsons,2026-11-07,W,L,KO/TKO,1,Welterweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,0,33,15,0,0,0,0
 23819db9f489592d,Tom Nolan,f91a8fe9ad32751f,Renato Moicano,2026-10-31,W,L,KO/TKO,3,Lightweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,1,0,69,9,1,3,0,1
 ef56a8f712d971ef,Jacobe Smith,139240f3f69c1af6,Randy Brown,2026-10-31,W,L,U-DEC,3,Welterweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,40,16,3,0,0,0
 a242f92577351a3c,Cody Durden,cb862700e7767b56,Ode Osbourne,2026-10-31,W,L,U-DEC,3,Flyweight,UFC Fight Night: Moicano vs. Nolan,ufcstats,0,0,35,15,6,0,1,1
