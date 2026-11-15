@@ -1,4 +1,17 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+d405f6e1594c44db,Ciryl Gane,d39a1677910874e9,Josh Hokit,2026-11-14,W,L,U-DEC,5,Heavyweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,237,146,0,3,0,0
+e8904c85658949e8,Kayla Harrison,011485d53d482aca,Amanda Nunes,2026-11-14,W,L,SUB,4,Women's Bantamweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,25,31,3,2,2,0
+b483569c9c54cfc6,Caio Borralho,02e16570ff7efb38,Yousri Belgaroui,2026-11-14,W,L,U-DEC,3,Middleweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,20,28,5,0,1,1
+84ded26cb00e17cf,Uros Medic,b577c6fa8060ff5c,Kevin Holland,2026-11-14,D,D,M-DEC,3,Welterweight,UFC 334: Gane vs. Hokit,ufcstats,0,1,35,53,0,2,0,2
+7b5a6833c40aa5f4,Luis Gurule,us:5182316da3c1d891,Bilal Hasan,2026-11-14,W,L,S-DEC,3,Flyweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,39,52,2,0,0,0
+c5156b7a02344aa1,Stephen Thompson,b592dbfd55f9fa7c,Charles Radtke,2026-11-14,W,L,KO/TKO,3,Welterweight,UFC 334: Gane vs. Hokit,ufcstats,1,0,67,11,0,2,0,0
+5d49240c45a2a624,Chris Duncan,4eb5d85bfd99d0f5,Drew Dober,2026-11-14,W,L,U-DEC,3,Lightweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,61,49,1,0,0,0
+d75d3c014f3a0d70,Terrance McKinney,797fa5336cd3ef3f,Jim Miller,2026-11-14,W,L,KO/TKO,1,Lightweight,UFC 334: Gane vs. Hokit,ufcstats,1,0,19,16,0,0,0,0
+600dc8df28333450,Cesar Almeida,62eb06895e1e4b0b,Donte Johnson,2026-11-14,W,L,KO/TKO,1,Catch Weight,UFC 334: Gane vs. Hokit,ufcstats,2,0,28,16,1,0,0,0
+c47a2d5c6f119c26,Melquizael Costa,b965911ecbb7ea65,Jared Gordon,2026-11-14,W,L,U-DEC,3,Lightweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,54,20,0,4,2,0
+531b1735dc9f2f60,Bia Mesquita,882b8b96d9e44fdf,Macy Chiasson,2026-11-14,W,L,SUB,1,Women's Bantamweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,18,1,1,0,1,0
+bd1074ae3ea8a76e,Juan Diaz,a47743ba4ed6cb92,Alatengheili,2026-11-14,W,L,U-DEC,3,Bantamweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,108,48,0,0,0,0
+debe6f0d96121434,Evan Elder,us:438d497617ecb16e,Samuel Sanches,2026-11-14,W,L,U-DEC,3,Lightweight,UFC 334: Gane vs. Hokit,ufcstats,1,1,105,73,6,0,0,0
 f52a77241dedd0fd,Johnny Walker,34808451782bc5ee,Waldo Cortes Acosta,2026-11-07,W,L,KO/TKO,3,Heavyweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,1,51,40,0,0,0,0
 950f97f606ad601f,Tatiana Suarez,c677e653df81851a,Virna Jandiroba,2026-11-07,W,L,U-DEC,3,Women's Strawweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,0,0,28,17,0,1,0,1
 28922ab0ce7d617b,Elijah Smith,f27c5b17ac15dad0,Davey Grant,2026-11-07,W,L,KO/TKO,1,Bantamweight,UFC Fight Night: Cortes Acosta vs. Walker,ufcstats,1,0,11,8,0,0,0,0
