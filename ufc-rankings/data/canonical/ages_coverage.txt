@@ -1,9 +1,9 @@
-Fighter DOB coverage — generated 2026-11-15
+Fighter DOB coverage — generated 2026-11-22
 Registry fighters : 2693
   with DOB        : 2419 (90%)
-  from Wikidata   : 2023
-  from Sherdog    : 396
-Active (fought ≤36mo): 834, with DOB 752 (90%)
+  from Wikidata   : 2026
+  from Sherdog    : 393
+Active (fought ≤36mo): 833, with DOB 751 (90%)
 Rejected by career-plausibility guard: 6
   ✗ Carlos Felipe (wikidata 1960-09-20): debut age 60 outside 16–47
   ✗ Jason Tan (wikidata 2000-01-01): debut age 7 outside 16–47

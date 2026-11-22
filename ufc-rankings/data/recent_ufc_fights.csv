@@ -1,4 +1,16 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+0b43bf0acbd22ca3,Navajo Stirling,d649fe1ea4499ea7,Jiri Prochazka,2026-11-21,W,L,KO/TKO,2,Light Heavyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,1,0,48,23,0,0,0,0
+f82c365cb6b6a2e8,Kevin Vallejos,9cbf77b62e6769c8,Aljamain Sterling,2026-11-21,W,L,U-DEC,3,Featherweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,37,32,0,1,0,0
+fc949bd38e5955fc,Dan Hooker,3f3f90729e314479,Brian Ortega,2026-11-21,W,L,U-DEC,3,Lightweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,146,70,0,2,0,1
+c921a062105cb950,Kyoji Horiguchi,31bcb5ce3debb8df,Asu Almabayev,2026-11-21,W,L,U-DEC,3,Flyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,17,8,1,7,2,0
+331d3f58e32980ad,Ikram Aliskerov,fef78cb6d5f39398,Jared Cannonier,2026-11-21,W,L,U-DEC,3,Middleweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,39,20,4,0,3,0
+40a4d73f3a51ca65,Santiago Luna,d7d6ffc0db64fe1e,Aleksandre Topuria,2026-11-21,W,L,S-DEC,3,Bantamweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,142,65,0,0,0,0
+395835d15985848e,Tallison Teixeira,dcf805bf4b210fb9,Shamil Gaziev,2026-11-21,W,L,U-DEC,3,Heavyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,47,15,0,0,0,0
+693be865c2fb6f37,Amir Albazi,14a2fa2dd23e71d3,Alessandro Costa,2026-11-21,W,L,SUB,3,Flyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,1,29,13,7,5,1,0
+us:e047d3b541afd4a7,Tahir Abdullayev,be2f4c42148aaa0d,Jake Matthews,2026-11-21,W,L,U-DEC,3,Welterweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,32,18,5,1,0,1
+4391524b4ad67007,Dom Mar Fan,e6bdebff94eddc25,Nikolas Motta,2026-11-21,W,L,U-DEC,3,Lightweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,1,59,14,4,0,0,0
+c3fd5865a09e741a,Diyar Nurgozhay,us:92b5f4ee9ff40321,Alik Lorenz,2026-11-21,W,L,KO/TKO,2,Light Heavyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,1,0,37,18,2,0,0,0
+us:ccf25f81fcdaecb4,John Mitchell,us:5f183a54b8875e61,Shoaib Yousaf,2026-11-21,W,L,KO/TKO,1,Lightweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,1,0,26,16,0,0,0,0
 d405f6e1594c44db,Ciryl Gane,d39a1677910874e9,Josh Hokit,2026-11-14,W,L,U-DEC,5,Heavyweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,237,146,0,3,0,0
 e8904c85658949e8,Kayla Harrison,011485d53d482aca,Amanda Nunes,2026-11-14,W,L,SUB,4,Women's Bantamweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,25,31,3,2,2,0
 b483569c9c54cfc6,Caio Borralho,02e16570ff7efb38,Yousri Belgaroui,2026-11-14,W,L,U-DEC,3,Middleweight,UFC 334: Gane vs. Hokit,ufcstats,0,0,20,28,5,0,1,1
