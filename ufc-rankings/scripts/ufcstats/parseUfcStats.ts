@@ -38,7 +38,7 @@ function toISO(s: string): string | null {
 export function parseEventsList(html: string): UfcStatsEvent[] {
   const out: UfcStatsEvent[] = [];
   const re =
-    /<a href="(https?:\/\/ufcstats\.com\/event-details\/([a-f0-9]+))"[^>]*>\s*([\s\S]*?)<\/a>\s*<span class="b-statistics__date">\s*([\s\S]*?)<\/span>/g;
+    /<a href="((?:https?:\/\/(?:www\.)?ufcstats\.com)?\/event-details\/([a-f0-9]+))"[^>]*>\s*([\s\S]*?)<\/a>\s*<span class="b-statistics__date">\s*([\s\S]*?)<\/span>/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(html))) {
     out.push({

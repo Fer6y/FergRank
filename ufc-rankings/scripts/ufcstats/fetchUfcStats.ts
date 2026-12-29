@@ -16,7 +16,9 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 
-const BASE = 'http://ufcstats.com';
+// Canonical host since ~2026-11 (bare/http 301s here). Must be the final host, not a
+// redirecting one: a 301 turns the /__c proof POST into a GET and drops the answer.
+const BASE = 'https://www.ufcstats.com';
 const CACHE_DIR = path.join(process.cwd(), 'data', '.ufcstats_cache');
 const UA =
   process.env.UFCSTATS_UA ??
@@ -55,7 +57,7 @@ function isChallenge(html: string): boolean {
 }
 
 // Find the smallest n whose sha256("<nonce>:<n>") hex starts with `zeros` zeros.
-function solvePow(nonce: string, zeros: number): number {
+export function solvePow(nonce: string, zeros: number): number {
   const target = '0'.repeat(zeros);
   for (let n = 0; ; n++) {
     const h = crypto.createHash('sha256').update(`${nonce}:${n}`).digest('hex');
@@ -80,13 +82,23 @@ async function rawGet(url: string): Promise<{ res: Response; html: string }> {
   }
 }
 
+// Read the nonce + required zero count off the challenge page. The difficulty was
+// `new Array(2+1).join('0')` until ~2026-11-22 and is a literal `target="00"` since;
+// both forms are accepted. Anything else (a CAPTCHA, a different algorithm) throws —
+// that is a stop-and-look signal, never something to work around.
+export function parseChallenge(html: string): { nonce: string; zeros: number } {
+  const nonce = html.match(/\bnonce\s*=\s*"([^"]+)"/)?.[1];
+  const literal = html.match(/\btarget\s*=\s*"(0+)"/)?.[1];
+  const zeros = literal ? literal.length : parseInt(html.match(/new Array\((\d+)\s*\+\s*1\)/)?.[1] ?? '', 10);
+  if (!nonce || !Number.isFinite(zeros)) throw new Error('ufcstats challenge: could not parse nonce/target');
+  if (zeros > MAX_POW_ZEROS) throw new Error(`ufcstats challenge: implausible difficulty (${zeros} zeros) — parser likely stale`);
+  return { nonce, zeros };
+}
+
 // Parse the challenge page, solve the PoW, POST it to /__c to earn the clearance
 // cookie (captured into the jar).
 async function clearChallenge(challengeHtml: string): Promise<void> {
-  const nonce = challengeHtml.match(/var nonce="([^"]+)"/)?.[1];
-  const zeros = parseInt(challengeHtml.match(/new Array\((\d+)\s*\+\s*1\)/)?.[1] ?? '', 10);
-  if (!nonce || !Number.isFinite(zeros)) throw new Error('ufcstats challenge: could not parse nonce/target');
-  if (zeros > MAX_POW_ZEROS) throw new Error(`ufcstats challenge: implausible difficulty (${zeros} zeros) — parser likely stale`);
+  const { nonce, zeros } = parseChallenge(challengeHtml);
   const n = solvePow(nonce, zeros);
 
   await throttle();
@@ -98,7 +110,7 @@ async function clearChallenge(challengeHtml: string): Promise<void> {
       ...(cookieHeader() ? { Cookie: cookieHeader() } : {}),
     },
     body: `nonce=${encodeURIComponent(nonce)}&n=${n}`,
-    redirect: 'follow',
+    redirect: 'manual', // a followed 301 would silently become a GET — fail loudly instead
   });
   absorbCookies(res);
   if (!(res.status >= 200 && res.status < 300)) throw new Error(`ufcstats /__c rejected the proof (HTTP ${res.status})`);
@@ -107,7 +119,8 @@ async function clearChallenge(challengeHtml: string): Promise<void> {
 // Cache-aware GET that transparently clears the PoW gate. Returns real page HTML.
 export async function getPage(url: string, opts: { force?: boolean; cacheKey?: string } = {}): Promise<string> {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
-  const key = (opts.cacheKey ?? url).replace(/[^A-Za-z0-9_-]/g, '_');
+  // Keyed on the pre-move host so pages cached before the www/https switch still hit.
+  const key = (opts.cacheKey ?? url.replace(BASE, 'http://ufcstats.com')).replace(/[^A-Za-z0-9_-]/g, '_');
   const file = path.join(CACHE_DIR, `${key}.html`);
   if (!opts.force && fs.existsSync(file)) return fs.readFileSync(file, 'utf-8');
   // Offline guard (tests): never hit the network on a cache miss — throw instead.
