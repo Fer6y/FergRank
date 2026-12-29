@@ -1,0 +1,32 @@
+/* Samples own the whole viewport: hide the live chrome (header + analyst dock). */
+body:has([data-samples]) > header, body:has([data-samples]) > button, body:has([data-samples]) > div { display: none; }
+[data-samples] { font-variant-numeric: tabular-nums; }
+[data-samples] a { cursor: pointer; }
+[data-samples] a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.smp-switch { display: flex; justify-content: space-between; gap: 12px; background: #fff; color: #111; font: 500 13px/1 system-ui; padding: 0 12px; }
+.smp-switch span { display: flex; }
+.smp-switch a { padding: 10px; color: #555; white-space: nowrap; }
+.smp-switch a[aria-current] { color: #000; box-shadow: inset 0 -3px #000; }
+
+/* Shared step chart — each direction sets --line/--w/--l/--grid */
+.steps-plot { position: relative; height: 250px; margin: 18px 40px 0 6px; }
+.steps-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.steps-plot path { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.steps-grid { position: absolute; left: 0; right: 0; font-style: normal; border-top: 1px solid var(--grid); }
+.steps-grid b { position: absolute; left: calc(100% + 12px); top: -8px; font-size: 11px; font-weight: 500; color: var(--dim); }
+.steps-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px; background: var(--w); border-radius: var(--dot-r, 50%); box-shadow: 0 0 0 2px var(--surf); }
+.steps-dot.r-L { background: var(--l); }
+.steps-dot.r-D { background: var(--dim); }
+.steps-dot em { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.steps-dot em.above { bottom: 15px; } .steps-dot em.below { top: 15px; }
+.steps-dot em.end { left: auto; right: 0; transform: none; } .steps-dot em.start { left: 0; transform: none; }
+.steps-x { position: relative; height: 24px; margin: 6px 40px 0 6px; font-size: 12px; color: var(--dim); }
+.steps-x span { position: absolute; transform: translateX(-50%); }
+@media (max-width: 640px) { .steps-plot { height: 210px; } .steps-dot em { font-size: 12px; } .steps-x span:nth-child(even) { display: none; } }
+
+/* Shared slope chart */
+.sl-h { display: flex; justify-content: space-between; padding: 0 0 6px; font-weight: 700; } .sl-h span { width: 112px; } .sl-h span:first-child { text-align: right; }
+.slope { position: relative; } .slope svg { position: absolute; left: 120px; right: 120px; width: calc(100% - 240px); height: 100%; overflow: visible; } .slope path { fill: none; stroke-width: 1.5; stroke: var(--sl-flat, var(--line)); } .slope .hi { stroke: var(--sl-hi); stroke-width: 2.5; } .slope .lo { stroke: var(--sl-lo); stroke-width: 2.5; }
+.slope span { position: absolute; transform: translateY(-50%); white-space: nowrap; width: 112px; font-size: 12.5px; } .slope .L { left: 0; text-align: right; } .slope .R { right: 0; } .slope b { display: inline-block; min-width: 16px; text-align: center; } .slope .only { color: var(--dim); }
+body:has([data-samples]) nextjs-portal { display: none; }
+@media (max-width: 640px) { .smp-switch { padding: 0 4px; gap: 0; font-size: 12px; } .smp-switch a { padding: 10px 6px; } }
