@@ -10,6 +10,18 @@ below; leave them where they are — scripts diff against them.
 
 ---
 
+## 2026-12-29
+
+- **Weekly ingest now catches up on missed weeks by itself.** The fixed 8-day discovery window meant
+  any card missed during an outage stayed missing unless someone passed `--days N`. With no `--days`,
+  step 1 now looks back to the newest card already in `recent_ufc_fights.csv` (8-day minimum); the
+  names + date merge makes re-pulling that card harmless. `--days` still overrides. Tested offline;
+  not yet run against the live site, and the Dec 5 and Dec 12 cards are still to be ingested.
+- **Scheduled push failures diagnosed, not fixed:** git on this Mac has no GitHub login in the
+  keychain (`git push --dry-run` fails the same way outside launchd), so the job commits locally only.
+
+---
+
 ## 2026-12-28
 
 - **Weekly ingest outage (2026-11-29 → 12-27, five runs) diagnosed; ufcstats fetcher fixed. Data not

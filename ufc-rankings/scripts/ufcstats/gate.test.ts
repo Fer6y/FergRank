@@ -3,7 +3,7 @@
 import assert from 'assert';
 import crypto from 'crypto';
 import { parseChallenge, solvePow } from './fetchUfcStats';
-import { parseEventsList } from './parseUfcStats';
+import { parseEventsList, discoveryStart } from './parseUfcStats';
 
 // 2026-11+ page: literal target. This form broke five weekly ingests.
 const literal = `<p>Checking your browser…</p><script>var nonce="5d976e4324af8833",
@@ -34,5 +34,12 @@ for (const host of ['http://ufcstats.com', 'https://www.ufcstats.com', '']) {
   const [e] = parseEventsList(html);
   assert.deepStrictEqual([e?.eventId, e?.date], ['cbf69fa846c7e3ee', '2026-12-05'], `host "${host}"`);
 }
+
+// The window reaches back over missed weeks; 8 days is the floor, --days wins.
+const held = ['2026-11-14', '2026-11-21', 'garbage', '2027-05-01'];
+assert.strictEqual(discoveryStart(held, '2027-01-03', null), '2026-11-21');
+assert.strictEqual(discoveryStart(['2027-01-02'], '2027-01-03', null), '2026-12-26');
+assert.strictEqual(discoveryStart([], '2027-01-03', null), '2026-12-26');
+assert.strictEqual(discoveryStart(held, '2027-01-03', 3), '2026-12-31');
 
 console.log('✅ ufcstats gate + events-list tests passed');

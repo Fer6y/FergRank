@@ -69,8 +69,9 @@ Everything else is a local file.
   `recent_ufc_fights.csv` (same schema + accumulate-merge as the Sherdog
   builder, IDs resolved by name). **Changed between 2026-11-22 and 11-29**: the site now
   301s to `https://www.ufcstats.com` and writes the gate's difficulty as a literal
-  (`target="00"`); same proof-of-work, robots.txt allows all. After missed weeks pass
-  `--days N` — the default 8-day window silently skips older cards.
+  (`target="00"`); same proof-of-work, robots.txt allows all. The default window
+  reaches back to the newest card already held (min 8 days), so missed weeks catch
+  up on the next good run; `--days N` overrides.
   `buildUpcomingFromUfcStats.ts` (announced
   matchups → `upcoming_fights.csv`) was **superseded 2026-07-09** by the ufc.com
   card source in §D and retired to fallback.

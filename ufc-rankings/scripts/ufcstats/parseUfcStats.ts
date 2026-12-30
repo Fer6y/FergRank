@@ -196,3 +196,15 @@ if (process.argv[1] && /parseUfcStats\.ts$/.test(process.argv[1])) {
     if (events.length > 15) console.log(`  … +${events.length - 15} more`);
   }
 }
+
+// First date the weekly run should look at. Without an explicit --days it reaches
+// back to the newest card we already hold (never less than 8 days), so a run of
+// failed weeks is picked up by the next good one instead of being skipped silently.
+// Re-pulling the newest held card is harmless: the merge is keyed on names + date.
+export function discoveryStart(heldDates: string[], today: string, days: number | null): string {
+  const back = (n: number) => new Date(Date.parse(today) - n * 86400_000).toISOString().slice(0, 10);
+  if (days) return back(days);
+  const newest = heldDates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today).sort().pop();
+  const floor = back(8);
+  return newest && newest < floor ? newest : floor;
+}

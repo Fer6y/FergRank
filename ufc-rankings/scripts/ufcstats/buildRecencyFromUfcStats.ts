@@ -10,14 +10,15 @@
 // for a clean drop-in (wiring metrics into Elo is a separate, golden-master-gated step).
 //
 // ⚠️  Run by YOU or CI at build time — never the app, never Claude. Flags:
-//   --days N     discovery window (default 8)
+//   --days N     force the discovery window (default: back to the newest card we
+//                already hold, at least 8 days — so missed weeks catch up alone)
 //   --dry        parse + print rows, write nothing
 //   (UFCSTATS_OFFLINE=1 in env → never crawl; only read cached pages — for tests)
 import fs from 'fs';
 import path from 'path';
 import { loadAllData } from '../../src/lib/loadData';
 import { getPage, UFCSTATS_BASE } from './fetchUfcStats';
-import { parseEventsList, parseEventPage } from './parseUfcStats';
+import { parseEventsList, parseEventPage, discoveryStart } from './parseUfcStats';
 import { splitCsvLine, recencyKey } from '../sherdog/buildRecencyPatch';
 
 const OUT = path.join(process.cwd(), 'data', 'recent_ufc_fights.csv');
@@ -29,9 +30,9 @@ const METRIC_COLS = 'kd1,kd2,str1,str2,td1,td2,sub1,sub2';
 const HEAD = `fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,${METRIC_COLS}`;
 const BASE_COLS = 12; // columns before the metric block
 
-interface Args { days: number; dry: boolean; }
+interface Args { days: number | null; dry: boolean; }
 function parseArgs(argv: string[]): Args {
-  const a: Args = { days: 8, dry: false };
+  const a: Args = { days: null, dry: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--days') a.days = Math.max(1, parseInt(argv[++i] ?? '8', 10) || 8);
     else if (argv[i] === '--dry') a.dry = true;
@@ -66,7 +67,10 @@ async function main() {
     if (f.source === 'fights' && f.eventDate) cutoffMs = Math.max(cutoffMs, f.eventDate.getTime());
   }
   const today = new Date().toISOString().slice(0, 10);
-  const windowStart = new Date(Date.now() - args.days * 86400_000).toISOString().slice(0, 10);
+  const heldDates = fs.existsSync(OUT)
+    ? fs.readFileSync(OUT, 'utf-8').split('\n').slice(1).filter(Boolean).map((ln) => splitCsvLine(ln)[4] ?? '')
+    : [];
+  const windowStart = discoveryStart(heldDates, today, args.days);
 
   // 1. Discover recent COMPLETED UFC cards in the window (and newer than Fights.csv).
   const listHtml = await getPage(EVENTS_URL, { force: !process.env.UFCSTATS_OFFLINE });
@@ -77,7 +81,7 @@ async function main() {
   const events = listed.filter(
     (e) => e.date && e.date <= today && e.date >= windowStart && new Date(e.date).getTime() > cutoffMs,
   );
-  console.log(`[ufcstats] ${events.length} completed UFC card(s) in the last ${args.days}d, newer than Fights.csv:`);
+  console.log(`[ufcstats] ${events.length} completed UFC card(s) since ${windowStart}, newer than Fights.csv:`);
   for (const e of events) console.log(`   • ${e.date}  ${e.name}  [${e.eventId}]`);
 
   // 2. Pull each card's bouts → recency rows.

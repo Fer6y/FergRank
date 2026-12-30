@@ -26,7 +26,7 @@
 //
 // Run from ufc-rankings/:
 //   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts            # full run
-//   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts --days 14 # widen discovery
+//   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts --days 14 # force the window (default: auto catch-up)
 //   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts --skip-fetch  # reuse cache (offline-ish)
 //   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts --no-bless    # report, don't re-baseline
 //   node_modules/.bin/jiti scripts/sherdog/weeklyUpdate.ts --dry         # print the plan, run nothing
@@ -34,9 +34,9 @@ import { execSync } from 'child_process';
 
 const JITI = 'node_modules/.bin/jiti';
 
-interface Args { days: number; skipFetch: boolean; noBless: boolean; dry: boolean; }
+interface Args { days: number | null; skipFetch: boolean; noBless: boolean; dry: boolean; }
 function parseArgs(argv: string[]): Args {
-  const args: Args = { days: 8, skipFetch: false, noBless: false, dry: false };
+  const args: Args = { days: null, skipFetch: false, noBless: false, dry: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--days') args.days = Math.max(1, parseInt(argv[++i] ?? '8', 10) || 8);
@@ -59,7 +59,7 @@ function buildPlan(args: Args): Step[] {
   // crosswalk (ufcstats names ARE our names). Clears ufcstats's transparent PoW
   // gate itself (see fetchUfcStats.ts).
   const offlineFlag = args.skipFetch ? 'UFCSTATS_OFFLINE=1 ' : '';
-  steps.push({ label: '1/8 buildRecencyFromUfcStats (discover + parse + patch)', cmd: `${offlineFlag}${JITI} scripts/ufcstats/buildRecencyFromUfcStats.ts --days ${args.days}`, network: true, fatal: true });
+  steps.push({ label: '1/8 buildRecencyFromUfcStats (discover + parse + patch)', cmd: `${offlineFlag}${JITI} scripts/ufcstats/buildRecencyFromUfcStats.ts${args.days ? ` --days ${args.days}` : ''}`, network: true, fatal: true });
   // Refresh the committed official-rankings snapshot from live Octagon. NON-FATAL:
   // if Octagon is down/empty the build script keeps the last-known-good file, so a
   // rankings-source hiccup never blocks the fight-data ingest. This is what keeps
@@ -94,7 +94,7 @@ function main() {
 
   console.log('═══════════════════════════════════════════════════════════════');
   console.log('  WEEKLY UFC AUTO-INGEST');
-  console.log(`  days=${args.days} skipFetch=${args.skipFetch} noBless=${args.noBless} dry=${args.dry}`);
+  console.log(`  days=${args.days ?? 'auto'} skipFetch=${args.skipFetch} noBless=${args.noBless} dry=${args.dry}`);
   console.log('═══════════════════════════════════════════════════════════════');
 
   if (args.dry) {
