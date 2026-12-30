@@ -67,7 +67,11 @@ Everything else is a local file.
   transparent SHA-256 proof-of-work gate, `parseUfcStats.ts` parses the events
   list + per-bout results/metrics, `buildRecencyFromUfcStats.ts` writes
   `recent_ufc_fights.csv` (same schema + accumulate-merge as the Sherdog
-  builder, IDs resolved by name). `buildUpcomingFromUfcStats.ts` (announced
+  builder, IDs resolved by name). **Changed between 2026-11-22 and 11-29**: the site now
+  301s to `https://www.ufcstats.com` and writes the gate's difficulty as a literal
+  (`target="00"`); same proof-of-work, robots.txt allows all. After missed weeks pass
+  `--days N` — the default 8-day window silently skips older cards.
+  `buildUpcomingFromUfcStats.ts` (announced
   matchups → `upcoming_fights.csv`) was **superseded 2026-07-09** by the ufc.com
   card source in §D and retired to fallback.
 

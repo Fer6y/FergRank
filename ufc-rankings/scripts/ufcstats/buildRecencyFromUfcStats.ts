@@ -70,7 +70,11 @@ async function main() {
 
   // 1. Discover recent COMPLETED UFC cards in the window (and newer than Fights.csv).
   const listHtml = await getPage(EVENTS_URL, { force: !process.env.UFCSTATS_OFFLINE });
-  const events = parseEventsList(listHtml).filter(
+  const listed = parseEventsList(listHtml);
+  // The index always lists dozens of past cards; zero means the markup moved, and
+  // carrying on would report a clean "no new cards" week.
+  if (!listed.length) throw new Error('ufcstats: events list parsed to 0 events — page format changed');
+  const events = listed.filter(
     (e) => e.date && e.date <= today && e.date >= windowStart && new Date(e.date).getTime() > cutoffMs,
   );
   console.log(`[ufcstats] ${events.length} completed UFC card(s) in the last ${args.days}d, newer than Fights.csv:`);

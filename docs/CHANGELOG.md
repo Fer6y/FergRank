@@ -10,6 +10,21 @@ below; leave them where they are — scripts diff against them.
 
 ---
 
+## 2026-12-28
+
+- **Weekly ingest outage (2026-11-29 → 12-27, five runs) diagnosed; ufcstats fetcher fixed. Data not
+  yet backfilled.** ufcstats kept its transparent SHA-256 proof-of-work but changed the page: the
+  difficulty is now a literal `target="00"` instead of `new Array(2+1)`, so `clearChallenge()` threw.
+  Not a CAPTCHA or block; robots.txt is `Allow: /`. Two further failures sat behind it: the site now
+  301s to `https://www.ufcstats.com`, which turns the proof POST into a GET, and `parseEventsList`
+  only matched bare-host links, so www links would have parsed to zero events and reported a clean
+  "no new cards" week. Fixed: both challenge forms, canonical host, host-tolerant links, no followed
+  redirect on the POST, and a hard error when the events list is empty. New offline suite
+  `scripts/ufcstats/gate.test.ts` is in `npm test`. Verified against the captured live challenge page
+  with a stubbed network; the live crawl itself had not been run when this was written.
+
+---
+
 ## 2026-11-04
 
 - **Security: Next.js 16.3.0 → 16.4.5; `npm audit` production scope 6 → 0 (was 1 critical, 4 high,
