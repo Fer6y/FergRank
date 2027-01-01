@@ -1,32 +1,36 @@
 event_id,event_name,event_date,bout_order,section,is_main_event,weight_class,fighter1_ourId,fighter1_name,fighter1_sherdogId,fighter2_ourId,fighter2_name,fighter2_sherdogId,fetched_at
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,1,main,1,Middleweight,5842f43eb1269085,Israel Adesanya,,0d9f2d60c2483ea0,Shara Magomedov,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,2,main,0,Welterweight,302c7dcb0fec325e,Ian Machado Garry,,8ab1b5cdf84d546b,Yaroslav Amosov,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,3,main,0,Heavyweight,e61d510091019852,Serghei Spivac,,3f143ed5d6b45e39,Mario Pinto,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,4,main,0,Welterweight,,Levan Chokheli,,966e46aafac530c8,Islam Dulatov,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,5,main,0,Lightweight,96b8d95c6822ab2b,Mairon Santos,,,Akbar Abdullaev,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,6,main,0,Light Heavyweight,,Magomed Tuchalov,,4b69b3ef64951c28,Ion Cutelaba,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,7,prelim,0,Flyweight,0125dc31ba4e5f14,Bruno Silva,,ef6f7cfd5d5972b3,Jafel Filho,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,8,prelim,0,Light Heavyweight,14d9402cd3d121ac,Uran Satybaldiev,,,Ivan Gnizditskiy,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,9,prelim,0,Middleweight,430417004f18f7de,Marco Tulio,,f38e417c84745f67,JunYong Park,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,10,prelim,0,Bantamweight,,Pavel Andrusca,,,Mahammadali Osmanli,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,11,prelim,0,Middleweight,,Modestino Rodrigues,,,Matthieu Duclos,,2026-11-22
-ufc-fight-night-december-05-2026,UFC Fight Night - Adesanya vs. Magomedov,2026-12-05,12,prelim,0,Bantamweight,,Abdul Hussein,,205e928621a6f62d,Hecher Sosa,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,1,main,1,Lightweight,01827249d3b138b8,Charles Oliveira,,bf14e890b46e0305,Diego Lopes,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,2,main,0,Heavyweight,a38373934b735770,Alex Pereira,,d38d32acdb6c8ac2,Sergei Pavlovich,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,3,main,0,Flyweight,37ac5668fa9f42aa,Brandon Moreno,,6b565d153901a9e1,Charles Johnson,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,4,main,0,Bantamweight,ce34ff82b87a876a,Kyler Phillips,,82f88b53fc143497,Ethyn Ewing,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,5,main,0,Middleweight,c212ca8a9b232259,Damian Pinas,,b6000d01b31a6fe6,Baisangur Susurkaev,,2026-11-22
-ufc-335,UFC 335 - Oliveira vs. Lopes,2026-12-12,6,early,0,Light Heavyweight,,Quentin Pasley,,3d3b451081ce16e9,Junior Tafa,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,1,,1,,5a9c4dff8eee3cd8,Yair Rodriguez,,a49129adb0dad63b,Steve Garcia,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,2,,0,,27dc95be9b98006d,Daniel Rodriguez,,,Roberto Soldić,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,3,,0,,deee560a8bc1dd80,Geoff Neal,,9fc426aaa44255d9,Chris Curtis,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,4,,0,,b64bdbe0d3e4c9aa,Chidi Njokuani,,1979d2ef989e7265,Ignacio Bahamondes,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,5,,0,,a987d4a821166828,Ryan Spann,,fd041fcc21cc505d,Louie Sutherland,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,6,,0,,3efa6683f90baf91,Kennedy Nzechukwu,,5ffade352e5b635f,Elisha Ellison,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,7,,0,,bcfa27125bcecc19,Gilbert Urbina,,1e98be9c8709b029,Robert Valentin,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,8,,0,,201260e3416bc322,Alden Coria,,,Michael Aljarouj,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,9,,0,,92120440fcb28c7e,Diego Ferreira,,bb76e767e4bf0b9a,MarQuel Mederos,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,10,,0,,,Magomed Zaynukov,,,Piero Guaylupo,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,11,,0,,,John Garza,,4ffd2b01b7394143,Toshiomi Kazama,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,12,,0,,7d1e163720b62145,Steven Asplund,,dad588f3f326aac8,Gokhan Saricam,,2026-11-22
-ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,13,,0,,,Sam Hughes,,,Karolina Kowalkiewicz,,2026-11-22
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,1,main,1,Featherweight,5a9c4dff8eee3cd8,Yair Rodriguez,,a49129adb0dad63b,Steve Garcia,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,2,main,0,Welterweight,27dc95be9b98006d,Daniel Rodriguez,,,Roberto Soldić,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,3,main,0,Welterweight,b64bdbe0d3e4c9aa,Chidi Njokuani,,1979d2ef989e7265,Ignacio Bahamondes,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,4,main,0,Welterweight,deee560a8bc1dd80,Geoff Neal,,9fc426aaa44255d9,Chris Curtis,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,5,main,0,Lightweight,92120440fcb28c7e,Diego Ferreira,,bb76e767e4bf0b9a,MarQuel Mederos,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,6,main,0,Lightweight,,Magomed Zaynukov,,,Piero Guaylupo,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,7,prelim,0,Heavyweight,7d1e163720b62145,Steven Asplund,,dad588f3f326aac8,Gokhan Saricam,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,8,prelim,0,Middleweight,bcfa27125bcecc19,Gilbert Urbina,,1e98be9c8709b029,Robert Valentin,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,9,prelim,0,Heavyweight,a987d4a821166828,Ryan Spann,,fd041fcc21cc505d,Louie Sutherland,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,10,prelim,0,Flyweight,201260e3416bc322,Alden Coria,,,Michael Aljarouj,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,11,prelim,0,Heavyweight,3efa6683f90baf91,Kennedy Nzechukwu,,5ffade352e5b635f,Elisha Ellison,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,12,prelim,0,Women's Strawweight,c87f8c1d3d4d01fe,Sam Hughes,,21a656cdfc9d8398,Karolina Kowalkiewicz,,2027-01-01
+ufc-fight-night-january-16-2027,UFC Fight Night - Rodriguez vs. Garcia,2027-01-16,13,prelim,0,Bantamweight,,John Garza,,4ffd2b01b7394143,Toshiomi Kazama,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,1,,1,Welterweight,25398aa8ac7d221b,Sean Brady,,03b527306e0b57c8,Gabriel Bonfim,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,2,,0,Featherweight,40b55b6c6b38eb80,Pat Sabatini,,aad8e24798f0a89f,Vinicius Oliveira,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,3,,0,Heavyweight,de831203e050cdaf,Curtis Blaydes,,41e41e4d372a0ff3,Tyrell Fortune,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,4,,0,Welterweight,3fd27e0b217d2b7b,Neil Magny,,1dbb544d1b5ac196,Daniil Donchenko,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,5,,0,Middleweight,938dc74b9de9c415,Azamat Bekoev,,cfceff9b0a52347d,Eric McConico,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,6,,0,Featherweight,47dfe6ac6c9121a0,Yadier del Valle,,,Ezra Elliot,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,7,,0,Light Heavyweight,,Damian Piwowarczyk,,dad9b43cf7480f68,Felipe Franco,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,8,,0,Middleweight,,Trent Miller,,28061eae5a6884c3,Nick Klein,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,9,,0,Featherweight,9dd44108e3e1b102,Ramon Taveras,,,Roman Puga,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,10,,0,Featherweight,d42c88019231799d,Jamall Emmers,,,Ramiro Jimenez,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,11,,0,Women's Strawweight,,Anna Melisano,,,Marina Spasić,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,12,,0,Welterweight,d8436984de79cc6e,Ty Miller,,,Christopher Alvidrez,,2027-01-01
+ufc-fight-night-january-23-2027,UFC Fight Night - Brady vs. Bonfim,2027-01-23,13,,0,Women's Bantamweight,,Smilla Sundell,,a11db5b1e98120ae,Melissa Mullins,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,1,,1,Flyweight Title,eff3824cc383d8db,Joshua Van,,0cdf094ed2a15c5e,Manel Kape,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,2,,0,Welterweight Interim Title,c72157b5062f45ef,Carlos Prates,,5561fca8c897f0bf,Michael Morales,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,3,,0,Heavyweight,,Gable Steveson,,,Terrance Chatman,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,4,,0,Lightweight,60dd552a80e10dab,Lance Gibson Jr.,,6539dfcd12383095,Michael Johnson,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,5,,0,Middleweight,f9f4bfae4f5773bb,Marc-Andre Barriault,,7bea6275b1fcbfa4,Tresean Gore,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,6,,0,Bantamweight,1f5d82279eb460df,Serhiy Sidey,,,Louis Lee Scott,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,7,,0,Heavyweight,b1ef5cbd50ee7312,Tanner Boser,,,José Montanha,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,8,,0,Welterweight,,Cam Nelson,,,Sean Clancy Jr.,,2027-01-01
+ufc-336,UFC 336 - Van vs. Kape,2027-01-30,9,,0,Middleweight,3428d93a94413bec,Julien Leblanc,,,Vlasto Čepo,,2027-01-01

@@ -1,4 +1,30 @@
 fighter1_ourId,fighter1_name,fighter2_ourId,fighter2_name,date,result1,result2,method,round,weightClass,eventName,source,kd1,kd2,str1,str2,td1,td2,sub1,sub2
+bf14e890b46e0305,Diego Lopes,01827249d3b138b8,Charles Oliveira,2026-12-12,W,L,KO/TKO,1,Lightweight,UFC 335: Oliveira vs. Lopes,ufcstats,1,0,7,7,0,0,0,0
+a38373934b735770,Alex Pereira,d38d32acdb6c8ac2,Sergei Pavlovich,2026-12-12,W,L,KO/TKO,2,Heavyweight,UFC 335: Oliveira vs. Lopes,ufcstats,1,0,28,25,0,0,0,0
+37ac5668fa9f42aa,Brandon Moreno,6b565d153901a9e1,Charles Johnson,2026-12-12,W,L,U-DEC,3,Flyweight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,99,56,3,1,0,0
+b965911ecbb7ea65,Jared Gordon,70838bdc207b5308,King Green,2026-12-12,W,L,U-DEC,3,Catch Weight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,40,47,3,1,0,0
+c212ca8a9b232259,Damian Pinas,us:54c2576b7f2f1f57,Chris Ewert,2026-12-12,W,L,KO/TKO,1,Light Heavyweight,UFC 335: Oliveira vs. Lopes,ufcstats,1,0,27,19,0,0,0,0
+82f88b53fc143497,Ethyn Ewing,ce34ff82b87a876a,Kyler Phillips,2026-12-12,W,L,U-DEC,3,Bantamweight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,129,82,0,0,0,0
+8a1aa5c3cd50dedf,Cody Haddon,e9c6e0620732ca67,Chris Gutierrez,2026-12-12,W,L,SUB,2,Bantamweight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,12,10,4,0,1,1
+3d3b451081ce16e9,Junior Tafa,us:15b1f83a90302adf,Quentin Pasley,2026-12-12,W,L,KO/TKO,1,Catch Weight,UFC 335: Oliveira vs. Lopes,ufcstats,1,0,13,21,0,2,0,0
+f1e147aea98607af,Michelle Montague,6b78ac6d81912745,Jacqueline Cavalcanti,2026-12-12,W,L,SUB,2,Women&#x27;s Bantamweight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,16,37,1,0,1,0
+aa2eba7c7b37e442,John Yannis,d4d40a862922e25b,Malcolm Wellmaker,2026-12-12,W,L,S-DEC,3,Featherweight,UFC 335: Oliveira vs. Lopes,ufcstats,2,0,103,83,1,0,0,0
+dddaac197e3946ca,Angela Hill,1a5943119d358e11,Shanelle Dyer,2026-12-12,W,L,U-DEC,3,Women&#x27;s Strawweight,UFC 335: Oliveira vs. Lopes,ufcstats,0,0,97,121,1,0,0,0
+us:b4ebc1539a08054b,Roque Conceicao,us:bf60dd3256801649,Nilson Rojas,2026-12-12,W,L,U-DEC,3,Flyweight,UFC 335: Oliveira vs. Lopes,ufcstats,1,0,84,53,2,0,0,0
+87802dddb1e85813,Roman Kopylov,5842f43eb1269085,Israel Adesanya,2026-12-05,W,L,U-DEC,5,Middleweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,76,114,5,0,0,0
+302c7dcb0fec325e,Ian Machado Garry,8ab1b5cdf84d546b,Yaroslav Amosov,2026-12-05,W,L,KO/TKO,4,Welterweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,50,16,0,8,2,0
+2c5a8031b203a4e5,Luke Riley,08225d9bd0971e37,Gabriel Santos,2026-12-05,W,L,U-DEC,3,Featherweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,87,52,0,4,0,0
+us:a69a7120cf26669d,Levan Chokheli,966e46aafac530c8,Islam Dulatov,2026-12-05,W,L,S-DEC,3,Welterweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,1,0,64,40,3,0,0,1
+96b8d95c6822ab2b,Mairon Santos,us:24cb8f04de1310cb,Akbar Abdullaev,2026-12-05,W,L,KO/TKO,2,Lightweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,1,0,12,43,0,1,0,0
+us:bc5a51159ec2fdf2,Magomed Tuchalov,4b69b3ef64951c28,Ion Cutelaba,2026-12-05,W,L,S-DEC,3,Light Heavyweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,34,45,3,0,0,0
+14d9402cd3d121ac,Uran Satybaldiev,us:057a241e4ba90c4d,Ivan Gnizditskiy,2026-12-05,W,L,KO/TKO,2,Light Heavyweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,34,22,4,0,0,1
+us:0e6bc8d1d6c0ad90,Abdul Hussein,205e928621a6f62d,Hecher Sosa,2026-12-05,W,L,U-DEC,3,Bantamweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,93,65,6,0,0,0
+db353d75993d42c3,Elves Brener,8d7218ec34c995e4,Mateusz Rebecki,2026-12-05,W,L,KO/TKO,2,Lightweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,49,13,2,2,1,0
+us:ec322adbabbfa6e7,Matthieu Letho-Duclos,us:48e43b65f7838878,Modestino Rodrigues,2026-12-05,W,L,U-DEC,3,Middleweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,1,59,38,0,1,0,3
+ef6f7cfd5d5972b3,Jafel Filho,0125dc31ba4e5f14,Bruno Silva,2026-12-05,W,L,SUB,1,Flyweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,7,5,0,1,2,0
+us:93f9c19ae41d2a97,Pavel Andrusca,us:2bbdbc925f4323ac,Mahammadali Osmanli,2026-12-05,W,L,S-DEC,3,Bantamweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,1,34,41,8,0,0,1
+f38e417c84745f67,JunYong Park,430417004f18f7de,Marco Tulio,2026-12-05,W,L,S-DEC,3,Middleweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,31,27,6,0,1,0
+us:859e0dafd04fe1ca,Anvarbek Daniyalbekov,ffc82991174b4d0d,Robert Bryczek,2026-12-05,W,L,U-DEC,3,Middleweight,UFC Fight Night: Adesanya vs. Kopylov,ufcstats,0,0,83,15,3,1,0,0
 0b43bf0acbd22ca3,Navajo Stirling,d649fe1ea4499ea7,Jiri Prochazka,2026-11-21,W,L,KO/TKO,2,Light Heavyweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,1,0,48,23,0,0,0,0
 f82c365cb6b6a2e8,Kevin Vallejos,9cbf77b62e6769c8,Aljamain Sterling,2026-11-21,W,L,U-DEC,3,Featherweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,37,32,0,1,0,0
 fc949bd38e5955fc,Dan Hooker,3f3f90729e314479,Brian Ortega,2026-11-21,W,L,U-DEC,3,Lightweight,UFC Fight Night: Prochazka vs. Stirling,ufcstats,0,0,146,70,0,2,0,1
