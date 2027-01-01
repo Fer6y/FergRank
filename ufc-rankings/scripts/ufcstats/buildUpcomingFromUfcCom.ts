@@ -17,7 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 import { loadAllData } from '../../src/lib/loadData';
-import { buildNameIndex, resolveNameToId } from '../../src/lib/nameResolver';
+import { buildNameIndex, resolveNameToId, stripGenerationalSuffix } from '../../src/lib/nameResolver';
 import { crossGenderMismatch } from './upcomingResolve';
 import { fetchUpcomingCards, type CardSection } from './fetchUfcCards';
 
@@ -28,13 +28,10 @@ const HEAD =
 
 const esc = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 
-// Drop a trailing generational suffix (Jr/Sr/II–V). ufc.com and our roster
-// disagree on whether to keep it ("Khalil Rountree Jr." vs "Khalil Rountree"),
-// and the disagreement runs both ways, so it's only ever a fallback lookup key.
-function stripSuffix(name: string): string {
-  return name.replace(/[\s,]+(?:jr|sr|ii|iii|iv|v)\.?$/i, '').trim();
-}
-const lastName = (name: string) => stripSuffix(name).split(/\s+/).pop() ?? name;
+// ufc.com and our roster disagree on whether to keep Jr/Sr/II–V ("Khalil Rountree
+// Jr." vs "Khalil Rountree"), and the disagreement runs both ways, so the stripped
+// name is only ever a fallback lookup key.
+const lastName = (name: string) => stripGenerationalSuffix(name).split(/\s+/).pop() ?? name;
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -55,7 +52,7 @@ async function main() {
   const resolve = (name: string, weightClass: string): string => {
     const id =
       resolveNameToId(name, index, opts) ??
-      resolveNameToId(stripSuffix(name), index, opts) ??
+      resolveNameToId(stripGenerationalSuffix(name), index, opts) ??
       '';
     // Sanity guard: a men's-division bout must not resolve to a women's-roster
     // fighter (or vice versa) — an absurd match is worse than no match. Only

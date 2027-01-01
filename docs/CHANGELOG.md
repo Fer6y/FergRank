@@ -10,6 +10,18 @@ below; leave them where they are — scripts diff against them.
 
 ---
 
+## 2027-01-01
+
+- **Fixed: the official-rankings name fallback treated "Jr." as a surname.** The 2026-07-31 fix made
+  /upcoming strict but left `getLastNameFirstInitial()` keying "Levi Rodrigues Jr." and "Lance Gibson
+  Jr." both as `jr_l`, so the forgiving last-name + first-initial step could match them. The suffix
+  (Jr/Sr/II–V) is now stripped on both the index and the lookup side by one shared
+  `stripGenerationalSuffix()`, replacing two private copies. Latent, not live: all 176 names on the
+  current official list resolve exactly as before, and the golden master passes with no re-bless.
+  Three regression assertions added to `display.test.ts`.
+
+---
+
 ## 2026-12-29
 
 - **Weekly ingest now catches up on missed weeks by itself.** The fixed 8-day discovery window meant

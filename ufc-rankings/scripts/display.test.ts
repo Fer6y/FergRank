@@ -190,6 +190,23 @@ console.log('\n=== resolveNameToId ===');
     resolveNameToId('Jose Delgado', index, { quiet: true, allowLastFirst: false }) === 'delgado1',
     'exact match unaffected by the new options',
   );
+
+  // The forgiving default is what the official-rankings path uses.
+  const suffixed = buildNameIndex([
+    roster('Lance Gibson Jr.', 'gibson-jr'),
+    roster('Khalil Rountree Jr.', 'rountree'),
+    roster('Kai Kamaka', 'kamaka'),
+  ]);
+  const loose = (n: string) => resolveNameToId(n, suffixed, { quiet: true });
+  ok(
+    loose('Levi Rodrigues Jr.') === null && loose('Levi Rodrigues III') === null,
+    'default path: a shared "Jr." + first initial does not match an unrelated fighter',
+  );
+  ok(loose('Lance Gibson Jr.') === 'gibson-jr', 'default path: exact suffixed name still resolves');
+  ok(
+    loose('Khalil Rountree') === 'rountree' && loose('Kai Kamaka III') === 'kamaka',
+    'default path: suffix present on only one side still matches, both directions',
+  );
 }
 
 // ── Summary ─────────────────────────────────────────────────────────────────

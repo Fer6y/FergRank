@@ -332,7 +332,8 @@ use their own format. They will not always match exactly and are reconciled by
 `src/lib/nameResolver.ts` (`resolveNameToId()`):
 
 1. exact match → 2. normalized match (lowercase, strip accents, strip
-punctuation) → 3. last-name + first-initial → 4. no match: log a warning,
+punctuation) → 3. last-name + first-initial (a trailing Jr/Sr/II–V is stripped
+first, so "Jr." is never read as the surname) → 4. no match: log a warning,
 return null (the fighter gets no official seed and falls back to pure
 computed rating). Diagnostic: `src/lib/auditOfficialMatches.ts` reports which
 official names resolve.

@@ -27,8 +27,16 @@ export function normalize(name: string): string {
     .trim();
 }
 
+// Drop a trailing generational suffix (Jr/Sr/II–V) so it is never mistaken for
+// the surname. Without this "Levi Rodrigues Jr." and "Lance Gibson Jr." share the
+// key "jr_l" and one silently resolves to the other. Applied to both the index
+// and the lookup, so sources that disagree about keeping the suffix still match.
+export function stripGenerationalSuffix(name: string): string {
+  return name.replace(/[\s,]+(?:jr|sr|ii|iii|iv|v)\.?$/i, '').trim();
+}
+
 function getLastNameFirstInitial(name: string): string {
-  const parts = name.trim().split(/\s+/);
+  const parts = stripGenerationalSuffix(name.trim()).split(/\s+/);
   if (parts.length < 2) return normalize(name);
   const firstName = parts[0];
   const lastName = parts[parts.length - 1];
@@ -40,8 +48,7 @@ function getLastNameFirstInitial(name: string): string {
 // FULL first and last name to agree, so it never conflates same-initial fighters
 // the way lastFirst can ("Michael Oliveira" ≠ "Maria Oliveira").
 function getFirstLastKey(name: string): string | null {
-  const stripped = name.replace(/[\s,]+(?:jr|sr|ii|iii|iv|v)\.?$/i, '').trim();
-  const parts = normalize(stripped).split(' ');
+  const parts = normalize(stripGenerationalSuffix(name)).split(' ');
   if (parts.length < 2) return null;
   return parts[0] + ' ' + parts[parts.length - 1];
 }
