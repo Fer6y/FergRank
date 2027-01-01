@@ -12,6 +12,17 @@ below; leave them where they are — scripts diff against them.
 
 ## 2027-01-01
 
+- **Ingest: December cards recovered; a second ufcstats markup change was losing them silently.** The
+  first live run since the 2026-12-28 gate fix cleared the gate and downloaded every missed card, then
+  reported success with zero new bouts: the bout rows now carry `data-href` (relative) where they had
+  `data-link`. Both are accepted, and a listed card that parses to 0 bouts is now a hard error, since
+  even an unfought card lists its bouts. Test added to `gate.test.ts`. Re-read offline from the saved
+  pages: 26 new bouts (Dec 5: 14, Dec 12: 12, 1 NC skipped); Nov 21 re-parsed to the same 12. Official
+  ranks, upcoming cards, odds and the golden master (asOf 2027-01-01) refreshed with them.
+  **Two existing ranking rules this data exposes, left unchanged:** (1) ufc.com now lists Alex Pereira
+  (LHW 4, HW 3) and Diego Lopes (FW 2, LW 3) in two divisions, so we rank them in both, for the first
+  time; (2) Mairon Santos (was FW #13) and Damian Pinas (was MW #19) won one division up, so the
+  latest-fight check drops them from home and nothing places them in the new division.
 - **Broadcast design shipped on the division and fighter pages; the red header is site-wide.**
   Display-only: golden master passes with no re-bless, and division pages are still prerendered with
   daily ISR. Spec in `DESIGN_VISION.md` §2.5; styles scoped to `.fr` in `src/app/broadcast.css`. The

@@ -3,7 +3,7 @@
 import assert from 'assert';
 import crypto from 'crypto';
 import { parseChallenge, solvePow } from './fetchUfcStats';
-import { parseEventsList, discoveryStart } from './parseUfcStats';
+import { parseEventsList, parseEventPage, discoveryStart } from './parseUfcStats';
 
 // 2026-11+ page: literal target. This form broke five weekly ingests.
 const literal = `<p>Checking your browser…</p><script>var nonce="5d976e4324af8833",
@@ -33,6 +33,23 @@ for (const host of ['http://ufcstats.com', 'https://www.ufcstats.com', '']) {
     UFC Fight Night: A vs. B </a> <span class="b-statistics__date"> December 05, 2026 </span>`;
   const [e] = parseEventsList(html);
   assert.deepStrictEqual([e?.eventId, e?.date], ['cbf69fa846c7e3ee', '2026-12-05'], `host "${host}"`);
+}
+
+// Bout rows parse in the old form (data-link, absolute URLs) and the 2026-11+ form
+// (data-href, relative). Missing the rename lost two December cards without an error.
+const td = (...v: string[]) => `<td class="c">${v.map((x) => `<p class="b-fight-details__table-text">${x}</p>`).join('')}</td>`;
+for (const [attr, host] of [['data-link', 'http://ufcstats.com'], ['data-href', '']]) {
+  const html = `<tr class="b-fight-details__table-row"><th>W/L</th></tr>
+    <tr class="b-fight-details__table-row b-fight-details__table-row__hover" ${attr}="${host}/fight-details/7de3df8199eafe71">
+    ${td('<i class="b-flag__text">Win<i></i></i>')}
+    ${td(`<a href="${host}/fighter-details/b4b4" class="b">Navajo Stirling</a>`, `<a href="${host}/fighter-details/0093" class="b">Jiri Prochazka</a>`)}
+    ${td('1', '0')}${td('48', '23')}${td('0', '2')}${td('0', '1')}${td('Light Heavyweight')}${td('KO/TKO', 'Punch')}${td('2')}${td('3:10')}</tr>`;
+  assert.deepStrictEqual(parseEventPage(html), [{
+    fightId: '7de3df8199eafe71',
+    fighter1UfcId: 'b4b4', fighter1Name: 'Navajo Stirling', fighter2UfcId: '0093', fighter2Name: 'Jiri Prochazka',
+    result1: 'W', result2: 'L', kd1: 1, kd2: 0, str1: 48, str2: 23, td1: 0, td2: 2, sub1: 0, sub2: 1,
+    weightClass: 'Light Heavyweight', method: 'KO/TKO', round: 2,
+  }], attr);
 }
 
 // The window reaches back over missed weeks; 8 days is the floor, --days wins.

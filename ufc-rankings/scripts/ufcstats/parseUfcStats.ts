@@ -100,8 +100,9 @@ function mapResult(flag: string): ['W' | 'L' | 'D' | 'NC', 'W' | 'L' | 'D' | 'NC
 
 export function parseEventPage(html: string): UfcStatsBout[] {
   const bouts: UfcStatsBout[] = [];
-  // Clickable bout rows carry data-link to the fight; the header row does not.
-  const rowRe = /<tr class="b-fight-details__table-row[^"]*"[^>]*data-link="([^"]*)"[^>]*>([\s\S]*?)<\/tr>/g;
+  // Clickable bout rows link to the fight; the header row does not. The attribute was
+  // data-link until ~2026-11 and is data-href (relative URL) since.
+  const rowRe = /<tr class="b-fight-details__table-row[^"]*"[^>]*data-(?:link|href)="([^"]*)"[^>]*>([\s\S]*?)<\/tr>/g;
   let r: RegExpExecArray | null;
   while ((r = rowRe.exec(html))) {
     const dataLink = r[1];
@@ -157,7 +158,7 @@ export function parseUpcomingEvent(html: string): UpcomingEvent {
   const date = toISO(dateRaw);
 
   const bouts: UpcomingBout[] = [];
-  const rowRe = /<tr class="b-fight-details__table-row[^"]*"[^>]*data-link="[^"]*"[^>]*>([\s\S]*?)<\/tr>/g;
+  const rowRe = /<tr class="b-fight-details__table-row[^"]*"[^>]*data-(?:link|href)="[^"]*"[^>]*>([\s\S]*?)<\/tr>/g;
   let r: RegExpExecArray | null;
   while ((r = rowRe.exec(html))) {
     const row = r[1];

@@ -93,6 +93,9 @@ async function main() {
       force: !process.env.UFCSTATS_OFFLINE,
     });
     const bouts = parseEventPage(html);
+    // Even an unfought card lists its bouts, so zero means the markup moved. Without this
+    // the run reports success and the card is silently lost (2027-01-01).
+    if (!bouts.length) throw new Error(`ufcstats: "${ev.name}" parsed to 0 bouts — page format changed`);
     for (const b of bouts) {
       if (b.result1 === 'NC') { skippedNC++; continue; } // no Elo effect (draws ARE kept — 0.5 each)
       const id1 = resolve(b.fighter1Name) ?? `us:${b.fighter1UfcId}`;
