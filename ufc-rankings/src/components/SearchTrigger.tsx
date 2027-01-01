@@ -104,15 +104,10 @@ export default function SearchTrigger() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs shrink-0"
-        style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
-        aria-label="Search fighters"
+        className="site-find"
+        title="Search fighters (⌘K)"
       >
-        <span aria-hidden>⌕</span>
-        <span className="hidden md:inline">Search fighters</span>
-        <span className="hidden md:inline font-mono text-[10px] px-1 rounded" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-          ⌘K
-        </span>
+        Find a fighter
       </button>
 
       {open && (

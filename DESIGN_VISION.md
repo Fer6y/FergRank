@@ -68,6 +68,21 @@ Designed as first-class per CLAUDE.md, but **rendered as placeholders now**:
 ### 2.4 Motion (sparing)
 Score bars fill on load (already implemented). Row hover lifts/tints (already implemented). Add: rank-number count-up on filter re-run, and a subtle highlight pulse on rows that *moved* when a filter changes. Nothing decorative beyond that.
 
+### 2.5 Broadcast — the division and fighter pages (LOCKED 2027-01-01)
+
+Chosen from three mockups. The two pages that carry the thesis look like a TV graphics package:
+solid slabs, square corners, athletes cut out large, a giant numeral behind them (the weight limit
+on a division, the rank on a fighter). Everything lives in `src/app/broadcast.css` under `.fr`, which
+**redefines the app's own colour tokens in scope**, so shared panels restyle on these pages and stay
+untouched on /compare, /upcoming and the rest. The red header is shared by every page.
+
+- **Type:** Barlow Condensed for display, Barlow for text and numbers (tabular). This supersedes
+  §2.2's Oswald/Geist on these two pages only; other pages keep it until they are converted.
+- **Colour:** neutral near-black canvas. Red = the site and section slabs. Gold = champion and title
+  fights only. Green/orange = we rate higher/lower than the UFC, and good/bad in the insights.
+  Results are white (win) and orange (loss) on the rating chart; in form strips a win is light, a loss dark.
+- **Not used:** diverging gap bars (the Stats desk mockup) — explicitly declined.
+
 ---
 
 ## 3. Information architecture / navigation
@@ -87,6 +102,12 @@ Global **fighter search** is the most important missing primitive — every dril
 ---
 
 ## 4. The Rankings page (home) — detailed
+
+> **Updated 2027-01-01 — the division page's order is now:** division strip → champion and top four
+> → "Where we split from the UFC" (four biggest gaps) → House algorithm / Pure Elo / Tune weights →
+> rows → our order against theirs (slope chart). The thesis now sits ahead of the list, and the
+> sliders are folded behind "Tune weights". Rows stay dense, two lines each; stat columns are last
+> five, finish, accuracy, schedule. On phones a row keeps rank, photo, name, score and the gap.
 
 **LOCKED (2026-06-13):** full-width **single-column** layout (no left rail). Vertical stack:
 `top nav → division tabs + Men/Women toggle → horizontal filter bar → champion hero → dense rows`.
@@ -110,6 +131,12 @@ List layout = **pure dense rows** (every rank the same scannable row). Filters =
 ---
 
 ## 5. Fighter profile `/fighter/[id]` — highest-value unbuilt page
+
+> **Updated 2027-01-01 — order as built:** hero with our rank against the UFC's → "Why sixth", the
+> rating as a sum → the reasoning in words beside next fight and key facts → rating chart and bars
+> against the division beside the fight log → pace and schedule → durability, finishes, attributes →
+> all-time schedule. "Why this rank" leads again, as locked below (it had slipped under the analytics).
+> The attributes radar is still pending its rework and says so on the page.
 
 The drill-down that proves the algorithm is transparent, not a black box.
 

@@ -34,6 +34,7 @@ export interface FighterMedia {
 // Optional media fields mixed onto any object carrying a `fighterId`.
 export interface WithMedia {
   avatarUrl?: string;
+  fullBodyUrl?: string;
   flag?: string;
   nationality?: string;
 }
@@ -127,6 +128,7 @@ export function attachMedia<T extends WithMedia & { fighterId: string }>(fighter
     const m = media.get(f.fighterId);
     if (m) {
       f.avatarUrl = m.avatarUrl || undefined;
+      f.fullBodyUrl = m.fullBodyUrl || undefined;
       f.flag = m.flag || undefined;
       f.nationality = m.nationality || undefined;
     }

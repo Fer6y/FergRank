@@ -21,6 +21,8 @@
   --accent-cyan: #22d3ee;     /* cool/technical accent (unused since the Gauntlet redesign dropped finish rings) */
   --elo-line: #8a8aa0;        /* neutral slate for the own-Elo trajectory (context, not a hue) */
   --score-bar-bg: #2a2a3a;
+  --result-win: var(--accent-green);      /* fight results; broadcast.css recolours these in scope */
+  --result-loss: var(--accent-red-light);
 }
 
 @theme inline {

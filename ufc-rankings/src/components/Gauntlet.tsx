@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Gauntlet, GauntletPoint } from '@/lib/advancedStats';
+import { methodLabel, signed, surname } from '@/lib/fighterDisplay';
 
 interface Props {
   gauntlet: Gauntlet;
@@ -47,8 +48,13 @@ function oppTier(p: GauntletPoint): 0 | 1 | 2 {
 }
 
 function resultColor(r: GauntletPoint['result']): string {
-  return r === 'W' ? 'var(--accent-green)' : r === 'L' ? 'var(--accent-red-light)' : 'var(--text-muted)';
+  return r === 'W' ? 'var(--result-win)' : r === 'L' ? 'var(--result-loss)' : 'var(--text-muted)';
 }
+
+// The biggest rating swings, named on the chart itself. Largest first; a label is
+// dropped when it would land on one already placed.
+const MAX_LABELS = 4;
+const LABEL_GAP_X = 104;
 
 function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -84,9 +90,9 @@ export default function GauntletChart({ gauntlet }: Props) {
       inCage
         ? i > 0 ? points[i - 1].inCageElo : points[i].inCageElo - points[i].delta
         : points[i].ownEloBefore;
-    const H = 216;
-    const top = 14;
-    const bottom = H - 22;
+    const H = 276;
+    const top = 26;
+    const bottom = H - 26;
     const left = 42;
     const rightPad = 14;
 
@@ -168,18 +174,27 @@ export default function GauntletChart({ gauntlet }: Props) {
       result: p.result,
     }));
 
-    return { W, H, top, bottom, left, right, x, y, gridVals, shownTicks, line, area, fightLegs, after, refs };
+    const labels: number[] = [];
+    for (const i of points.map((_, k) => k).sort((a, b) => Math.abs(points[b].delta) - Math.abs(points[a].delta))) {
+      if (labels.length === MAX_LABELS) break;
+      if (labels.every((k) => Math.abs(x(k) - x(i)) >= LABEL_GAP_X)) labels.push(i);
+    }
+
+    return { W, H, top, bottom, left, right, x, y, gridVals, shownTicks, line, area, fightLegs, after, before, labels, lastX: n > 0 ? x(n - 1) : 0, refs };
   }, [points, n, divMedianElo, champElo, inCage]);
 
   // Open scrolled to the right (most-recent fights / today) when the timeline
   // is wider than the viewport (a career longer than the default window).
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollLeft = el.scrollWidth;
-  }, [geometry.W]);
+    // Long-retired fighters would open on blank years: show their last fight instead.
+    if (!el) return;
+    const today = el.scrollWidth - el.clientWidth;
+    el.scrollLeft = geometry.lastX > today + 90 ? today : geometry.lastX - el.clientWidth + 90;
+  }, [geometry.W, geometry.lastX]);
 
   if (n < 2) return null;
-  const { W, H, top, bottom, left, right, x, y, gridVals, shownTicks, line, area, fightLegs, after } = geometry;
+  const { W, H, top, bottom, left, right, x, y, gridVals, shownTicks, line, area, fightLegs, after, before, labels } = geometry;
 
   // Brightened path through the hovered node's adjacent segments — same
   // pre-then-post routing as `line`, or the highlight would cut the corner the
@@ -189,7 +204,7 @@ export default function GauntletChart({ gauntlet }: Props) {
     const to = Math.min(n - 1, i + 1);
     let d = `M${x(from).toFixed(1)},${y(after(points[from])).toFixed(1)}`;
     for (let k = from + 1; k <= to; k++) {
-      d += ` L${x(k).toFixed(1)},${y(points[k].ownEloBefore).toFixed(1)}`;
+      d += ` L${x(k).toFixed(1)},${y(before(k)).toFixed(1)}`;
       d += ` L${x(k).toFixed(1)},${y(after(points[k])).toFixed(1)}`;
     }
     return d;
@@ -206,21 +221,19 @@ export default function GauntletChart({ gauntlet }: Props) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-y-1.5 mb-1.5">
-        <div className="flex items-center gap-2.5">
-          <span className="text-[10px] tracking-widest" style={{ color: 'var(--text-muted)' }}>
-            THE GAUNTLET · {inCage ? 'IN-CAGE TRAJECTORY' : 'CAREER ELO TRAJECTORY'}
-          </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2>Rating, fight by fight</h2>
           <span className="inline-flex rounded overflow-hidden" style={{ border: '1px solid var(--border)' }}>
-            {([['inCage', 'IN-CAGE'], ['true', 'TRUE ELO']] as const).map(([key, label]) => (
+            {([['inCage', 'Results only'], ['true', 'True Elo']] as const).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setSeries(key)}
                 aria-pressed={series === key}
-                className="px-2 py-0.5 text-[9px] tracking-widest transition-colors"
+                className="px-2.5 py-1 text-[13px] font-medium cursor-pointer"
                 style={{
-                  backgroundColor: series === key ? 'var(--bg-elevated)' : 'transparent',
-                  color: series === key ? 'var(--text-primary)' : 'var(--text-muted)',
+                  backgroundColor: series === key ? '#fff' : 'var(--bg-elevated)',
+                  color: series === key ? '#111' : 'var(--text-secondary)',
                 }}
               >
                 {label}
@@ -233,7 +246,7 @@ export default function GauntletChart({ gauntlet }: Props) {
             onClick={() => setShowInfo((v) => !v)}
             aria-label="How to read this chart"
             aria-expanded={showInfo}
-            className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full text-[9px] font-bold align-middle transition-colors"
+            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[13px] font-bold align-middle cursor-pointer"
             style={{
               border: '1px solid currentColor',
               color: showInfo ? 'var(--text-primary)' : 'var(--text-muted)',
@@ -261,10 +274,10 @@ export default function GauntletChart({ gauntlet }: Props) {
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--accent-green)' }} /> win
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--result-win)' }} /> win
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--accent-red-light)' }} /> loss
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--result-loss)' }} /> loss
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full border" style={{ borderColor: 'var(--accent-gold)' }} /> title fight
@@ -290,7 +303,7 @@ export default function GauntletChart({ gauntlet }: Props) {
           <p className="mt-1">
             {inCage ? (
               <>
-                <b style={{ color: 'var(--text-secondary)' }}>IN-CAGE</b> — results only: every fight
+                <b style={{ color: 'var(--text-secondary)' }}>Results only</b>: every fight
                 steps, and nothing moves between them, so a win can never read as a decline. This is
                 not the fighter&apos;s rating (it excludes layoff and weight-move decay, so it ends
                 above the real Elo) — division reference lines are hidden for that reason.
@@ -299,14 +312,25 @@ export default function GauntletChart({ gauntlet }: Props) {
               <>
                 The vertical step at each node is what the FIGHT did — a win always steps up. The
                 slope into it is what was charged before the bell: layoff, and a weight move on its
-                first outing. Switch to <b style={{ color: 'var(--text-secondary)' }}>IN-CAGE</b> to
-                drop that charge and see results only.
+                first outing. Switch to <b style={{ color: 'var(--text-secondary)' }}>Results only</b> to
+                drop that charge.
               </>
             )}
           </p>
         </div>
       )}
 
+      <div className="relative">
+      {/* The rating scale stays put while a long career scrolls underneath it. */}
+      <div
+        aria-hidden
+        className="absolute left-0 top-0 z-10 pointer-events-none text-right text-[12px]"
+        style={{ width: left - 8, height: bottom + 8, background: 'var(--bg-primary)', color: 'var(--text-muted)' }}
+      >
+        {gridVals.map((v) => (
+          <span key={v} className="absolute right-1 -translate-y-1/2 leading-none" style={{ top: y(v) }}>{v}</span>
+        ))}
+      </div>
       <div ref={scrollRef} className="overflow-x-auto" style={{ scrollbarWidth: 'thin' }}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -336,14 +360,11 @@ export default function GauntletChart({ gauntlet }: Props) {
           {gridVals.map((v) => (
             <g key={v}>
               <line x1={left} y1={y(v)} x2={right} y2={y(v)} stroke="var(--border)" strokeWidth="1" opacity="0.6" />
-              <text x={left - 6} y={y(v)} fill="var(--text-muted)" fontSize="9" textAnchor="end" dominantBaseline="middle">
-                {v}
-              </text>
             </g>
           ))}
 
           {shownTicks.map((t) => (
-            <text key={t.label} x={t.x} y={bottom + 14} fill="var(--text-muted)" fontSize="9" textAnchor="middle">
+            <text key={t.label} x={t.x} y={bottom + 19} fill="var(--text-muted)" fontSize="12" textAnchor="middle">
               {t.label}
             </text>
           ))}
@@ -362,9 +383,9 @@ export default function GauntletChart({ gauntlet }: Props) {
               />
               <text
                 x={right - 2} y={y(divMedianElo) - 3}
-                fill="var(--accent-blue)" fontSize="8.5" letterSpacing="0.5" textAnchor="end"
+                fill="var(--accent-blue)" fontSize="12" textAnchor="end"
               >
-                DIV MED {divMedianElo}
+                Division median {divMedianElo}
               </text>
             </g>
           )}
@@ -376,9 +397,9 @@ export default function GauntletChart({ gauntlet }: Props) {
               />
               <text
                 x={right - 2} y={y(champElo) - 3}
-                fill="var(--accent-gold)" fontSize="8.5" letterSpacing="0.5" textAnchor="end"
+                fill="var(--accent-gold)" fontSize="12" textAnchor="end"
               >
-                DIVISION CHAMP {champElo}
+                Champion {champElo}
               </text>
             </g>
           )}
@@ -425,6 +446,30 @@ export default function GauntletChart({ gauntlet }: Props) {
               </g>
             );
           })}
+
+          {labels.map((i) => {
+            const p = points[i];
+            const r = NODE_R[oppTier(p)];
+            const nearStart = x(i) < left + 48;
+            const nearEnd = x(i) > right - 48;
+            return (
+              <text
+                key={`label-${p.date}-${i}`}
+                x={nearStart ? x(i) - r : nearEnd ? x(i) + r : x(i)}
+                y={p.delta < 0 ? y(after(p)) + r + 17 : y(after(p)) - r - 7}
+                textAnchor={nearStart ? 'start' : nearEnd ? 'end' : 'middle'}
+                fill="var(--text-primary)"
+                fontSize="15"
+                fontWeight="600"
+                stroke="var(--bg-primary)"
+                strokeWidth="4"
+                paintOrder="stroke"
+                style={{ fontFamily: 'var(--cond)' }}
+              >
+                {surname(p.opponentName)} {signed(p.delta)}
+              </text>
+            );
+          })}
         </g>
 
         {/* hover highlight — always mounted (following the panel's fight) so it
@@ -469,6 +514,7 @@ export default function GauntletChart({ gauntlet }: Props) {
         ))}
       </svg>
       </div>
+      </div>
 
       {/* persistent fight information panel — hovering a node updates it */}
       <div
@@ -493,7 +539,7 @@ export default function GauntletChart({ gauntlet }: Props) {
                     className="shrink-0 whitespace-nowrap text-[9px] tracking-widest px-1.5 py-0.5 rounded"
                     style={{ color: 'var(--accent-gold)', border: '1px solid var(--accent-gold)' }}
                   >
-                    TITLE FIGHT
+                    Title fight
                   </span>
                 )}
                 {sel.mainEvent && (
@@ -501,7 +547,7 @@ export default function GauntletChart({ gauntlet }: Props) {
                     className="shrink-0 whitespace-nowrap text-[9px] tracking-widest px-1.5 py-0.5 rounded"
                     style={{ color: 'var(--accent-purple)', border: '1px solid var(--accent-purple)' }}
                   >
-                    MAIN EVENT
+                    Main event
                   </span>
                 )}
                 {sel.divisionChange && (
@@ -509,26 +555,26 @@ export default function GauntletChart({ gauntlet }: Props) {
                     className="shrink-0 whitespace-nowrap text-[9px] tracking-widest px-1.5 py-0.5 rounded"
                     style={{ color: 'var(--accent-gold)', border: '1px solid var(--accent-gold)' }}
                   >
-                    ⚑ MOVED
+                    ⚑ Moved weight
                   </span>
                 )}
               </div>
               <div className="text-[10px] tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                {sel.method} · {formatDate(sel.date)} · {sel.weightClass}
+                {methodLabel(sel.method)} · {formatDate(sel.date)} · {sel.weightClass}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-5 gap-x-3 sm:gap-x-4 text-right font-mono">
-            <PanelStat label="PRE ELO" value={String(sel.ownEloBefore)} />
-            <PanelStat label="OPP ELO" value={String(sel.opponentElo)} />
-            <PanelStat label="EXP. WIN" value={`${Math.round(sel.expected * 100)}%`} />
+            <PanelStat label="Before" value={String(sel.ownEloBefore)} />
+            <PanelStat label="Opponent" value={String(sel.opponentElo)} />
+            <PanelStat label="Win chance" value={`${Math.round(sel.expected * 100)}%`} />
             <PanelStat
-              label="SWING"
-              value={`${sel.delta >= 0 ? '+' : ''}${sel.delta}`}
+              label="Change"
+              value={signed(sel.delta)}
               color={sel.delta >= 0 ? 'var(--accent-green)' : 'var(--accent-red-light)'}
             />
-            <PanelStat label="POST ELO" value={String(sel.ownElo)} />
+            <PanelStat label="After" value={String(sel.ownElo)} />
           </div>
         </div>
 
@@ -560,7 +606,7 @@ function BeforeTheBell({ point, inCage }: { point: GauntletPoint; inCage: boolea
       style={{ borderTop: '1px solid var(--border)' }}
     >
       <span className="tracking-widest font-sans" style={{ color: 'var(--text-muted)' }}>
-        BEFORE THE BELL
+        Before the bell
       </span>
       <span className="font-mono" style={{ color: 'var(--accent-red-light)' }}>
         {total.toFixed(1)}

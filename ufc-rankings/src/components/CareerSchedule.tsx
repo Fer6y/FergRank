@@ -4,7 +4,7 @@
 // each taken at the time of that fight, as a percentile of the all-era pool.
 // Blue family per DESIGN_VISION §2.1 (blue = grappling & schedule).
 //
-// Deliberately NOT the same stat as the hero's SCHEDULE rank-card, which is the
+// Deliberately NOT the same stat as the schedule figure under At a glance, which is the
 // recency-windowed SoS that feeds the ranking. This one is career-wide and never
 // touches the rating — the copy says so, because two schedule numbers on one
 // page would otherwise read as a contradiction rather than two questions.
@@ -52,7 +52,7 @@ export default function CareerSchedule({
   hasWindowedSos = false,
 }: {
   sos: CareerSos;
-  /** True when the hero shows the recency-windowed SCHEDULE card (ranked fighters
+  /** True when the page shows the recency-windowed schedule figure (ranked fighters
    *  only) — the footnote points at it, so it must not claim a card that isn't there. */
   hasWindowedSos?: boolean;
 }) {
@@ -61,14 +61,10 @@ export default function CareerSchedule({
 
   return (
     <section>
-      <div className="flex items-baseline flex-wrap gap-x-2 mb-2.5">
-        <h2 className="text-[10px] tracking-widest" style={{ color: 'var(--text-muted)' }}>
-          ALL-TIME SCHEDULE
-        </h2>
-        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
-          — every opponent faced, rated as they were on the night
-        </span>
-      </div>
+      <h2>All-time schedule</h2>
+      <p className="fr-note" style={{ margin: '4px 0 14px', padding: 0 }}>
+        Every opponent faced, rated as they were on the night.
+      </p>
 
       <div
         className="rounded-xl p-4"
@@ -179,7 +175,7 @@ export default function CareerSchedule({
           Career-wide and un-weighted, so it does not move with current form — and it never feeds the
           rating.
           {hasWindowedSos
-            ? ' The SCHEDULE figure in the header is the recent-window version that does.'
+            ? ' The schedule figure under At a glance is the recent-window version that does.'
             : ''}
         </p>
       </div>

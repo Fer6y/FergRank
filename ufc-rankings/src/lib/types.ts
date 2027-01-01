@@ -156,9 +156,21 @@ export interface RankedFighter {
   // ── Presentation media (attached at the API boundary by fighterMedia.ts;
   //    NOT produced by the scoring engine — purely for display) ──
   avatarUrl?: string;         // photo for the circular avatar; absent → initials
+  fullBodyUrl?: string;       // UFC transparent cutout; absent → callers fall back to the headshot
   flag?: string;              // emoji flag from nationality; absent → none
   nationality?: string;       // human label, e.g. "Brazil"
   distinctions?: Distinction[]; // decal badges (champion, title fights/wins, streaks…), attached at the API boundary; display only
+  recentForm?: RecentFight[];   // last five UFC fights, newest first (lib/recentForm.ts); display only
+}
+
+// One fight in a last-five strip. Display only.
+export interface RecentFight {
+  result: 'W' | 'L' | 'D';
+  date: string;               // YYYY-MM-DD
+  opponentName: string;
+  method: string;             // raw method code, e.g. "KO/TKO"
+  round: number;
+  isTitle: boolean;
 }
 
 export interface DivisionRankings {
@@ -166,6 +178,8 @@ export interface DivisionRankings {
   gender: string;
   fighters: RankedFighter[];
   generatedAt: string;
+  // UFC-ranked names our list does not contain (lib/divisionView.ts); display only.
+  notInOurList?: { ufcRank: number; name: string }[];
 }
 
 // Weight class constants

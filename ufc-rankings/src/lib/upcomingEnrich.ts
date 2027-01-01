@@ -121,7 +121,7 @@ export async function enrichCards(cards: UpcomingCard[]): Promise<UpcomingEvent[
   const rankMap = new Map<string, RankInfo>();
   for (const division of ALL_DIVISIONS) {
     const rankings = await generateDivisionRankings(division, data);
-    // Same numbering as RankingTable: champions sit above, contenders count 1..N.
+    // Same numbering as the division page: champions sit above, contenders count 1..N.
     const contenderRank = new Map(
       rankings.fighters.filter((f) => !isChampion(f)).map((f, i) => [f.fighterId, i + 1]),
     );

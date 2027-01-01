@@ -1,4 +1,4 @@
-// Presentation helpers shared by FighterCard / ChampionHero / profile.
+// Presentation helpers shared by the division rows, profile and card surfaces.
 // Pure display logic — no algorithm here.
 import type { RankedFighter } from './types';
 import type { FightTrace } from './eloEngine';
@@ -8,6 +8,65 @@ export function initials(fullName: string): string {
   if (parts.length === 0) return '?';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+// The reigning champion is pinned above the contenders, never shown as #1. The
+// official "C" is the authority; the CSV belt flag is only a stale fallback.
+export const isReigningChampion = (f: { officialRank: string | null; belt: boolean }): boolean =>
+  f.officialRank === 'C' || f.belt;
+
+// Everything after the first name ("Ian Machado Garry" → "Machado Garry").
+export function surname(fullName: string): string {
+  const [first, ...rest] = fullName.trim().split(/\s+/);
+  return rest.join(' ') || first;
+}
+
+// Signed number with a true minus sign, for deltas set in display type.
+export const signed = (n: number, decimals = 0): string => {
+  const s = Math.abs(n).toFixed(decimals);
+  return Number(s) === 0 ? s : `${n > 0 ? '+' : '−'}${s}`;
+};
+
+// "10-2-0" → "10-2"; a real draw count is kept.
+export const shortRecord = (record: string): string => record.replace(/-0$/, '');
+
+export function methodLabel(method: string, round?: number): string {
+  const m = method.trim();
+  const inRound = round ? `, round ${round}` : '';
+  switch (m) {
+    case 'KO/TKO': return `KO/TKO${inRound}`;
+    case 'SUB': return `Submission${inRound}`;
+    case 'U-DEC': return 'Unanimous decision';
+    case 'S-DEC': return 'Split decision';
+    case 'M-DEC': return 'Majority decision';
+    default: return m || 'Result';
+  }
+}
+
+const ONES = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
+  'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth'];
+const TENS: Record<number, [string, string]> = { 2: ['twentieth', 'twenty'], 3: ['thirtieth', 'thirty'], 4: ['fortieth', 'forty'] };
+
+// Rank as a word ("sixth", "twenty-first"), covering the depth of a division.
+export function ordinalWord(n: number): string {
+  if (n > 0 && n < 20) return ONES[n];
+  const t = TENS[Math.floor(n / 10)];
+  if (!t) return `#${n}`;
+  return n % 10 ? `${t[1]}-${ONES[n % 10]}` : t[0];
+}
+
+// The fighter's official UFC contender rank as a number; null for champions and
+// fighters the UFC does not rank.
+export function officialNumber(officialRank: string | null): number | null {
+  const n = parseInt(officialRank ?? '', 10);
+  return Number.isNaN(n) ? null : n;
+}
+
+// Our rank against the UFC's: positive = we rank them higher. Null when the UFC
+// has no number to compare with. THE gap arithmetic: every surface reads this.
+export function rankGap(officialRank: string | null, displayRank: number | null): number | null {
+  const official = officialNumber(officialRank);
+  return official == null || displayRank == null ? null : official - displayRank;
 }
 
 export interface Trend {
@@ -58,10 +117,9 @@ export function getTrend(fighter: RankedFighter, displayRank: number): Trend | n
   // Champions are pinned to the hero card, not shown as a contender row.
   if (official === 'C') return null;
 
-  const officialNum = parseInt(official, 10);
-  if (Number.isNaN(officialNum)) return null;
-
-  const delta = officialNum - displayRank; // >0 means we rank them higher than UFC
+  const officialNum = officialNumber(official);
+  const delta = rankGap(official, displayRank); // >0 means we rank them higher than UFC
+  if (delta == null) return null;
   if (delta === 0) {
     return {
       label: '=',

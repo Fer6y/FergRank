@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import DivisionSelector from '@/components/DivisionSelector';
-import FilterBar from '@/components/FilterBar';
-import RankingTable from '@/components/RankingTable';
+import DivisionStage from '@/components/broadcast/DivisionStage';
+import DivisionStrip from '@/components/broadcast/DivisionStrip';
+import RankRows from '@/components/broadcast/RankRows';
+import RankingControls from '@/components/broadcast/RankingControls';
+import SlopeChart from '@/components/broadcast/SlopeChart';
+import SplitStrip from '@/components/broadcast/SplitStrip';
+import { monthYear } from '@/components/broadcast/marks';
 import type { DivisionRankings } from '@/lib/types';
-import { MENS_DIVISIONS, WOMENS_DIVISIONS } from '@/lib/types';
+import { isReigningChampion } from '@/lib/fighterDisplay';
 import { DEFAULT_FILTERS, isDefaultFilters, type FilterParams } from '@/lib/filters';
 
 function buildQuery(division: string, f: FilterParams): string {
@@ -17,10 +20,6 @@ function buildQuery(division: string, f: FilterParams): string {
   if (f.activityWeight !== 0.5) p.set('activity', String(f.activityWeight));
   if (f.pureElo) p.set('pure', '1');
   return p.toString();
-}
-
-function genderOf(division: string): 'male' | 'female' {
-  return (WOMENS_DIVISIONS as readonly string[]).includes(division) ? 'female' : 'male';
 }
 
 // Client island of the (server-rendered) division page. The route's division
@@ -34,7 +33,6 @@ export default function DivisionClient({
   division: string;
   initialRankings: DivisionRankings;
 }) {
-  const [gender, setGender] = useState<'male' | 'female'>(genderOf(division));
   const [selectedDivision, setSelectedDivision] = useState<string>(division);
   const [filters, setFilters] = useState<FilterParams>(DEFAULT_FILTERS);
   // Holds ONLY the result of a non-neutral fetch (a different division or moved
@@ -51,7 +49,6 @@ export default function DivisionClient({
   if (prevRouteDivision !== division) {
     setPrevRouteDivision(division);
     setSelectedDivision(division);
-    setGender(genderOf(division));
   }
 
   // The neutral view (route's own division, house filters) is exactly what the
@@ -89,9 +86,12 @@ export default function DivisionClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [neutral, selectedDivision, filters.eraStartYear, filters.finishWeight, filters.recencyWeight, filters.activityWeight, filters.pureElo]);
 
-  const handleGenderChange = (newGender: 'male' | 'female') => {
-    setGender(newGender);
-    setSelectedDivision(newGender === 'male' ? MENS_DIVISIONS[0] : WOMENS_DIVISIONS[0]);
+  // Claim the click (switch in place) only when a plain link would lose something:
+  // custom weights, or a view that already left this URL's division.
+  const pickDivision = (d: string): boolean => {
+    if (isDefaultFilters(filters) && d !== division) return false;
+    setSelectedDivision(d);
+    return true;
   };
 
   // What the table shows: the server-rendered data for the neutral view, else
@@ -100,26 +100,46 @@ export default function DivisionClient({
   // apply while a fetch is the source of truth — never over the neutral view.
   const displayRankings = neutral ? initialRankings : (fetched ?? initialRankings);
 
+  const champion = displayRankings.fighters.find(isReigningChampion);
+  const contenders = displayRankings.fighters.filter((f) => f !== champion);
+  const missing = displayRankings.notInOurList ?? [];
+  const busy = !neutral && (loading || fetched == null) && !error;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 space-y-5">
-      <Link href="/" className="inline-block text-xs" style={{ color: 'var(--text-muted)' }}>
-        ← All divisions
-      </Link>
+    <div className="fr">
+      <DivisionStrip active={selectedDivision} onPick={pickDivision} />
+      <div className="fr-page" aria-busy={busy}>
+        <DivisionStage division={displayRankings.division} champion={champion} contenders={contenders} />
+        <SplitStrip division={displayRankings.division} contenders={contenders} />
 
-      <DivisionSelector
-        selectedDivision={selectedDivision}
-        gender={gender}
-        onDivisionChange={setSelectedDivision}
-        onGenderChange={handleGenderChange}
-      />
+        <div className="fr-main">
+          <section className="fr-list">
+            <div className="hdr">
+              <h1>{displayRankings.division}</h1>
+              <RankingControls filters={filters} onChange={setFilters} />
+            </div>
+            {!neutral && error && (
+              <p className="fr-error" role="alert">That ranking failed to load ({error}). Showing the house {displayRankings.division} ranking instead.</p>
+            )}
+            {displayRankings.fighters.length > 0 ? (
+              <RankRows division={displayRankings.division} champion={champion} contenders={contenders} />
+            ) : (
+              <p className="fr-note">No fighters qualify in this division with these settings.</p>
+            )}
+            <p className="fr-note">
+              Ranked on fight results only: no media votes, no popularity. The UFC ranks 15 per division and we rank{' '}
+              {displayRankings.fighters.length}.
+              {missing.length > 0 && <> Not on our list: {missing.map((m) => `${m.name} (UFC ${m.ufcRank})`).join(', ')}.</>}{' '}
+              Updated {monthYear(displayRankings.generatedAt)}.
+            </p>
+          </section>
 
-      <FilterBar filters={filters} onChange={setFilters} />
-
-      <RankingTable rankings={displayRankings} loading={!neutral && loading} error={neutral ? null : error} />
-
-      <div className="text-center py-6 text-xs space-y-1" style={{ color: 'var(--text-muted)' }}>
-        <p>Rankings generated algorithmically from UFC fight data.</p>
-        <p>No media votes. No popularity bias. Pure in-cage performance.</p>
+          <aside>
+            <h2>Our order against theirs</h2>
+            <p>Green: we rate them three or more places higher. Orange: three or more lower.</p>
+            <SlopeChart contenders={contenders} notInOurList={missing} />
+          </aside>
+        </div>
       </div>
     </div>
   );

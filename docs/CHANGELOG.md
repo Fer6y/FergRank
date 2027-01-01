@@ -12,6 +12,20 @@ below; leave them where they are — scripts diff against them.
 
 ## 2027-01-01
 
+- **Broadcast design shipped on the division and fighter pages; the red header is site-wide.**
+  Display-only: golden master passes with no re-bless, and division pages are still prerendered with
+  daily ISR. Spec in `DESIGN_VISION.md` §2.5; styles scoped to `.fr` in `src/app/broadcast.css`. The
+  Stats desk mockup's diverging gap bars were declined and are not built. Every existing feature was
+  kept, and "why this rank" moved back directly under the hero, where DESIGN_VISION §5 had it locked.
+  Six components only the old division page used were deleted (RankingTable, FighterCard, ChampionHero,
+  FilterBar, DivisionSelector, ScoreBar). New `divisionView.ts` is the one assembly step for the page
+  and `/api/rankings`, so the filtered and default views cannot drift.
+  Fixed on the way: the rating chart's hover highlight used the true pre-fight Elo on the results-only
+  line; long-retired fighters opened on a blank chart; its rating axis scrolled out of view; and a real
+  0% finish rate showed as missing.
+  Verified at desktop and 375px with no sideways scroll on any route, and Grant Dawson's career bars
+  recomputed from `Fights.csv` to an exact match. Those rates cover fights with full stats only:
+  recency-patch rows carry no fight time, so the newest bouts are absent, and the caption now says so.
 - **Fixed: the official-rankings name fallback treated "Jr." as a surname.** The 2026-07-31 fix made
   /upcoming strict but left `getLastNameFirstInitial()` keying "Levi Rodrigues Jr." and "Lance Gibson
   Jr." both as `jr_l`, so the forgiving last-name + first-initial step could match them. The suffix

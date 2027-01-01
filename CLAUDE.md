@@ -65,9 +65,9 @@ UFergCRankings/
         │   ├── fighterMedia.ts / fighterAges.ts / fighterPhysical.ts / titleFights.ts /
         │   │   grappleGradient.ts / loadUpcoming.ts / loadOddsAnalysis.ts ← display-only lookups
         │   └── agent/             ← "Ask the Analyst" tools + frozen persona (/api/chat)
-        └── components/        ← RankingTable/FighterCard/ChampionHero, Gauntlet (career chart),
+        └── components/        ← broadcast/ (division + fighter page pieces), Gauntlet (career chart),
                                  AdvancedAnalytics, DistinctionDecals, GrappleRamp, DepthHeatmap,
-                                 AnalystDock (site-wide chat), SearchTrigger (⌘K), FilterBar …
+                                 AnalystDock (site-wide chat), SearchTrigger (⌘K), SiteNav …
 ```
 
 Stack: Next.js 16 App Router + TypeScript + Tailwind v4 + PapaParse; npm. Charts are hand-rolled

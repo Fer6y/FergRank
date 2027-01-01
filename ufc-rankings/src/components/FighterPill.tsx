@@ -12,7 +12,7 @@ interface FighterPillProps {
 
 // Condensed single-line fighter row for the dashboard division cards. Shows
 // rank, name, record and the trend-vs-UFC chip — the product thesis — without
-// the full stat spread of FighterCard.
+// the full stat spread of a division row.
 export default function FighterPill({ fighter, displayRank, division, champion }: FighterPillProps) {
   const trend = champion ? null : getTrend(fighter, displayRank);
 

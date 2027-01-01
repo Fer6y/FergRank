@@ -16,19 +16,10 @@ interface RadarAxes {
   oppQuality: number;
 }
 
-// Unified advanced-analytics section for the fighter profile: the cautious
-// macro TREND READ leads, then the form timeline, the landed:absorbed ratio
-// benchmarked against the division's ranked pool, pace rates, durability and
-// finish anatomy — all in one place. A red dot marks the signals that feed the
-// bounded ±30 metrics bonus; nothing here touches the Elo core.
-
-const INSIGHT_COLOR: Record<TrendInsight['kind'], string> = {
-  positive: 'var(--accent-green)',
-  negative: 'var(--accent-red-light)',
-  caution: 'var(--accent-gold)',
-  neutral: 'var(--text-muted)',
-};
-
+// The profile's analytics: rating chart beside the fight log, then the fighter
+// against the division, schedule and pace, and the supporting panels. A red dot
+// marks the signals that feed the bounded ±30 metrics bonus; nothing here touches
+// the Elo core. Renders inside the `.fr` scope (broadcast.css).
 export default function AdvancedAnalyticsSection({
   advanced,
   trendRead,
@@ -49,218 +40,169 @@ export default function AdvancedAnalyticsSection({
   grapple: GrappleGradient | null;
 }) {
   // Per-fight strike rates (landed/absorbed per 15) keyed by fightId → the
-  // dominance strips in the fight-history list beside the Gauntlet.
+  // exchange bars in the fight log beside the rating chart.
   const strikes: Record<string, StrikeRate> = {};
   for (const pt of advanced.timeline) {
     strikes[pt.fightId] = { landed: pt.landedPer15, absorbed: pt.absorbedPer15 };
   }
-
-  const cardStyle = { backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)' };
+  const finishes = advanced.finishWins.length > 0 || advanced.finishedBy.length > 0;
 
   return (
-    <section className="space-y-4">
-      {/* ── Block A — the story: Gauntlet + trend read | fight history ── */}
-      <div className="rounded-xl p-4" style={cardStyle}>
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-          <div className="lg:col-span-3 min-w-0 space-y-4">
-            {trendRead.length > 0 && (
-              <div>
-                <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-                  TREND READ
-                </div>
-                <ul className="space-y-2">
-                  {trendRead.map((ins, i) => (
-                    <li key={i} className="flex gap-2.5 text-sm leading-snug">
-                      <span
-                        className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
-                        style={{ backgroundColor: INSIGHT_COLOR[ins.kind] }}
-                      />
-                      <span style={{ color: 'var(--text-secondary)' }}>{ins.text}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-[10px] leading-snug mt-2" style={{ color: 'var(--text-muted)' }}>
-                  Fights are rare events and stat lines are matchup-dependent — the read weighs mileage,
-                  opposition level and damage history before calling anything a trend, and it never touches the rank.
-                </p>
-              </div>
-            )}
-            {gauntlet ? (
-              <Gauntlet gauntlet={gauntlet} />
-            ) : (
-              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                Not enough fights against rated opponents to draw the Gauntlet.
+    <>
+      <div className="fr-two">
+        <div>
+          {gauntlet ? (
+            <Gauntlet gauntlet={gauntlet} />
+          ) : (
+            <>
+              <h2>Rating, fight by fight</h2>
+              <p className="fr-note">Not enough fights against rated opponents to draw a chart.</p>
+            </>
+          )}
+          <DivisionBars advanced={advanced} benchmark={benchmark} />
+          {trendRead.length > 0 && (
+            <section className="fr-block">
+              <h2>Recent trend</h2>
+              <ul className="fr-points">
+                {trendRead.map((ins, i) => (
+                  <li key={i} className={ins.kind}>{ins.text}</li>
+                ))}
+              </ul>
+              <p className="fr-note" style={{ paddingInline: 0 }}>
+                Weighed against mileage, opposition and damage before anything is called a trend. It never touches the rank.
               </p>
-            )}
-            {/* Grappling proficiency — grey→blue ramp, ranked vs own-division pool.
-                Sits directly under the Gauntlet. Display-only, never touches the rank. */}
-            {grapple && (
-              <div className="pt-4" style={{ borderTop: '1px solid var(--border)' }}>
-                <div className="flex items-baseline flex-wrap gap-x-2 mb-3">
-                  <span className="text-[11px] tracking-widest" style={{ color: 'var(--text-secondary)' }}>
-                    GRAPPLING PROFICIENCY
-                  </span>
-                  <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                    — takedowns, control &amp; ground share vs this division&apos;s 3+-fight pool
-                  </span>
-                  <span className="ml-auto font-mono text-lg leading-none" style={{ color: grapple.color }}>
-                    p{grapple.percentile}
-                  </span>
-                </div>
-                <GrappleRamp markers={[{ percentile: grapple.percentile, color: grapple.color }]} showScaleLabels />
-                {grapple.breakdown && (
-                  <p className="text-[11px] leading-snug mt-2.5" style={{ color: 'var(--text-secondary)' }}>
-                    {grapple.breakdown.summary}
-                  </p>
-                )}
-              </div>
-            )}
-            <div className="pt-4" style={{ borderTop: '1px solid var(--border)' }}>
-              <RatioPanel advanced={advanced} benchmark={benchmark} />
-            </div>
-          </div>
-
-          <div className="lg:col-span-2 min-w-0">
-            <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-              FIGHT HISTORY
-            </div>
-            <div className="lg:max-h-[600px] lg:overflow-y-auto lg:pr-1">
-              <FightHistory history={history} strikes={strikes} />
-            </div>
-          </div>
+            </section>
+          )}
         </div>
+        <section className="fr-log">
+          <h2>Fight log</h2>
+          <FightHistory history={history} strikes={strikes} />
+        </section>
       </div>
 
-      {/* ── Block B — full-width: strength of schedule + pace, striking | grappling ── */}
-      <div className="rounded-xl p-4" style={cardStyle}>
+      <section className="fr-wide">
+        <h2>Pace and recent schedule</h2>
         {scheduleContext && <ScheduleContextStrip ctx={scheduleContext} />}
         <PaceTables advanced={advanced} benchmark={benchmark} />
-      </div>
+      </section>
 
-      {/* ── Block C — supporting, de-emphasized: radar + durability + finishes ── */}
-      <div className="rounded-xl p-4" style={{ backgroundColor: 'var(--bg-primary)', border: '1px dashed var(--border)' }}>
-        <div className="flex items-center gap-2 mb-3 flex-wrap">
-          <span className="text-[10px] tracking-widest" style={{ color: 'var(--text-muted)' }}>
-            SUPPORTING · ATTRIBUTES & DURABILITY
-          </span>
-          <span
-            className="text-[8px] tracking-widest px-1.5 py-0.5 rounded"
-            style={{ color: 'var(--accent-gold)', border: '1px solid var(--border)' }}
-          >
-            RADAR REWORK PENDING
-          </span>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start" style={{ opacity: 0.82 }}>
-          <div>
-            <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>ATTRIBUTES</div>
-            <ProfileRadar radar={radar} />
-          </div>
+      <div className="fr-three">
+        <section>
+          <h2>Durability</h2>
           <DurabilityPanel advanced={advanced} />
-          <div>
-            <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>FINISH ANATOMY</div>
-            {(advanced.finishWins.length > 0 || advanced.finishedBy.length > 0) ? (
-              <div className="grid grid-cols-2 gap-4">
-                <FinishList title="FINISHES BY" entries={advanced.finishWins} accent="var(--accent-red-light)" />
-                <FinishList title="FINISHED BY" entries={advanced.finishedBy} accent="var(--text-muted)" />
-              </div>
-            ) : (
-              <div className="text-xs" style={{ color: 'var(--text-muted)' }}>No finishes on record either way.</div>
-            )}
-          </div>
-        </div>
+        </section>
+        <section>
+          <h2>Finishes</h2>
+          {finishes ? (
+            <div className="grid grid-cols-2 gap-5">
+              <FinishList title="Won by" entries={advanced.finishWins} />
+              <FinishList title="Lost by" entries={advanced.finishedBy} />
+            </div>
+          ) : (
+            <p className="fr-note" style={{ paddingInline: 0 }}>No finishes on record either way.</p>
+          )}
+        </section>
+        <section>
+          <h2>Attributes</h2>
+          <p className="fr-note" style={{ margin: '-6px 0 8px', padding: 0 }}>Being reworked. Trust the bars and tables over this shape.</p>
+          <div className="max-w-[300px]"><ProfileRadar radar={radar} /></div>
+        </section>
+        {grapple && <GrapplePanel grapple={grapple} />}
       </div>
+    </>
+  );
+}
+
+// Grappling on the grey→blue ramp, ranked against the fighter's own division.
+export function GrapplePanel({ grapple }: { grapple: GrappleGradient }) {
+  return (
+    <section>
+      <div className="flex items-baseline justify-between gap-4 mb-3">
+        <h2>Grappling</h2>
+        <span className="font-display text-2xl leading-none" style={{ color: grapple.color }}>
+          p{grapple.percentile}
+        </span>
+      </div>
+      <GrappleRamp markers={[{ percentile: grapple.percentile, color: grapple.color }]} showScaleLabels />
+      <p className="fr-note" style={{ paddingInline: 0 }}>
+        Percentile for takedowns, control and ground share among fighters in this division with three or more fights.
+        {grapple.breakdown && <> {grapple.breakdown.summary}</>}
+      </p>
     </section>
   );
 }
 
-// Landed:absorbed ratio, fighter vs their last 3 vs the division's ranked pool.
-function RatioPanel({ advanced, benchmark }: { advanced: AdvancedStats; benchmark: RatioBenchmark | null }) {
-  const recentN = advanced.recent?.fights ?? 5;
-  const rows: { label: string; value: number | null; color: string }[] = [
-    { label: 'Career', value: advanced.ratioCareer, color: 'var(--accent-red-light)' },
-    { label: `Last ${recentN}`, value: advanced.ratioRecent, color: 'var(--accent-red)' },
-    { label: 'Div. ranked median', value: benchmark?.ratio ?? null, color: 'var(--text-muted)' },
+// The five numbers that describe how a fighter fights, each against the median of
+// the division's ranked pool. Every bar has its own scale.
+function DivisionBars({ advanced, benchmark }: { advanced: AdvancedStats; benchmark: RatioBenchmark | null }) {
+  const c = advanced.career;
+  const med = benchmark?.pace;
+  const ratio = advanced.ratioCareer;
+  const recent = advanced.ratioRecent;
+  const rows: { label: string; value: number | null; median: number | null | undefined; unit?: string; digits?: number }[] = [
+    { label: 'Strikes landed per 15 min', value: c.landedPer15, median: benchmark?.landedPer15 },
+    { label: 'Strikes absorbed per 15 min', value: c.absorbedPer15, median: benchmark?.absorbedPer15 },
+    { label: 'Landed for each one absorbed', value: ratio, median: benchmark?.ratio, digits: 2 },
+    { label: 'Takedowns per 15 min', value: c.tdPer15, median: med?.tdPer15 },
+    { label: 'Time in control', value: c.ctrlSharePct, median: med?.ctrlSharePct, unit: '%' },
   ];
-  const present = rows.filter((r) => r.value != null) as { label: string; value: number; color: string }[];
-  if (!present.length) return null;
-  const scaleMax = Math.max(1.5, ...present.map((r) => Math.min(r.value, 3)));
-
   return (
-    <div>
-      <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-        STRIKE RATIO · LANDED PER ABSORBED
+    <section className="fr-block">
+      <h2>{benchmark ? 'Against the division' : 'Career rates'}</h2>
+      <div className="fr-bars">
+        {rows.map(({ label, value, median, unit = '', digits = 1 }) => {
+          if (value == null) return null;
+          const top = Math.max(value, median ?? 0, 0.01) * 1.08;
+          return (
+            <div key={label}>
+              <span>{label}</span>
+              <i>
+                <u style={{ width: `${(value / top) * 100}%` }} />
+                {median != null && <s style={{ left: `${(median / top) * 100}%` }} />}
+              </i>
+              <b>{value.toFixed(digits)}{unit}</b>
+              <small>{median != null && `${median.toFixed(digits)}${unit} median`}</small>
+            </div>
+          );
+        })}
       </div>
-      <div className="space-y-1.5">
-        {rows.map((r) => (
-          <div key={r.label} className="flex items-center gap-2">
-            <span className="text-xs w-32 shrink-0 truncate" style={{ color: 'var(--text-secondary)' }}>{r.label}</span>
-            <span className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-              {r.value != null && (
-                <span
-                  className="block h-full rounded-full"
-                  style={{ width: `${Math.min(100, (Math.min(r.value, 3) / scaleMax) * 100)}%`, backgroundColor: r.color }}
-                />
-              )}
-            </span>
-            <span className="font-mono text-xs w-10 text-right shrink-0" style={{ color: 'var(--text-primary)' }}>
-              {r.value != null ? (r.value >= 9.99 ? '9.9+' : r.value.toFixed(2)) : '—'}
-            </span>
-          </div>
-        ))}
-      </div>
-      <p className="text-[10px] leading-snug mt-2" style={{ color: 'var(--text-muted)' }}>
-        Above 1.00 = out-landing opponents.
-        {benchmark ? ` Division median is across ${benchmark.sample} ranked fighters.` : ' No division benchmark (unranked weight class).'}
+      <p className="fr-note" style={{ paddingInline: 0 }}>
+        White: career, from the {c.fights} {c.fights === 1 ? 'fight' : 'fights'} with full stats.{' '}
+        {benchmark ? <>Red mark: median of {benchmark.sample} ranked fighters.</> : 'No median to compare with in this weight class.'}
+        {recent != null && advanced.recent && <> Over the last {advanced.recent.fights} of those they landed {recent.toFixed(2)} for each one absorbed.</>}
       </p>
-    </div>
+    </section>
   );
 }
 
 function DurabilityPanel({ advanced }: { advanced: AdvancedStats }) {
   const d = advanced.durability;
-  const neverFinished = d.timesFinished === 0;
   return (
-    <div>
-      <div className="text-[10px] tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-        DURABILITY
+    <dl className="fr-facts">
+      <div>
+        <dt>Times finished</dt>
+        <dd>{d.timesFinished === 0 ? 'Never' : `${d.timesFinished}${d.lastFinishedYear ? ` (last ${d.lastFinishedYear})` : ''}`}</dd>
       </div>
-      <dl className="space-y-1.5 text-sm">
-        <div className="flex items-center justify-between gap-3">
-          <dt style={{ color: 'var(--text-muted)' }}>Times finished</dt>
-          <dd className="font-mono" style={{ color: neverFinished ? 'var(--accent-green)' : 'var(--text-primary)' }}>
-            {neverFinished ? 'Never' : `${d.timesFinished}${d.lastFinishedYear ? ` (last ${d.lastFinishedYear})` : ''}`}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt style={{ color: 'var(--text-muted)' }}>KO/TKO · Sub · Dec losses</dt>
-          <dd className="font-mono" style={{ color: 'var(--text-primary)' }}>
-            {d.koTkoLosses} · {d.subLosses} · {d.decisionLosses}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt style={{ color: 'var(--text-muted)' }}>Knockdowns absorbed /15</dt>
-          <dd className="font-mono" style={{ color: 'var(--text-primary)' }}>{d.kdAbsorbedPer15.toFixed(2)}</dd>
-        </div>
-      </dl>
-    </div>
+      <div><dt>Losses by KO/TKO</dt><dd>{d.koTkoLosses}</dd></div>
+      <div><dt>Losses by submission</dt><dd>{d.subLosses}</dd></div>
+      <div><dt>Losses by decision</dt><dd>{d.decisionLosses}</dd></div>
+      <div><dt>Knockdowns absorbed per 15 min</dt><dd>{d.kdAbsorbedPer15.toFixed(2)}</dd></div>
+    </dl>
   );
 }
 
-function FinishList({ title, entries, accent }: { title: string; entries: { label: string; count: number }[]; accent: string }) {
+function FinishList({ title, entries }: { title: string; entries: { label: string; count: number }[] }) {
   return (
     <div>
-      <div className="text-[10px] tracking-wider mb-1.5" style={{ color: 'var(--text-muted)' }}>{title}</div>
+      <h3 className="mb-2">{title}</h3>
       {entries.length === 0 ? (
-        <div className="text-xs" style={{ color: 'var(--text-muted)' }}>—</div>
+        <p style={{ color: 'var(--text-muted)' }}>None</p>
       ) : (
-        <ul className="space-y-1">
+        <dl className="fr-facts">
           {entries.map((e) => (
-            <li key={e.label} className="flex items-center justify-between gap-2 text-xs">
-              <span className="truncate" style={{ color: 'var(--text-secondary)' }}>{e.label}</span>
-              <span className="font-mono shrink-0" style={{ color: accent }}>×{e.count}</span>
-            </li>
+            <div key={e.label}><dt>{e.label}</dt><dd>{e.count}</dd></div>
           ))}
-        </ul>
+        </dl>
       )}
     </div>
   );

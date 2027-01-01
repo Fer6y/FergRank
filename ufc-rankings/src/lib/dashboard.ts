@@ -30,7 +30,7 @@ export async function buildDashboard(top: number): Promise<DashboardDivision[]> 
       const rankings = await generateDivisionRankings(division, data);
       attachMedia(rankings.fighters);
       // Champion = official "C" (authoritative) or stale belt flag fallback,
-      // mirroring RankingTable's split.
+      // mirroring the division page's split.
       const isChampion = (f: RankedFighter) => f.officialRank === 'C' || f.belt;
       const champion = rankings.fighters.find(isChampion) ?? null;
       const contenders = rankings.fighters.filter((f) => !isChampion(f)).slice(0, top);

@@ -11,7 +11,6 @@ export default function AnalystNavButton() {
     <button
       onClick={() => setOpen(true)}
       className="cursor-pointer"
-      style={{ color: 'var(--text-secondary)' }}
     >
       Analyst
     </button>

@@ -392,7 +392,7 @@ async function computeDivisionRankings(
 
   // 5–7 are ranking-layer corrections; the pure-Elo view skips them all — it
   // shows the raw merit sort, nothing else. (The champion hero is a UI concern:
-  // RankingTable pins any officialRank "C" above the list regardless of slot.)
+  // The division page pins any officialRank "C" above the list regardless of slot.)
   if (!engine.pureElo) {
     // 5. Head-to-head leapfrog: a fighter who recently + decisively beat someone
     //    ranked above them is lifted to directly above that opponent (guard-railed).
