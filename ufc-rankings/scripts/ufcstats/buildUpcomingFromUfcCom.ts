@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { loadAllData } from '../../src/lib/loadData';
 import { buildNameIndex, resolveNameToId } from '../../src/lib/nameResolver';
+import { crossGenderMismatch } from './upcomingResolve';
 import { fetchUpcomingCards, type CardSection } from './fetchUfcCards';
 
 const OUT = path.join(process.cwd(), 'data', 'upcoming_fights.csv');
@@ -57,12 +58,13 @@ async function main() {
       resolveNameToId(stripSuffix(name), index, opts) ??
       '';
     // Sanity guard: a men's-division bout must not resolve to a women's-roster
-    // fighter (or vice versa) — an absurd match is worse than no match.
+    // fighter (or vice versa) — an absurd match is worse than no match. Only
+    // fires on a roster gender that is corroborated by a Weight_Class; a
+    // divisionless row's "Male" is the scraper default (see crossGenderMismatch).
     if (id) {
       const f = data.fighterMap.get(id);
-      const womensBout = /women/i.test(weightClass);
-      if (f?.gender && (f.gender === 'Female') !== womensBout) {
-        console.warn(`[upcoming] dropped cross-gender match: "${name}" (${weightClass}) → ${f.fullName}`);
+      if (crossGenderMismatch(f, weightClass)) {
+        console.warn(`[upcoming] dropped cross-gender match: "${name}" (${weightClass}) → ${f!.fullName}`);
         return '';
       }
     }

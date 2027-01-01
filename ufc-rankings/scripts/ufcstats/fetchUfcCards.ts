@@ -123,16 +123,24 @@ export function parseEventCard(html: string): UfcComCard {
     ['prelim', 'prelims-card'],
     ['early', 'early-prelims'],
   ];
+  // 2026-09: the anchors came back with a Drupal uniqueness suffix
+  // (`id="main-card--2"`, because the page also embeds a `"id":"main-card"`
+  // settings blob) — an exact `id="main-card"` match missed all three and every
+  // bout silently fell to the flat fallback below. Match the bare id OR a
+  // `--N`-suffixed one; the closing quote keeps `main-card-id` (the how-to-watch
+  // tab) from matching. Nav links are `href="#…"`, never `id="…"`, so the first
+  // hit is the section container itself.
   const marks: { label: CardSection | ''; pos: number }[] = sections
-    .map(([label, id]) => ({ label: label as CardSection | '', pos: html.indexOf(`id="${id}"`) }))
+    .map(([label, id]) => ({ label: label as CardSection | '', pos: html.search(new RegExp(`id="${id}(?:--\\d+)?"`)) }))
     .filter((s) => s.pos >= 0)
     .sort((a, b) => a.pos - b.pos);
 
-  // 2026-08: ufc.com removed the per-section anchors (the fight list is now one
-  // flat <section class="l-listing…"> with no main/prelim grouping in the server
-  // HTML). The bout ORDER is still authoritative, so when no anchor is found,
-  // parse the whole document as a single unlabeled block — section '' flows to
-  // an empty CSV column, which the loader nulls and the UI renders flat.
+  // 2026-08: ufc.com dropped the per-section anchors for a while (one flat
+  // <section class="l-listing…"> with no main/prelim grouping in the server
+  // HTML; far-out cards still render that way). The bout ORDER is still
+  // authoritative, so when no anchor is found, parse the whole document as a
+  // single unlabeled block — section '' flows to an empty CSV column, which the
+  // loader nulls and the UI renders flat.
   if (marks.length === 0) marks.push({ label: '', pos: 0 });
 
   const bouts: UfcComBout[] = [];

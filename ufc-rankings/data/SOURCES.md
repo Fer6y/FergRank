@@ -87,10 +87,13 @@ Everything else is a local file.
   lists bouts in announcement order with no section labels, so the /upcoming page
   order drifted from the real card the week of an event and could not render a
   main-card/undercard divider.
-- **Schema note**: adds a `section` column (`main`/`prelim`/`early` — **empty
-  since 2026-08**: ufc.com removed the per-section anchors from event pages, so
-  the bout ORDER is still parsed but the card-section split is unknown and the
-  /upcoming UI falls back to one flat list); event date
+- **Schema note**: adds a `section` column (`main`/`prelim`/`early`; empty when
+  the page exposes no section anchors — ufc.com dropped them for a while from
+  2026-08 and far-out cards still render flat — in which case the bout ORDER is
+  still parsed and the /upcoming UI falls back to one flat list. **2026-09-12:**
+  the anchors returned carrying a Drupal uniqueness suffix, `id="main-card--2"`,
+  which an exact match missed; by 2026-12-29 they were bare again. The parser
+  accepts both); event date
   from the local hero suffix + year from the events-list timestamp (dodges the
   UTC day-slip); fighter ids resolved by name with a suffix-stripped retry
   ("Rountree Jr." → "Rountree"). Display-only — upcoming bouts never touch the
@@ -140,6 +143,14 @@ Originally derived from **UFC.com stats** via the `scrape_ufc_stats` project
   `Fighting Style`, `Striker_Membership`/`Wrestler_Membership`/
   `Hybrid_Membership`, `Belt` (champion flag — **stale, don't use for champion
   identity**; official rank "C" is the authority).
+  ⚠️ **`Weight_Class` is BLANK and `Gender` DEFAULTS to "Male"** for a fighter
+  whose UFC bouts were all contested outside a named division (a catch-weight
+  bout, or the 1994–99 open-weight era) — 71 rows, including women (Regina
+  Tarin). A blank class means the Gender column is the scrape default, not a
+  fact. `loadData.inferMissingDivision` places the catch-weight cases from the
+  fight record at load time (own named bout → that division; else the opponent's
+  division); open-weight rows stay blank on purpose. Never read `Gender` as
+  evidence on a row with a blank `Weight_Class` (see CHANGELOG 2026-09-12).
 - **`Fights.csv`** (PRIMARY, ~8,700 fights): `Fight_Id`, `Fighter_Id_1/2`
   (**~88% unreliable — re-resolved by name at load**), `Fighter_1/2`,
   `Result_1/2` (W/L/D/NC per fighter), `Method` (KO/TKO, SUB, U-DEC, M-DEC,

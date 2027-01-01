@@ -17,6 +17,11 @@ below; leave them where they are — scripts diff against them.
   step 1 now looks back to the newest card already in `recent_ufc_fights.csv` (8-day minimum); the
   names + date merge makes re-pulling that card harmless. `--days` still overrides. Tested offline;
   not yet run against the live site, and the Dec 5 and Dec 12 cards are still to be ingested.
+- **Landed the 2026-09-12 division/gender fix (entry below), which had sat uncommitted in a worktree.**
+  Code, tests and docs only: its rebuilt `upcoming_fights.csv` was stale and was left behind. Golden
+  master passes with no re-bless. The section-anchor part is now defensive: on 2026-12-29 ufc.com's
+  Jan 16 page used bare ids again (Jan 23 and UFC 336 had none), and the old and new parsers gave the
+  same split on all three.
 - **Scheduled push failures diagnosed, not fixed:** git on this Mac has no GitHub login in the
   keychain (`git push --dry-run` fails the same way outside launchd), so the job commits locally only.
 
@@ -74,6 +79,75 @@ below; leave them where they are — scripts diff against them.
   instead of the downgrade to `eslint-config-next` 15.x that `npm audit` offered. That is outside
   typescript-estree's declared `^10.2.2` range, so drop the override once it allows 11. Lint running
   clean is the evidence it works.
+
+---
+
+## 2026-09-12
+
+- **DATA/LOADER FIX: divisionless roster rows placed from the fight record; the upcoming-card
+  gender guard stops reading the scraper's default as fact; ufc.com section anchors re-matched.
+  Display-only end to end — golden master PASSES byte-identical at asOf 2026-09-06, no re-bless.**
+  Prompted by /upcoming rendering no model read for JJ Aldrich vs Regina Tarin (Noche UFC,
+  2026-09-12): `upcoming_fights.csv` carried a blank `fighter2_ourId` for Tarin even though she
+  has a roster row (`eb6ce9814e356bfb`), a 2026-02-28 UD over Ernesta Kareckaite in the primary
+  `Fights.csv`, and an Elo (1512).
+  **Diagnosis corrected the premise on both counts.** (1) Name resolution never missed — a dry
+  run of `buildUpcomingFromUfcCom.ts` printed `dropped cross-gender match: "Regina Tarin"
+  (Women's Flyweight) → Regina Tarin`. Her roster row has a BLANK `Weight_Class` and
+  `Gender=Male`, and the builder's sanity guard ("a women's bout must not resolve to a men's
+  fighter") read that placeholder as evidence and threw the resolved id away. (2) The row was
+  NOT created by the recency patch's `sd:` resolution — `loadData` never writes roster rows
+  and the fight is primary data; `git log -S` puts the row in the initial commit, i.e. the
+  Greco1899 scrape → `scripts/etl.ts`, which leaves `Weight_Class` blank when a fighter's UFC
+  bouts were all contested outside a named division and then DEFAULTS `Gender` to "Male".
+  Measured: **71** such rows, all "Male"; 67 are 1994–99 open-weight tournament fighters, and
+  four are modern catch-weight cases — Tarin (vs a Women's Flyweight, so the only woman among
+  them), Christian Edwards (2026-05-16 vs a LHW), Mark Vologdin (2 bouts, one at Bantamweight),
+  Joe Jordan (2006 vs a LW). Her bout's own class is **Catch Weight** (not Women's Flyweight),
+  so "set the division from the fight's weight class" was also not directly available.
+  **Fix 1 — a load-boundary guard, not a CSV edit and not the recency builder**
+  (`inferMissingDivision` in `loadData.ts`, applied in `loadAllData` after fight histories are
+  built, logged as `[loadData] division inference: N …`). For a roster row with a blank class:
+  the most recent dated bout in a NAMED division ("Interim " stripped) wins; else, if the most
+  recent bout was a **catch-weight** bout, the opponent's roster division — a catch-weight bout
+  is contested at a negotiated limit beside a division and the two corners share a gender by
+  definition; else it stays blank. **"Open Weight" deliberately infers nothing**: the 1994–99
+  tournaments had no divisions, so an opponent's later-assigned class is not evidence about the
+  fighter — those 67 rows stay blank (the honest state), which also keeps them out of the
+  3+-fight division display pool (`grappleGradient`'s percentile ramp) rather than adding eight
+  1990s heavyweights to the HW percentile pool. Only `ALL_DIVISIONS` values are accepted; gender
+  follows the inferred class. Result on the current data: exactly the 4 modern rows are placed
+  (Tarin → Women's Flyweight/Female, Edwards → LHW, Vologdin → BW, Jordan → LW); all have ≤2 UFC
+  bouts, so none can clear `minUFCFights` — scoring-neutral by construction, which the golden
+  master confirms. Fixing the CSV directly was rejected (the weekly scrape would re-emit the
+  same shape for the next catch-weight debutant) and so was the recency builder (it does not
+  create roster rows).
+  **Fix 2 — the guard itself, generic** (`crossGenderMismatch`, split into
+  `scripts/ufcstats/upcomingResolve.ts` so it is unit-testable): the roster `Gender` is evidence
+  ONLY when the row also carries a `Weight_Class`. A divisionless row's "Male" is the scrape
+  default, so the guard stays silent instead of trusting it — belt-and-braces with Fix 1 for the
+  rows inference can't place.
+  **Fix 3 — found while rebuilding: ufc.com's card-section anchors are back, with a Drupal
+  uniqueness suffix** (`id="main-card--2"`, because the page also embeds a `"id":"main-card"`
+  settings blob). `parseEventCard`'s exact `id="main-card"` match missed all three, so a rebuild
+  would have silently REGRESSED the committed snapshot from 6 main / 7 prelim (Sept 12) and
+  5/4/4 (UFC 331) to 37 unlabeled. The anchor match is now `id="<id>(--N)?"` (the closing quote
+  keeps the `main-card-id` how-to-watch tab from matching; nav links are `href="#…"`). Self-test
+  on the saved live pages: Sept 12 6/7, UFC 331 5/4/4 (both identical to the committed split),
+  and the Sept 26 card — 11 unlabeled in the committed snapshot — now 6 main / 5 prelim, in the
+  real card order. `SOURCES.md` §1D's "empty since 2026-08" note updated.
+  **Snapshot rebuilt** (`upcoming_fights.csv`, 37 bouts, 17 main / 16 prelim / 4 early, 67/74
+  resolved — was 66/74): Aldrich–Tarin carries `eb6ce9814e356bfb`; the only other diffs are two
+  ufc.com name spellings ("Sean King III", "Ilimbek Akylbek"), both still legitimately unresolved
+  debutants.
+  **Verified live**: `/api/upcoming` returns `prob1 = 0.470` (Aldrich) for the bout with
+  `section: prelim`; `/api/fighter/eb6ce9814e356bfb` reads Women's Flyweight / Female; /upcoming
+  renders the bout with a win-probability meter; zero console errors. New suites
+  `scripts/loadData.test.ts` (11 assertions — the three inference rules, open-weight and
+  non-division opponents refused, existing classes never overwritten) and
+  `scripts/ufcstats/upcomingCards.test.ts` (11 — bare + suffixed + absent anchors, the
+  two-class-nodes-per-bout layout, the guard's four cases) wired into `npm test`; typecheck,
+  all suites, build and golden master pass.
 
 ---
 

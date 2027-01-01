@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Papa from 'papaparse';
-import type { Fighter, Fight, Event } from './types';
+import { ALL_DIVISIONS, type Fighter, type Fight, type Event } from './types';
 import { getRegistry } from './registry';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -207,6 +207,60 @@ function pairKey(a: string, b: string): string {
   return [normName(a), normName(b)].sort().join('|');
 }
 
+// ── Division inference for roster rows the scraper left divisionless ─────────
+// Fighters_Stats.csv (the Greco1899 scrape → scripts/etl.ts) leaves Weight_Class
+// BLANK when a fighter's UFC bouts were all contested outside a named division
+// (a catch-weight bout, or the 1994–99 open-weight era) and then DEFAULTS Gender
+// to "Male" — 71 such rows ship in the roster. That placeholder is read as
+// evidence downstream: the upcoming-card builder's cross-gender guard dropped
+// Regina Tarin (1-0, a catch-weight UD over Ernesta Kareckaite, 2026-02-28) from
+// the Noche UFC card as a "Male" on a women's bout, so /upcoming rendered no
+// model read; the profile and /prospects had no division for her either. Fill
+// the class from the fight record, in order:
+//   1. the most recent dated bout in a NAMED division ("Interim " stripped);
+//   2. else, if the most recent bout was a CATCH-WEIGHT bout, the opponent's
+//      roster division — a catch-weight bout is contested at a negotiated limit
+//      beside a division (short notice / a missed weight), and the two corners
+//      share a gender by definition;
+//   3. else leave it blank. "Open Weight" deliberately infers NOTHING: the
+//      1994–99 tournaments had no divisions, so an opponent's later-assigned
+//      class says nothing about the fighter (and those rows stay blank, which is
+//      the honest state — a blank class also tells consumers the Gender column
+//      is the scraper default, not a fact).
+// Only real divisions (ALL_DIVISIONS) are accepted and gender follows the
+// inferred class ("Women's …" → Female). A row that already has a class is
+// never touched. Scoring-neutral by construction for the current data: a
+// placed row still needs `minUFCFights` + two in-division fights to be ranked,
+// and every row this fills today has ≤ 2 UFC bouts (golden master unchanged).
+const DIVISION_SET: ReadonlySet<string> = new Set(ALL_DIVISIONS);
+function namedDivision(wc: string): string | null {
+  const w = (wc || '').trim().replace(/^Interim\s+/i, '');
+  return DIVISION_SET.has(w) ? w : null;
+}
+export function inferMissingDivision(
+  fighter: Fighter,
+  fights: Fight[],
+  fighterMap: Map<string, Fighter>,
+): { weightClass: string; gender: string } | null {
+  if (fighter.weightClass) return null;
+  const dated = fights
+    .filter((f) => f.eventDate)
+    .sort((a, b) => b.eventDate!.getTime() - a.eventDate!.getTime());
+  let wc: string | null = null;
+  for (const f of dated) {
+    wc = namedDivision(f.weightClass);
+    if (wc) break;
+  }
+  const latest = dated[0];
+  if (!wc && latest && /catch ?weight/i.test(latest.weightClass)) {
+    const oppId = latest.fighterId1 === fighter.fighterId ? latest.fighterId2 : latest.fighterId1;
+    const opp = fighterMap.get(oppId);
+    if (opp) wc = namedDivision(opp.weightClass);
+  }
+  if (!wc) return null;
+  return { weightClass: wc, gender: /^women'?s\b/i.test(wc) ? 'Female' : 'Male' };
+}
+
 export interface LoadedData {
   fighters: Fighter[];
   fights: Fight[];
@@ -367,6 +421,15 @@ export function loadAllData(): LoadedData {
   // appear as phantom (now fight-less) records.
   for (const sid of mergedAway) { fighterMap.delete(sid); fighterFights.delete(sid); }
   const rosterFighters = mergedAway.size ? fighters.filter((f) => !mergedAway.has(f.fighterId)) : fighters;
+
+  // Place divisionless roster rows from their fight record (see inferMissingDivision).
+  // Mutates the shared Fighter objects, so fighterMap sees the same fix.
+  let placed = 0;
+  for (const f of rosterFighters) {
+    const inf = inferMissingDivision(f, fighterFights.get(f.fighterId) || [], fighterMap);
+    if (inf) { f.weightClass = inf.weightClass; f.gender = inf.gender; placed++; }
+  }
+  if (placed) console.log(`[loadData] division inference: ${placed} divisionless roster row(s) placed from the fight record`);
 
   return { fighters: rosterFighters, fights, events, fighterMap, fighterFights };
 }
