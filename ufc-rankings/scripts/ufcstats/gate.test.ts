@@ -52,6 +52,16 @@ for (const [attr, host] of [['data-link', 'http://ufcstats.com'], ['data-href', 
   }], attr);
 }
 
+// Escaped apostrophes decode: "Women&#x27;s Strawweight" read as a division of its own and
+// dropped Shanelle Dyer from her list (2027-01-01).
+for (const esc of ['&#x27;', '&#39;', '’']) {
+  const [b] = parseEventPage(`<tr class="b-fight-details__table-row" data-href="/fight-details/aa11">
+    ${td('<i class="b-flag__text">Win</i>')}
+    ${td('<a href="/fighter-details/c1">A One</a>', `<a href="/fighter-details/c2">Sean O${esc}Malley</a>`)}
+    ${td('0', '0')}${td('1', '1')}${td('0', '0')}${td('0', '0')}${td(`Women${esc}s Strawweight`)}${td('U-DEC')}${td('3')}${td('5:00')}</tr>`);
+  assert.deepStrictEqual([b?.weightClass, b?.fighter2Name], ["Women's Strawweight", "Sean O'Malley"], esc);
+}
+
 // The window reaches back over missed weeks; 8 days is the floor, --days wins.
 const held = ['2026-11-14', '2026-11-21', 'garbage', '2027-05-01'];
 assert.strictEqual(discoveryStart(held, '2027-01-03', null), '2026-11-21');

@@ -20,6 +20,20 @@ const MONTHS: Record<string, number> = {
   July: 7, August: 8, September: 9, October: 10, November: 11, December: 12,
 };
 
+// ufcstats escapes apostrophes since ~2026-12. Left raw, "Women&#x27;s Strawweight" is an
+// unknown division: the bout counts as a weight move and the fighter drops off her list.
+function decode(s: string): string {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/’/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // "July 11, 2026" → "2026-07-11" (TZ-safe: no Date parsing, so no midnight-UTC
 // day-slip). Returns null if the string isn't a recognizable date.
 function toISO(s: string): string | null {
@@ -44,7 +58,7 @@ export function parseEventsList(html: string): UfcStatsEvent[] {
     out.push({
       url: m[1],
       eventId: m[2],
-      name: m[3].replace(/\s+/g, ' ').trim(),
+      name: decode(m[3]),
       date: toISO(m[4].replace(/\s+/g, ' ').trim()),
     });
   }
@@ -72,7 +86,7 @@ function cellTexts(cell: string): string[] {
   const out: string[] = [];
   const re = /b-fight-details__table-text"[^>]*>([\s\S]*?)<\/p>/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(cell))) out.push(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  while ((m = re.exec(cell))) out.push(decode(m[1].replace(/<[^>]+>/g, ' ')));
   return out;
 }
 const num = (s: string | undefined): number => (s ? parseInt(s, 10) || 0 : 0);
@@ -120,14 +134,14 @@ export function parseEventPage(html: string): UfcStatsBout[] {
     const str = cellTexts(cells[3]);
     const td = cellTexts(cells[4]);
     const sub = cellTexts(cells[5]);
-    const weightClass = cellTexts(cells[6])[0]?.replace(/\s+/g, ' ').trim() ?? '';
+    const weightClass = cellTexts(cells[6])[0] ?? '';
     const method = mapMethod(cellTexts(cells[7])[0] ?? '');
     const round = num(cellTexts(cells[8])[0]);
 
     bouts.push({
       fightId: dataLink.match(/fight-details\/([a-f0-9]+)/)?.[1] ?? null,
-      fighter1UfcId: fighters[0][1], fighter1Name: fighters[0][2],
-      fighter2UfcId: fighters[1][1], fighter2Name: fighters[1][2],
+      fighter1UfcId: fighters[0][1], fighter1Name: decode(fighters[0][2]),
+      fighter2UfcId: fighters[1][1], fighter2Name: decode(fighters[1][2]),
       result1, result2,
       kd1: num(kd[0]), kd2: num(kd[1]),
       str1: num(str[0]), str2: num(str[1]),
@@ -153,7 +167,7 @@ const WEIGHT_RE =
   /(Women's\s+(?:Strawweight|Flyweight|Bantamweight|Featherweight)|Light Heavyweight|Heavyweight|Middleweight|Welterweight|Lightweight|Featherweight|Bantamweight|Flyweight|Strawweight|Catch\s?Weight|Open\s?Weight)/i;
 
 export function parseUpcomingEvent(html: string): UpcomingEvent {
-  const name = html.match(/b-content__title-highlight">\s*([\s\S]*?)<\/span>/)?.[1].replace(/\s+/g, ' ').trim() ?? '';
+  const name = html.match(/b-content__title-highlight">\s*([\s\S]*?)<\/span>/)?.[1] ?? '';
   const dateRaw = html.match(/Date:\s*<\/i>\s*([A-Za-z]+ \d{1,2}, \d{4})/)?.[1] ?? '';
   const date = toISO(dateRaw);
 
@@ -161,7 +175,7 @@ export function parseUpcomingEvent(html: string): UpcomingEvent {
   const rowRe = /<tr class="b-fight-details__table-row[^"]*"[^>]*data-(?:link|href)="[^"]*"[^>]*>([\s\S]*?)<\/tr>/g;
   let r: RegExpExecArray | null;
   while ((r = rowRe.exec(html))) {
-    const row = r[1];
+    const row = decode(r[1]);
     const fighters = [...row.matchAll(/fighter-details\/([a-f0-9]+)"[^>]*>\s*([^<]+?)\s*<\/a>/g)];
     if (fighters.length < 2) continue;
     bouts.push({
@@ -170,7 +184,7 @@ export function parseUpcomingEvent(html: string): UpcomingEvent {
       weightClass: row.match(WEIGHT_RE)?.[1].replace(/\s+/g, ' ').trim() ?? '',
     });
   }
-  return { name, date, bouts };
+  return { name: decode(name), date, bouts };
 }
 
 // ── CLI self-test: parse a saved fixture and print what it found ──────────────
