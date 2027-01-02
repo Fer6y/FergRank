@@ -10,7 +10,7 @@ fighter cards. Goal: outperform the UFC's own upcoming Meta/AI rankings on trans
 - Dev server: `npm run dev` (Turbopack). Verify changes against running output, not just types.
 - Validate rankings: `node_modules/.bin/jiti scripts/validate.ts` — name-match audit + LW/WW/BW
   top-40 breakdown; needs network. Diff against the latest `validation_elo_*.txt` snapshot after
-  any algo/data change (current reference: `validation_elo_2026-08-05.txt`).
+  any algo/data change (current reference: `validation_elo_2027-01-01.txt`).
 - Unit tests: `npm test` — engine + scoring + display suites guarding the INVARIANTS beneath the
   ranking output: Elo core (winner-gains, opponent-quality gate, finish weighting, provisional K,
   weight-move-once, symmetric win-prob) and the ranking layer (untested hold, metrics damper, H2H
@@ -52,6 +52,7 @@ UFergCRankings/
         ├── lib/
         │   ├── rankingConfig.ts   ← ALL tunables — single source of truth, nothing hardcoded
         │   ├── eloEngine.ts       ← THE CORE: chronological Elo sweep (+ per-fight trace)
+        │   ├── homeDivision.ts    ← the ONE division each fighter is ranked in (set at load)
         │   ├── scoringEngine.ts   ← eligibility + bounded adjustments → ranked division
         │   ├── loadData.ts / dataCache.ts ← CSV ingestion + recency-patch guards; memoized load
         │   ├── filters.ts         ← live era/finish/recency/activity sliders → effective engine
@@ -104,6 +105,8 @@ boundary and must never feed `eloEngine.ts`/`scoringEngine.ts`:
   duplicate-drop (suffix-tolerant name-pair ±7 days), `sd:`-id name-resolution. This fixed silent
   Elo double-counting — watch the `[loadData] recency patch:` log line after any refresh. Full
   rules in `data/SOURCES.md` §4.
+- `Fighters_Stats.csv`'s division is stale for anyone who has moved; `loadData.ts` replaces
+  `fighter.weightClass` with their one home division (`src/lib/homeDivision.ts`).
 - Champion identity comes from official rank `"C"` / `divisionOverrides` — never the stale `Belt`
   CSV flag.
 - Next.js 16 breaking change: `params`/`searchParams` are **Promises** (await them); read

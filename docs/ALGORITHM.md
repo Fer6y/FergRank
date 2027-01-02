@@ -168,8 +168,8 @@ in the "why this rank" decomposition as a releasable `Untested` part.
 The committed official-rankings snapshot (see `data/SOURCES.md` §1A) plays two narrow roles in
 `scoringEngine.ts` — in v2 it does **not** seed opponent quality (Elo measures that from results):
 
-1. **Division membership** — the authority on which division a fighter is ranked in (handles
-   permanent weight moves the UFC has recognized). `divisionOverrides` in the config applies
+1. **Division membership** — when the UFC ranks a fighter in exactly one division, that is
+   where we rank them (§10). `divisionOverrides` in the config applies
    manual fixes where the API is stale (title changes, weight moves); re-audit after each card
    with `scripts/sherdog/championAudit.ts`.
 2. **A small seed** — `officialBonus = officialRankScores[rank] × officialBonusScaleElo`, bounded
@@ -277,7 +277,13 @@ BW, FLW; women: Strawweight, Flyweight, Bantamweight. (Women's Featherweight was
 removed 2026-06-25, commit c655d51 — older changelog entries saying "12 divisions" predate or
 overlooked that removal.) Fighters
 appearing in multiple weight classes carry ONE Elo across moves (with the move decay); the engine
-only *scores* a fighter in the division they're eligible for.
+only *scores* a fighter in their one **home division**.
+
+**Home division** (`src/lib/homeDivision.ts`, applied at load so every page agrees), in order: a
+`divisionOverrides` entry; the UFC's listing, if it lists them in exactly one; the division of their
+latest named-division bout inside `recencyCutoffMonths`; else the CSV class. If the UFC lists them in
+several, the latest bout picks among those. Catch-weight bouts never move anyone. A fighter the UFC
+doesn't rank also needs two in-window bouts, at any weight.
 
 ## 11. Tuning guide
 

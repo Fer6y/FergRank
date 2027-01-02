@@ -179,7 +179,8 @@ export interface DivisionRankings {
   fighters: RankedFighter[];
   generatedAt: string;
   // UFC-ranked names our list does not contain (lib/divisionView.ts); display only.
-  notInOurList?: { ufcRank: number; name: string }[];
+  // `listedIn` = the division we rank them in instead, when it is another one.
+  notInOurList?: { ufcRank: number; name: string; listedIn?: string }[];
 }
 
 // Weight class constants

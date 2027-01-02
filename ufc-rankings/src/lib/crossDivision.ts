@@ -65,8 +65,8 @@ const unheldRating = (f: RankedFighter): number => f.finalRating - f.untestedPen
 
 const poolCache = new WeakMap<LoadedData, PoolFighter[]>();
 
-// Run all divisions once (default filters), dedup by fighter (a fighter ranked
-// in two divisions via an override keeps their higher-rated appearance).
+// Run all divisions once (default filters). Each fighter has one home division, so
+// the dedup by id is only a guard.
 export async function buildRankedPool(): Promise<PoolFighter[]> {
   const data = getData();
   const cached = poolCache.get(data);

@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "divisions": {
     "Heavyweight": [
       {
@@ -56,9 +56,9 @@
         "rank": 6,
         "id": "c84679ced7c8f6a2",
         "name": "Tom Aspinall",
-        "score": 85.81,
-        "finalRating": 1576.68,
-        "elo": 1557.59,
+        "score": 85.78,
+        "finalRating": 1576.61,
+        "elo": 1557.52,
         "officialRank": "1",
         "record": "8-1-0"
       },
@@ -76,9 +76,9 @@
         "rank": 8,
         "id": "c17b1fa1d28c1eea",
         "name": "Jailton Almeida",
-        "score": 78.53,
-        "finalRating": 1559,
-        "elo": 1555.55,
+        "score": 78.52,
+        "finalRating": 1558.98,
+        "elo": 1555.53,
         "officialRank": null,
         "record": "8-3-0"
       },
@@ -96,9 +96,9 @@
         "rank": 10,
         "id": "4675830a8d994d0e",
         "name": "Jon Jones",
-        "score": 76.91,
-        "finalRating": 1555.08,
-        "elo": 1545.2,
+        "score": 76.89,
+        "finalRating": 1555.02,
+        "elo": 1545.14,
         "officialRank": null,
         "record": "22-1-0"
       },
@@ -127,8 +127,8 @@
         "id": "c351fa759a6f4223",
         "name": "Valter Walker",
         "score": 71.66,
-        "finalRating": 1543.33,
-        "elo": 1541.09,
+        "finalRating": 1543.31,
+        "elo": 1541.07,
         "officialRank": "13",
         "record": "5-1-0"
       },
@@ -146,9 +146,9 @@
         "rank": 15,
         "id": "d8d2c1549a3c3300",
         "name": "Brando Pericic",
-        "score": 65.62,
-        "finalRating": 1531.24,
-        "elo": 1539.68,
+        "score": 65.61,
+        "finalRating": 1531.22,
+        "elo": 1539.66,
         "officialRank": null,
         "record": "3-0-0"
       },
@@ -156,9 +156,9 @@
         "rank": 16,
         "id": "bc712336ca186386",
         "name": "Jairzinho Rozenstruik",
-        "score": 63.78,
-        "finalRating": 1527.56,
-        "elo": 1519.46,
+        "score": 63.77,
+        "finalRating": 1527.53,
+        "elo": 1519.44,
         "officialRank": null,
         "record": "9-6-0"
       },
@@ -166,9 +166,9 @@
         "rank": 17,
         "id": "04c3977524fb97e0",
         "name": "Martin Buday",
-        "score": 63.6,
-        "finalRating": 1527.2,
-        "elo": 1530.71,
+        "score": 63.59,
+        "finalRating": 1527.19,
+        "elo": 1530.7,
         "officialRank": null,
         "record": "7-1-0"
       },
@@ -186,9 +186,9 @@
         "rank": 19,
         "id": "f18236a4cfbcb1d5",
         "name": "Alexandr Romanov",
-        "score": 62.47,
-        "finalRating": 1524.94,
-        "elo": 1518.52,
+        "score": 62.46,
+        "finalRating": 1524.92,
+        "elo": 1518.5,
         "officialRank": null,
         "record": "7-3-0"
       },
@@ -198,7 +198,7 @@
         "name": "Derrick Lewis",
         "score": 55.74,
         "finalRating": 1513.47,
-        "elo": 1518.88,
+        "elo": 1518.87,
         "officialRank": "15",
         "record": "20-12-0"
       },
@@ -206,9 +206,9 @@
         "rank": 21,
         "id": "b6c51b7cbb426717",
         "name": "Marcos Rogerio de Lima",
-        "score": 50.87,
+        "score": 50.86,
         "finalRating": 1505.99,
-        "elo": 1503.11,
+        "elo": 1503.1,
         "officialRank": null,
         "record": "11-7-0"
       },
@@ -236,9 +236,9 @@
         "rank": 24,
         "id": "3a626ef8b2524507",
         "name": "Karl Williams",
-        "score": 48.18,
-        "finalRating": 1501.87,
-        "elo": 1506.07,
+        "score": 48.17,
+        "finalRating": 1501.86,
+        "elo": 1506.06,
         "officialRank": null,
         "record": "3-1-0"
       },
@@ -264,6 +264,16 @@
       },
       {
         "rank": 27,
+        "id": "07d8dcdbf698e6e0",
+        "name": "Aleksandar Rakic",
+        "score": 45.29,
+        "finalRating": 1497.44,
+        "elo": 1496.13,
+        "officialRank": null,
+        "record": "7-5-0"
+      },
+      {
+        "rank": 28,
         "id": "256d0018d9869d0a",
         "name": "Hamdy Abdelwahab",
         "score": 45.23,
@@ -273,17 +283,17 @@
         "record": "2-1-0"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "id": "36959e53237eed0a",
         "name": "Mohammed Usman",
         "score": 45.12,
         "finalRating": 1497.18,
-        "elo": 1505.02,
+        "elo": 1505.01,
         "officialRank": null,
         "record": "4-2-0"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "5de030e625a4928c",
         "name": "Rodrigo Nascimento",
         "score": 41.24,
@@ -293,7 +303,7 @@
         "record": "4-3-0"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "b1ef5cbd50ee7312",
         "name": "Tanner Boser",
         "score": 41.21,
@@ -303,27 +313,27 @@
         "record": "6-6-0"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "8207b4d862044632",
         "name": "Ante Delija",
         "score": 40.5,
         "finalRating": 1484.76,
-        "elo": 1482.67,
+        "elo": 1482.68,
         "officialRank": "12",
         "record": "1-2-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "3a7dd104278b1800",
         "name": "Marcin Tybura",
         "score": 40.5,
         "finalRating": 1485.74,
-        "elo": 1488.24,
+        "elo": 1488.25,
         "officialRank": null,
         "record": "14-11-0"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "a987d4a821166828",
         "name": "Ryan Spann",
         "score": 40.4,
@@ -333,27 +343,27 @@
         "record": "10-7-0"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "085a230fc9e8aafb",
         "name": "Jamal Pogues",
-        "score": 38.81,
-        "finalRating": 1481.54,
-        "elo": 1491.26,
+        "score": 38.82,
+        "finalRating": 1481.55,
+        "elo": 1491.27,
         "officialRank": null,
         "record": "2-2-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "70ee39eb53d14bc1",
         "name": "Blagoy Ivanov",
-        "score": 38.61,
-        "finalRating": 1481.03,
-        "elo": 1491.24,
+        "score": 38.62,
+        "finalRating": 1481.04,
+        "elo": 1491.25,
         "officialRank": null,
         "record": "3-5-0"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "dcf805bf4b210fb9",
         "name": "Shamil Gaziev",
         "score": 37.99,
@@ -363,17 +373,17 @@
         "record": "4-4-0"
       },
       {
-        "rank": 37,
+        "rank": 38,
         "id": "d6e67f7fd5f489a3",
         "name": "Parker Porter",
-        "score": 37.83,
-        "finalRating": 1479.08,
-        "elo": 1487.71,
+        "score": 37.84,
+        "finalRating": 1479.1,
+        "elo": 1487.72,
         "officialRank": null,
         "record": "4-4-0"
       },
       {
-        "rank": 38,
+        "rank": 39,
         "id": "3efa6683f90baf91",
         "name": "Kennedy Nzechukwu",
         "score": 36.99,
@@ -383,7 +393,7 @@
         "record": "8-7-1"
       },
       {
-        "rank": 39,
+        "rank": 40,
         "id": "af733fdd68401f60",
         "name": "Thomas Petersen",
         "score": 36.54,
@@ -391,16 +401,6 @@
         "elo": 1474.6,
         "officialRank": null,
         "record": "4-4-0"
-      },
-      {
-        "rank": 40,
-        "id": "87efda5e3f5fbc2a",
-        "name": "Jake Collier",
-        "score": 36.17,
-        "finalRating": 1474.93,
-        "elo": 1474.63,
-        "officialRank": null,
-        "record": "5-9-0"
       }
     ],
     "Light Heavyweight": [
@@ -408,34 +408,24 @@
         "rank": 1,
         "id": "6a36f7b99dfc0313",
         "name": "Carlos Ulberg",
-        "score": 97.6,
-        "finalRating": 1622.2,
-        "elo": 1603.55,
+        "score": 97.17,
+        "finalRating": 1622.17,
+        "elo": 1603.52,
         "officialRank": "C",
         "record": "10-1-0"
       },
       {
         "rank": 2,
-        "id": "a38373934b735770",
-        "name": "Alex Pereira",
-        "score": 97.6,
-        "finalRating": 1627.52,
-        "elo": 1603.69,
-        "officialRank": "4",
-        "record": "11-3-0"
-      },
-      {
-        "rank": 3,
         "id": "69646a0ad3abb8c7",
         "name": "Magomed Ankalaev",
         "score": 95.9,
-        "finalRating": 1612.68,
-        "elo": 1595.56,
+        "finalRating": 1612.65,
+        "elo": 1595.53,
         "officialRank": "1",
         "record": "13-2-1"
       },
       {
-        "rank": 4,
+        "rank": 3,
         "id": "0b43bf0acbd22ca3",
         "name": "Navajo Stirling",
         "score": 94.74,
@@ -445,27 +435,27 @@
         "record": "7-0-0"
       },
       {
-        "rank": 5,
+        "rank": 4,
         "id": "ae7ec1ba7a87231d",
         "name": "Dominick Reyes",
-        "score": 84.09,
+        "score": 84.08,
         "finalRating": 1572.49,
         "elo": 1556.64,
         "officialRank": "6",
         "record": "11-5-0"
       },
       {
-        "rank": 6,
+        "rank": 5,
         "id": "40531c8f39f016fe",
         "name": "Robert Whittaker",
-        "score": 81.36,
-        "finalRating": 1565.87,
-        "elo": 1559.59,
+        "score": 81.35,
+        "finalRating": 1565.85,
+        "elo": 1559.57,
         "officialRank": "10",
         "record": "18-7-0"
       },
       {
-        "rank": 7,
+        "rank": 6,
         "id": "db3f5063058ec38a",
         "name": "Reinier de Ridder",
         "score": 78.93,
@@ -475,23 +465,33 @@
         "record": "5-2-0"
       },
       {
-        "rank": 8,
+        "rank": 7,
         "id": "7b6300b29d5151e8",
         "name": "Paulo Costa",
-        "score": 75.49,
-        "finalRating": 1551.62,
-        "elo": 1538.62,
+        "score": 75.48,
+        "finalRating": 1551.6,
+        "elo": 1538.6,
         "officialRank": "7",
         "record": "8-4-0"
       },
       {
-        "rank": 9,
+        "rank": 8,
         "id": "8d4cda2a290cc491",
         "name": "Abdul Rakhman Yakhyaev",
         "score": 73.26,
         "finalRating": 1546.51,
         "elo": 1547.72,
         "officialRank": "12",
+        "record": "4-0-0"
+      },
+      {
+        "rank": 9,
+        "id": "c212ca8a9b232259",
+        "name": "Damian Pinas",
+        "score": 70.75,
+        "finalRating": 1541.49,
+        "elo": 1549.22,
+        "officialRank": null,
         "record": "4-0-0"
       },
       {
@@ -508,9 +508,9 @@
         "rank": 11,
         "id": "91199de65226ddd6",
         "name": "Dustin Jacoby",
-        "score": 67.84,
-        "finalRating": 1535.68,
-        "elo": 1531.81,
+        "score": 67.83,
+        "finalRating": 1535.67,
+        "elo": 1531.8,
         "officialRank": null,
         "record": "10-7-1"
       },
@@ -519,8 +519,8 @@
         "id": "86c8b5612d28c278",
         "name": "Volkan Oezdemir",
         "score": 66.84,
-        "finalRating": 1533.16,
-        "elo": 1523.93,
+        "finalRating": 1533.15,
+        "elo": 1523.92,
         "officialRank": null,
         "record": "9-7-0"
       },
@@ -548,7 +548,7 @@
         "rank": 15,
         "id": "29a6a8a9d3847e14",
         "name": "Jan Blachowicz",
-        "score": 63.12,
+        "score": 63.11,
         "finalRating": 1526.23,
         "elo": 1518.9,
         "officialRank": "11",
@@ -558,9 +558,9 @@
         "rank": 16,
         "id": "aec9dc5aff9f4748",
         "name": "Bogdan Guskov",
-        "score": 63.06,
-        "finalRating": 1526.11,
-        "elo": 1521.35,
+        "score": 63.05,
+        "finalRating": 1526.1,
+        "elo": 1521.34,
         "officialRank": "8",
         "record": "4-2-1"
       },
@@ -569,23 +569,33 @@
         "id": "2cc62c24e03e31f1",
         "name": "Khalil Rountree Jr.",
         "score": 60.1,
-        "finalRating": 1520.21,
+        "finalRating": 1520.2,
         "elo": 1509.56,
         "officialRank": "5",
         "record": "10-7-0"
       },
       {
         "rank": 18,
+        "id": "900105052b1946b1",
+        "name": "Roman Dolidze",
+        "score": 55.66,
+        "finalRating": 1513.35,
+        "elo": 1515.71,
+        "officialRank": null,
+        "record": "9-6-0"
+      },
+      {
+        "rank": 19,
         "id": "fa92f349c2df714c",
         "name": "Jamahal Hill",
-        "score": 52.61,
-        "finalRating": 1508.67,
-        "elo": 1509.8,
+        "score": 52.6,
+        "finalRating": 1508.66,
+        "elo": 1509.79,
         "officialRank": null,
         "record": "6-4-0"
       },
       {
-        "rank": 19,
+        "rank": 20,
         "id": "14d9402cd3d121ac",
         "name": "Uran Satybaldiev",
         "score": 51.6,
@@ -595,17 +605,17 @@
         "record": "2-1-0"
       },
       {
-        "rank": 20,
+        "rank": 21,
         "id": "a1fe00d04609986b",
         "name": "Jimmy Crute",
         "score": 50.02,
-        "finalRating": 1504.7,
+        "finalRating": 1504.69,
         "elo": 1506.32,
         "officialRank": null,
         "record": "6-4-2"
       },
       {
-        "rank": 21,
+        "rank": 22,
         "id": "f7012ef25547fc99",
         "name": "Iwo Baraniewski",
         "score": 48.88,
@@ -615,7 +625,7 @@
         "record": "3-1-0"
       },
       {
-        "rank": 22,
+        "rank": 23,
         "id": "d8a13b497377e7a9",
         "name": "Modestas Bukauskas",
         "score": 47.75,
@@ -625,7 +635,7 @@
         "record": "9-5-0"
       },
       {
-        "rank": 23,
+        "rank": 24,
         "id": "63794d4370198ec0",
         "name": "Tyson Pedro",
         "score": 46.55,
@@ -635,7 +645,7 @@
         "record": "6-5-0"
       },
       {
-        "rank": 24,
+        "rank": 25,
         "id": "c3fd5865a09e741a",
         "name": "Diyar Nurgozhay",
         "score": 44.87,
@@ -645,17 +655,17 @@
         "record": "3-2-0"
       },
       {
-        "rank": 25,
+        "rank": 26,
         "id": "b44d9aa783723762",
         "name": "Philipe Lins",
-        "score": 44.75,
-        "finalRating": 1496.37,
-        "elo": 1508.01,
+        "score": 44.74,
+        "finalRating": 1496.36,
+        "elo": 1508,
         "officialRank": null,
         "record": "4-2-0"
       },
       {
-        "rank": 26,
+        "rank": 27,
         "id": "81d3fc0435cfe7ac",
         "name": "Zhang Mingyang",
         "score": 42.3,
@@ -665,7 +675,7 @@
         "record": "3-2-0"
       },
       {
-        "rank": 27,
+        "rank": 28,
         "id": "9bb21a6ce26860ff",
         "name": "Billy Elekana",
         "score": 41.14,
@@ -675,37 +685,37 @@
         "record": "3-2-0"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "id": "9bc937f20639dce9",
         "name": "Ovince Saint Preux",
-        "score": 40.18,
-        "finalRating": 1484.95,
-        "elo": 1482.25,
+        "score": 40.19,
+        "finalRating": 1484.98,
+        "elo": 1482.27,
         "officialRank": null,
         "record": "15-13-0"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "8a16937a5715022f",
         "name": "Da Woon Jung",
         "score": 38.85,
         "finalRating": 1481.62,
-        "elo": 1495.19,
+        "elo": 1495.2,
         "officialRank": null,
         "record": "4-4-1"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "c64e85074d1984f8",
         "name": "Anthony Smith",
-        "score": 38.11,
-        "finalRating": 1479.78,
-        "elo": 1492.14,
+        "score": 38.12,
+        "finalRating": 1479.79,
+        "elo": 1492.15,
         "officialRank": null,
         "record": "13-12-0"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "9dd8a4f62f227cb4",
         "name": "Nikita Krylov",
         "score": 36.37,
@@ -715,7 +725,7 @@
         "record": "12-11-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "157689fad4e22542",
         "name": "Rodolfo Bellato",
         "score": 35.17,
@@ -725,7 +735,7 @@
         "record": "2-2-1"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "4b69b3ef64951c28",
         "name": "Ion Cutelaba",
         "score": 34.97,
@@ -735,7 +745,7 @@
         "record": "9-12-1"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "e5f3f443faf8da23",
         "name": "Oumar Sy",
         "score": 34.97,
@@ -745,37 +755,47 @@
         "record": "3-3-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "38942375bcbe06a6",
         "name": "Devin Clark",
-        "score": 34.93,
-        "finalRating": 1471.81,
-        "elo": 1478.29,
+        "score": 34.94,
+        "finalRating": 1471.84,
+        "elo": 1478.32,
         "officialRank": null,
         "record": "8-9-0"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "f6b8314c88557af7",
         "name": "Zac Pauga",
-        "score": 34.12,
-        "finalRating": 1469.79,
-        "elo": 1476.56,
+        "score": 34.13,
+        "finalRating": 1469.82,
+        "elo": 1476.59,
         "officialRank": null,
         "record": "1-3-0"
       },
       {
-        "rank": 37,
+        "rank": 38,
         "id": "ec887ad9a414aff9",
         "name": "Paul Craig",
         "score": 32.8,
-        "finalRating": 1465.95,
-        "elo": 1468.47,
+        "finalRating": 1465.96,
+        "elo": 1468.48,
         "officialRank": null,
         "record": "9-10-1"
       },
       {
-        "rank": 38,
+        "rank": 39,
+        "id": "dad9b43cf7480f68",
+        "name": "Felipe Franco",
+        "score": 32.53,
+        "finalRating": 1464.61,
+        "elo": 1475.09,
+        "officialRank": null,
+        "record": "1-2-0"
+      },
+      {
+        "rank": 40,
         "id": "98007087a1199703",
         "name": "Julius Walker",
         "score": 31.41,
@@ -783,26 +803,6 @@
         "elo": 1468.95,
         "officialRank": null,
         "record": "2-3-0"
-      },
-      {
-        "rank": 39,
-        "id": "62055b2fd8a10789",
-        "name": "Ibo Aslan",
-        "score": 30.31,
-        "finalRating": 1453.21,
-        "elo": 1462.89,
-        "officialRank": null,
-        "record": "2-3-0"
-      },
-      {
-        "rank": 40,
-        "id": "3d3b451081ce16e9",
-        "name": "Junior Tafa",
-        "score": 29.94,
-        "finalRating": 1451.31,
-        "elo": 1455.56,
-        "officialRank": null,
-        "record": "4-6-0"
       }
     ],
     "Middleweight": [
@@ -811,8 +811,8 @@
         "id": "54c960e53549d612",
         "name": "Khamzat Chimaev",
         "score": 97.87,
-        "finalRating": 1612.72,
-        "elo": 1594.72,
+        "finalRating": 1612.69,
+        "elo": 1594.69,
         "officialRank": "1",
         "record": "9-1-0"
       },
@@ -821,8 +821,8 @@
         "id": "4a637c0f4e711aa4",
         "name": "Sean Strickland",
         "score": 97.87,
-        "finalRating": 1600.37,
-        "elo": 1581.2,
+        "finalRating": 1600.34,
+        "elo": 1581.17,
         "officialRank": "C",
         "record": "18-7-0"
       },
@@ -831,8 +831,8 @@
         "id": "7000b0fb9e20419a",
         "name": "Dricus Du Plessis",
         "score": 97.87,
-        "finalRating": 1630.93,
-        "elo": 1617.17,
+        "finalRating": 1630.89,
+        "elo": 1617.13,
         "officialRank": "2",
         "record": "10-1-0"
       },
@@ -850,9 +850,9 @@
         "rank": 5,
         "id": "4a39d90a99b006dd",
         "name": "Nassourdine Imavov",
-        "score": 94.55,
-        "finalRating": 1603.65,
-        "elo": 1582.29,
+        "score": 94.54,
+        "finalRating": 1603.62,
+        "elo": 1582.26,
         "officialRank": "3",
         "record": "9-2-0"
       },
@@ -880,9 +880,9 @@
         "rank": 8,
         "id": "154db60abecdd988",
         "name": "Joe Pyfer",
-        "score": 88.09,
-        "finalRating": 1582.26,
-        "elo": 1568.19,
+        "score": 88.08,
+        "finalRating": 1582.23,
+        "elo": 1568.17,
         "officialRank": "6",
         "record": "7-1-0"
       },
@@ -898,6 +898,16 @@
       },
       {
         "rank": 10,
+        "id": "de9b370a0b1c44a9",
+        "name": "Michael Page",
+        "score": 82.26,
+        "finalRating": 1568.06,
+        "elo": 1564.81,
+        "officialRank": null,
+        "record": "5-1-0"
+      },
+      {
+        "rank": 11,
         "id": "9583d6bf13318f23",
         "name": "Anthony Hernandez",
         "score": 79.24,
@@ -907,7 +917,7 @@
         "record": "9-4-0"
       },
       {
-        "rank": 11,
+        "rank": 12,
         "id": "ba40e07b06503a8c",
         "name": "Christian Leroy Duncan",
         "score": 77.39,
@@ -917,17 +927,17 @@
         "record": "8-3-0"
       },
       {
-        "rank": 12,
+        "rank": 13,
         "id": "9a841327b5d824c6",
         "name": "Bo Nickal",
-        "score": 76.78,
-        "finalRating": 1554.75,
-        "elo": 1543.86,
+        "score": 76.77,
+        "finalRating": 1554.74,
+        "elo": 1543.84,
         "officialRank": "14",
         "record": "6-1-0"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "id": "87802dddb1e85813",
         "name": "Roman Kopylov",
         "score": 75.31,
@@ -937,17 +947,17 @@
         "record": "9-5-0"
       },
       {
-        "rank": 14,
+        "rank": 15,
         "id": "0d9f2d60c2483ea0",
         "name": "Shara Magomedov",
-        "score": 73.31,
-        "finalRating": 1546.61,
-        "elo": 1541.77,
+        "score": 73.3,
+        "finalRating": 1546.6,
+        "elo": 1541.75,
         "officialRank": "15",
         "record": "6-1-0"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "id": "1be0a07a75aba8b6",
         "name": "Abus Magomedov",
         "score": 72.99,
@@ -957,7 +967,7 @@
         "record": "6-3-0"
       },
       {
-        "rank": 16,
+        "rank": 17,
         "id": "02e16570ff7efb38",
         "name": "Yousri Belgaroui",
         "score": 71.49,
@@ -967,7 +977,17 @@
         "record": "3-1-0"
       },
       {
-        "rank": 17,
+        "rank": 18,
+        "id": "7eb5ea10a1a59139",
+        "name": "Vicente Luque",
+        "score": 69.45,
+        "finalRating": 1538.89,
+        "elo": 1538.68,
+        "officialRank": null,
+        "record": "17-9-0"
+      },
+      {
+        "rank": 19,
         "id": "5842f43eb1269085",
         "name": "Israel Adesanya",
         "score": 67.34,
@@ -977,7 +997,7 @@
         "record": "13-7-0"
       },
       {
-        "rank": 18,
+        "rank": 20,
         "id": "ea2b6837d31cc55d",
         "name": "Ateba Gautier",
         "score": 67.12,
@@ -987,17 +1007,17 @@
         "record": "5-1-0"
       },
       {
-        "rank": 19,
+        "rank": 21,
         "id": "b6000d01b31a6fe6",
         "name": "Baisangur Susurkaev",
-        "score": 65.44,
-        "finalRating": 1530.87,
-        "elo": 1540.02,
+        "score": 65.43,
+        "finalRating": 1530.86,
+        "elo": 1540.01,
         "officialRank": null,
         "record": "3-0-0"
       },
       {
-        "rank": 20,
+        "rank": 22,
         "id": "f4544d57a0c93b7c",
         "name": "Edmen Shahbazyan",
         "score": 64.18,
@@ -1007,7 +1027,7 @@
         "record": "10-6-0"
       },
       {
-        "rank": 21,
+        "rank": 23,
         "id": "37962e622840843a",
         "name": "Nursulton Ruziboev",
         "score": 63.67,
@@ -1017,7 +1037,7 @@
         "record": "5-2-0"
       },
       {
-        "rank": 22,
+        "rank": 24,
         "id": "f38e417c84745f67",
         "name": "JunYong Park",
         "score": 62.5,
@@ -1027,7 +1047,7 @@
         "record": "10-4-0"
       },
       {
-        "rank": 23,
+        "rank": 25,
         "id": "85a165c98f003923",
         "name": "Ryan Gandra",
         "score": 62.39,
@@ -1037,7 +1057,7 @@
         "record": "3-0-0"
       },
       {
-        "rank": 24,
+        "rank": 26,
         "id": "3a0f7fd1dbd0ce0b",
         "name": "Ismail Naurdiev",
         "score": 61.51,
@@ -1047,7 +1067,7 @@
         "record": "5-3-0"
       },
       {
-        "rank": 25,
+        "rank": 27,
         "id": "458a79c22325eee8",
         "name": "Cam Rowston",
         "score": 59.32,
@@ -1057,7 +1077,7 @@
         "record": "3-1-0"
       },
       {
-        "rank": 26,
+        "rank": 28,
         "id": "2a935daad3c30a59",
         "name": "Jacob Malkoun",
         "score": 58.1,
@@ -1067,7 +1087,7 @@
         "record": "6-4-0"
       },
       {
-        "rank": 27,
+        "rank": 29,
         "id": "805498e3922258c7",
         "name": "Andre Petroski",
         "score": 49.89,
@@ -1077,7 +1097,7 @@
         "record": "9-5-0"
       },
       {
-        "rank": 28,
+        "rank": 30,
         "id": "600dc8df28333450",
         "name": "Cesar Almeida",
         "score": 48.09,
@@ -1087,7 +1107,7 @@
         "record": "4-3-0"
       },
       {
-        "rank": 29,
+        "rank": 31,
         "id": "fef78cb6d5f39398",
         "name": "Jared Cannonier",
         "score": 47.57,
@@ -1097,7 +1117,7 @@
         "record": "11-11-0"
       },
       {
-        "rank": 30,
+        "rank": 32,
         "id": "ebc4e432a92c3628",
         "name": "Kelvin Gastelum",
         "score": 47.19,
@@ -1107,7 +1127,7 @@
         "record": "14-11-0"
       },
       {
-        "rank": 31,
+        "rank": 33,
         "id": "b2d0ed4e270b49dc",
         "name": "Michel Pereira",
         "score": 46.13,
@@ -1117,7 +1137,7 @@
         "record": "10-6-0"
       },
       {
-        "rank": 32,
+        "rank": 34,
         "id": "74fd8194bb19e2bf",
         "name": "Andre Muniz",
         "score": 44.63,
@@ -1127,7 +1147,7 @@
         "record": "6-4-0"
       },
       {
-        "rank": 33,
+        "rank": 35,
         "id": "340ad4c65112927b",
         "name": "Makhmud Muradov",
         "score": 44.54,
@@ -1137,7 +1157,7 @@
         "record": "4-2-0"
       },
       {
-        "rank": 34,
+        "rank": 36,
         "id": "baf392e288389603",
         "name": "Michal Oleksiejczuk",
         "score": 43.52,
@@ -1147,7 +1167,7 @@
         "record": "10-8-0"
       },
       {
-        "rank": 35,
+        "rank": 37,
         "id": "62eb06895e1e4b0b",
         "name": "Donte Johnson",
         "score": 43.29,
@@ -1157,52 +1177,32 @@
         "record": "3-1-0"
       },
       {
-        "rank": 36,
+        "rank": 38,
         "id": "8f422d41a940e93c",
         "name": "Albert Duraev",
         "score": 43.27,
-        "finalRating": 1492.67,
+        "finalRating": 1492.68,
         "elo": 1492.76,
         "officialRank": null,
         "record": "2-2-0"
       },
       {
-        "rank": 37,
+        "rank": 39,
         "id": "621594f54b916cda",
         "name": "Chris Weidman",
-        "score": 43.16,
-        "finalRating": 1492.41,
-        "elo": 1493.46,
+        "score": 43.17,
+        "finalRating": 1492.42,
+        "elo": 1493.47,
         "officialRank": null,
         "record": "12-8-0"
       },
       {
-        "rank": 38,
+        "rank": 40,
         "id": "7bea6275b1fcbfa4",
         "name": "Tresean Gore",
         "score": 42.53,
         "finalRating": 1490.81,
         "elo": 1493.58,
-        "officialRank": null,
-        "record": "4-4-0"
-      },
-      {
-        "rank": 39,
-        "id": "09d3fd4e11dd462b",
-        "name": "Rodolfo Vieira",
-        "score": 42.11,
-        "finalRating": 1489.76,
-        "elo": 1491.23,
-        "officialRank": null,
-        "record": "7-5-0"
-      },
-      {
-        "rank": 40,
-        "id": "186b7b196c354140",
-        "name": "Phil Hawes",
-        "score": 41.53,
-        "finalRating": 1488.32,
-        "elo": 1489.11,
         "officialRank": null,
         "record": "4-4-0"
       }
@@ -1232,9 +1232,9 @@
         "rank": 3,
         "id": "5561fca8c897f0bf",
         "name": "Michael Morales",
-        "score": 96.8,
-        "finalRating": 1618.64,
-        "elo": 1592.91,
+        "score": 96.79,
+        "finalRating": 1618.61,
+        "elo": 1592.87,
         "officialRank": "3",
         "record": "7-0-0"
       },
@@ -1243,8 +1243,8 @@
         "id": "c72157b5062f45ef",
         "name": "Carlos Prates",
         "score": 96.11,
-        "finalRating": 1614.1,
-        "elo": 1597.06,
+        "finalRating": 1614.06,
+        "elo": 1597.03,
         "officialRank": "2",
         "record": "7-1-0"
       },
@@ -1253,8 +1253,8 @@
         "id": "25398aa8ac7d221b",
         "name": "Sean Brady",
         "score": 94.88,
-        "finalRating": 1605.87,
-        "elo": 1576.41,
+        "finalRating": 1605.85,
+        "elo": 1576.38,
         "officialRank": "6",
         "record": "9-2-0"
       },
@@ -1263,8 +1263,8 @@
         "id": "03b527306e0b57c8",
         "name": "Gabriel Bonfim",
         "score": 93.17,
-        "finalRating": 1597.52,
-        "elo": 1577.02,
+        "finalRating": 1597.5,
+        "elo": 1576.99,
         "officialRank": "5",
         "record": "7-1-0"
       },
@@ -1282,9 +1282,9 @@
         "rank": 8,
         "id": "09c4ebb55e8079b1",
         "name": "Kamaru Usman",
-        "score": 89.8,
-        "finalRating": 1587.41,
-        "elo": 1576.02,
+        "score": 89.79,
+        "finalRating": 1587.38,
+        "elo": 1576,
         "officialRank": "10",
         "record": "16-4-0"
       },
@@ -1292,9 +1292,9 @@
         "rank": 9,
         "id": "04af9104a6d2ebbc",
         "name": "Shavkat Rakhmonov",
-        "score": 89,
-        "finalRating": 1585,
-        "elo": 1575.33,
+        "score": 88.97,
+        "finalRating": 1584.92,
+        "elo": 1575.24,
         "officialRank": null,
         "record": "7-0-0"
       },
@@ -1302,9 +1302,9 @@
         "rank": 10,
         "id": "86dc7b9318febf9b",
         "name": "Rinat Fakhretdinov",
-        "score": 84.37,
-        "finalRating": 1573.19,
-        "elo": 1564.67,
+        "score": 84.36,
+        "finalRating": 1573.17,
+        "elo": 1564.64,
         "officialRank": null,
         "record": "6-0-1"
       },
@@ -1312,9 +1312,9 @@
         "rank": 11,
         "id": "a265afb7b9f0a9cc",
         "name": "Jack Della Maddalena",
-        "score": 83.12,
-        "finalRating": 1570.15,
-        "elo": 1571.05,
+        "score": 83.11,
+        "finalRating": 1570.12,
+        "elo": 1571.02,
         "officialRank": "4",
         "record": "8-2-0"
       },
@@ -1332,9 +1332,9 @@
         "rank": 13,
         "id": "dd22fdf9ce2b85b6",
         "name": "Belal Muhammad",
-        "score": 81.25,
-        "finalRating": 1565.61,
-        "elo": 1562.9,
+        "score": 81.24,
+        "finalRating": 1565.59,
+        "elo": 1562.88,
         "officialRank": "7",
         "record": "15-6-0"
       },
@@ -1382,9 +1382,9 @@
         "rank": 18,
         "id": "e3e2d12252710b60",
         "name": "Leon Edwards",
-        "score": 72.75,
-        "finalRating": 1545.51,
-        "elo": 1545.17,
+        "score": 72.74,
+        "finalRating": 1545.49,
+        "elo": 1545.15,
         "officialRank": "8",
         "record": "14-5-0"
       },
@@ -1402,9 +1402,9 @@
         "rank": 20,
         "id": "64779053fdf01be7",
         "name": "Bryan Battle",
-        "score": 72.38,
-        "finalRating": 1544.76,
-        "elo": 1540.05,
+        "score": 72.36,
+        "finalRating": 1544.71,
+        "elo": 1540,
         "officialRank": null,
         "record": "7-1-0"
       },
@@ -1422,9 +1422,9 @@
         "rank": 22,
         "id": "949e6bb465af017b",
         "name": "Sam Patterson",
-        "score": 71.09,
-        "finalRating": 1542.17,
-        "elo": 1540.54,
+        "score": 71.08,
+        "finalRating": 1542.16,
+        "elo": 1540.53,
         "officialRank": null,
         "record": "5-2-0"
       },
@@ -1444,7 +1444,7 @@
         "name": "Daniel Rodriguez",
         "score": 69.05,
         "finalRating": 1531.33,
-        "elo": 1520.45,
+        "elo": 1520.44,
         "officialRank": "15",
         "record": "10-5-0"
       },
@@ -1462,9 +1462,9 @@
         "rank": 26,
         "id": "a9b7c0eff1396b5b",
         "name": "Michael Chiesa",
-        "score": 68.67,
-        "finalRating": 1537.33,
-        "elo": 1538.26,
+        "score": 68.66,
+        "finalRating": 1537.32,
+        "elo": 1538.24,
         "officialRank": null,
         "record": "15-7-0"
       },
@@ -1472,14 +1472,24 @@
         "rank": 27,
         "id": "2e1c90b87a8c1a79",
         "name": "Jonathan Micallef",
-        "score": 64.62,
-        "finalRating": 1529.24,
-        "elo": 1537.97,
+        "score": 64.61,
+        "finalRating": 1529.23,
+        "elo": 1537.96,
         "officialRank": null,
         "record": "3-0-0"
       },
       {
         "rank": 28,
+        "id": "1979d2ef989e7265",
+        "name": "Ignacio Bahamondes",
+        "score": 63.88,
+        "finalRating": 1527.77,
+        "elo": 1524.45,
+        "officialRank": null,
+        "record": "7-4-0"
+      },
+      {
+        "rank": 29,
         "id": "c5156b7a02344aa1",
         "name": "Stephen Thompson",
         "score": 62.87,
@@ -1489,7 +1499,7 @@
         "record": "13-9-1"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "55fc81a9753e8a87",
         "name": "Seokhyeon Ko",
         "score": 62.66,
@@ -1499,7 +1509,7 @@
         "record": "3-1-0"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "9af1cc34b9b919f0",
         "name": "Joaquin Buckley",
         "score": 61.79,
@@ -1509,7 +1519,7 @@
         "record": "11-7-0"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "6633d8ac3511d67f",
         "name": "Joel Alvarez",
         "score": 61.07,
@@ -1519,17 +1529,17 @@
         "record": "8-4-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "b7f5a832b68bad95",
         "name": "Colby Covington",
-        "score": 60.89,
-        "finalRating": 1521.78,
-        "elo": 1523.32,
+        "score": 60.88,
+        "finalRating": 1521.75,
+        "elo": 1523.3,
         "officialRank": null,
         "record": "12-5-0"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "139240f3f69c1af6",
         "name": "Randy Brown",
         "score": 60.66,
@@ -1539,7 +1549,7 @@
         "record": "14-9-0"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "be2f4c42148aaa0d",
         "name": "Jake Matthews",
         "score": 60.13,
@@ -1549,37 +1559,37 @@
         "record": "16-9-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "c265d59bcf8b1327",
         "name": "Nicolas Dalby",
         "score": 59.33,
         "finalRating": 1518.97,
-        "elo": 1522.36,
+        "elo": 1522.35,
         "officialRank": null,
         "record": "8-5-1"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "deee560a8bc1dd80",
         "name": "Geoff Neal",
         "score": 55.91,
-        "finalRating": 1513.74,
-        "elo": 1512.75,
+        "finalRating": 1513.73,
+        "elo": 1512.74,
         "officialRank": null,
         "record": "8-6-0"
       },
       {
-        "rank": 37,
+        "rank": 38,
         "id": "6e78fc11797303ec",
         "name": "Gunnar Nelson",
         "score": 53.67,
-        "finalRating": 1510.3,
-        "elo": 1509.76,
+        "finalRating": 1510.29,
+        "elo": 1509.75,
         "officialRank": null,
         "record": "10-6-0"
       },
       {
-        "rank": 38,
+        "rank": 39,
         "id": "f2154a77e666997c",
         "name": "Muslim Salikhov",
         "score": 50.62,
@@ -1589,24 +1599,14 @@
         "record": "9-6-0"
       },
       {
-        "rank": 39,
+        "rank": 40,
         "id": "68c94eeac2a44ac3",
         "name": "Gilbert Burns",
         "score": 50.23,
-        "finalRating": 1505.03,
-        "elo": 1513.36,
+        "finalRating": 1505.02,
+        "elo": 1513.35,
         "officialRank": null,
         "record": "15-10-0"
-      },
-      {
-        "rank": 40,
-        "id": "fd2553227e3641fe",
-        "name": "Punahele Soriano",
-        "score": 50.02,
-        "finalRating": 1504.7,
-        "elo": 1499.05,
-        "officialRank": null,
-        "record": "7-5-0"
       }
     ],
     "Lightweight": [
@@ -1625,8 +1625,8 @@
         "id": "d5ebb51288f99cee",
         "name": "Justin Gaethje",
         "score": 97.25,
-        "finalRating": 1604.57,
-        "elo": 1589.15,
+        "finalRating": 1604.54,
+        "elo": 1589.12,
         "officialRank": "C",
         "record": "11-5-0"
       },
@@ -1654,9 +1654,9 @@
         "rank": 5,
         "id": "875c9f59fc746b88",
         "name": "Ilia Topuria",
-        "score": 96.46,
-        "finalRating": 1616.39,
-        "elo": 1598.66,
+        "score": 96.45,
+        "finalRating": 1616.36,
+        "elo": 1598.63,
         "officialRank": "1",
         "record": "9-1-0"
       },
@@ -1665,8 +1665,8 @@
         "id": "fe8d8a8c3b0afe3e",
         "name": "Max Holloway",
         "score": 96.2,
-        "finalRating": 1614.7,
-        "elo": 1597.93,
+        "finalRating": 1614.66,
+        "elo": 1597.89,
         "officialRank": "6",
         "record": "24-9-0"
       },
@@ -1694,9 +1694,9 @@
         "rank": 9,
         "id": "3495d04b5c109550",
         "name": "Paddy Pimblett",
-        "score": 91.85,
-        "finalRating": 1593.56,
-        "elo": 1577.53,
+        "score": 91.84,
+        "finalRating": 1593.53,
+        "elo": 1577.5,
         "officialRank": "5",
         "record": "8-1-0"
       },
@@ -1704,9 +1704,9 @@
         "rank": 10,
         "id": "baf62b0c8795f506",
         "name": "Benoit Saint Denis",
-        "score": 88.17,
-        "finalRating": 1582.51,
-        "elo": 1560.16,
+        "score": 88.16,
+        "finalRating": 1582.49,
+        "elo": 1560.14,
         "officialRank": "7",
         "record": "9-4-0"
       },
@@ -1742,16 +1742,26 @@
       },
       {
         "rank": 14,
+        "id": "96b8d95c6822ab2b",
+        "name": "Mairon Santos",
+        "score": 78.8,
+        "finalRating": 1559.66,
+        "elo": 1562.68,
+        "officialRank": null,
+        "record": "5-0-0"
+      },
+      {
+        "rank": 15,
         "id": "3831bcbeade5a335",
         "name": "Dustin Poirier",
-        "score": 77.77,
-        "finalRating": 1557.14,
-        "elo": 1560.68,
+        "score": 77.76,
+        "finalRating": 1557.12,
+        "elo": 1560.66,
         "officialRank": null,
         "record": "22-9-0"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "id": "bb76e767e4bf0b9a",
         "name": "MarQuel Mederos",
         "score": 72.2,
@@ -1761,7 +1771,7 @@
         "record": "4-0-1"
       },
       {
-        "rank": 16,
+        "rank": 17,
         "id": "f91a8fe9ad32751f",
         "name": "Renato Moicano",
         "score": 70.5,
@@ -1771,17 +1781,17 @@
         "record": "13-8-0"
       },
       {
-        "rank": 17,
+        "rank": 18,
         "id": "4e08ff215f9a5fc0",
         "name": "Rafael Fiziev",
-        "score": 70.45,
-        "finalRating": 1540.89,
-        "elo": 1528.9,
+        "score": 70.44,
+        "finalRating": 1540.88,
+        "elo": 1528.89,
         "officialRank": "13",
         "record": "8-5-0"
       },
       {
-        "rank": 18,
+        "rank": 19,
         "id": "5d49240c45a2a624",
         "name": "Chris Duncan",
         "score": 70.35,
@@ -1791,7 +1801,17 @@
         "record": "7-2-0"
       },
       {
-        "rank": 19,
+        "rank": 20,
+        "id": "c47a2d5c6f119c26",
+        "name": "Melquizael Costa",
+        "score": 68.86,
+        "finalRating": 1537.72,
+        "elo": 1538.85,
+        "officialRank": null,
+        "record": "8-3-0"
+      },
+      {
+        "rank": 21,
         "id": "e411d4112ff57cb3",
         "name": "Jalin Turner",
         "score": 68.48,
@@ -1801,17 +1821,17 @@
         "record": "9-6-0"
       },
       {
-        "rank": 20,
+        "rank": 22,
         "id": "aef0ff28e0e41917",
         "name": "Manuel Torres",
-        "score": 67.55,
-        "finalRating": 1535.09,
-        "elo": 1529.5,
+        "score": 67.54,
+        "finalRating": 1535.08,
+        "elo": 1529.49,
         "officialRank": null,
         "record": "5-2-0"
       },
       {
-        "rank": 21,
+        "rank": 23,
         "id": "a892819bc8e25b5a",
         "name": "Axel Sola",
         "score": 65.94,
@@ -1821,7 +1841,7 @@
         "record": "3-1-0"
       },
       {
-        "rank": 22,
+        "rank": 24,
         "id": "72d51391d67206b8",
         "name": "Fares Ziam",
         "score": 65.94,
@@ -1831,17 +1851,17 @@
         "record": "8-4-0"
       },
       {
-        "rank": 23,
+        "rank": 25,
         "id": "07c24c4cb2af85ed",
         "name": "Beneil Dariush",
-        "score": 65.91,
-        "finalRating": 1531.82,
-        "elo": 1528.03,
+        "score": 65.9,
+        "finalRating": 1531.81,
+        "elo": 1528.02,
         "officialRank": null,
         "record": "17-8-1"
       },
       {
-        "rank": 24,
+        "rank": 26,
         "id": "bd8ee82c2df0d588",
         "name": "Mauricio Ruffy",
         "score": 65.41,
@@ -1851,7 +1871,7 @@
         "record": "5-2-0"
       },
       {
-        "rank": 25,
+        "rank": 27,
         "id": "708c9a266a7807ba",
         "name": "Alexander Hernandez",
         "score": 63.66,
@@ -1861,7 +1881,7 @@
         "record": "11-8-0"
       },
       {
-        "rank": 26,
+        "rank": 28,
         "id": "9c6d0c42a7a85b51",
         "name": "Nurullo Aliev",
         "score": 62.79,
@@ -1871,7 +1891,7 @@
         "record": "4-1-0"
       },
       {
-        "rank": 27,
+        "rank": 29,
         "id": "b64c3d4ac407dfce",
         "name": "Esteban Ribovics",
         "score": 62.47,
@@ -1881,17 +1901,17 @@
         "record": "6-3-0"
       },
       {
-        "rank": 28,
+        "rank": 30,
         "id": "453d16339a1c9b31",
         "name": "Tofiq Musayev",
-        "score": 61.11,
+        "score": 61.1,
         "finalRating": 1522.21,
-        "elo": 1517.97,
+        "elo": 1517.96,
         "officialRank": null,
         "record": "2-1-0"
       },
       {
-        "rank": 29,
+        "rank": 31,
         "id": "92120440fcb28c7e",
         "name": "Diego Ferreira",
         "score": 60.95,
@@ -1901,7 +1921,7 @@
         "record": "11-7-0"
       },
       {
-        "rank": 30,
+        "rank": 32,
         "id": "384b9ef43aa01a73",
         "name": "Mason Jones",
         "score": 55.6,
@@ -1911,17 +1931,17 @@
         "record": "4-3-0"
       },
       {
-        "rank": 31,
+        "rank": 33,
         "id": "aa788df7587f1357",
         "name": "Ludovit Klein",
         "score": 54.38,
-        "finalRating": 1511.39,
-        "elo": 1512.18,
+        "finalRating": 1511.38,
+        "elo": 1512.17,
         "officialRank": null,
         "record": "8-4-1"
       },
       {
-        "rank": 32,
+        "rank": 34,
         "id": "51e7d13b7f729c50",
         "name": "Drakkar Klose",
         "score": 54.34,
@@ -1931,7 +1951,7 @@
         "record": "10-4-0"
       },
       {
-        "rank": 33,
+        "rank": 35,
         "id": "debe6f0d96121434",
         "name": "Evan Elder",
         "score": 53.12,
@@ -1941,7 +1961,7 @@
         "record": "4-2-0"
       },
       {
-        "rank": 34,
+        "rank": 36,
         "id": "db353d75993d42c3",
         "name": "Elves Brener",
         "score": 53.05,
@@ -1951,7 +1971,7 @@
         "record": "5-3-0"
       },
       {
-        "rank": 35,
+        "rank": 37,
         "id": "d0867cbe48a86c11",
         "name": "Kody Steele",
         "score": 53.01,
@@ -1961,7 +1981,7 @@
         "record": "2-1-0"
       },
       {
-        "rank": 36,
+        "rank": 38,
         "id": "fc949bd38e5955fc",
         "name": "Dan Hooker",
         "score": 52.34,
@@ -1971,7 +1991,7 @@
         "record": "15-11-0"
       },
       {
-        "rank": 37,
+        "rank": 39,
         "id": "61aca8157bf71afd",
         "name": "Chase Hooper",
         "score": 50.54,
@@ -1981,34 +2001,14 @@
         "record": "9-5-0"
       },
       {
-        "rank": 38,
+        "rank": 40,
         "id": "c089e6624556674f",
         "name": "Mike Davis",
-        "score": 50.41,
+        "score": 50.4,
         "finalRating": 1505.29,
         "elo": 1511.32,
         "officialRank": null,
         "record": "5-3-0"
-      },
-      {
-        "rank": 39,
-        "id": "d75d3c014f3a0d70",
-        "name": "Terrance McKinney",
-        "score": 49.85,
-        "finalRating": 1500.37,
-        "elo": 1498.73,
-        "officialRank": null,
-        "record": "9-6-0"
-      },
-      {
-        "rank": 40,
-        "id": "797fa5336cd3ef3f",
-        "name": "Jim Miller",
-        "score": 49.85,
-        "finalRating": 1504.43,
-        "elo": 1509.9,
-        "officialRank": null,
-        "record": "28-19-0"
       }
     ],
     "Featherweight": [
@@ -2024,16 +2024,6 @@
       },
       {
         "rank": 2,
-        "id": "bf14e890b46e0305",
-        "name": "Diego Lopes",
-        "score": 94.14,
-        "finalRating": 1600.92,
-        "elo": 1590.66,
-        "officialRank": "2",
-        "record": "8-3-0"
-      },
-      {
-        "rank": 3,
         "id": "f82c365cb6b6a2e8",
         "name": "Kevin Vallejos",
         "score": 93.84,
@@ -2043,7 +2033,7 @@
         "record": "5-0-0"
       },
       {
-        "rank": 4,
+        "rank": 3,
         "id": "9cbf77b62e6769c8",
         "name": "Aljamain Sterling",
         "score": 93.84,
@@ -2053,27 +2043,27 @@
         "record": "18-6-0"
       },
       {
-        "rank": 5,
+        "rank": 4,
         "id": "eb764bb66e7f3030",
         "name": "Movsar Evloev",
-        "score": 91.86,
+        "score": 91.85,
         "finalRating": 1591.02,
         "elo": 1573.84,
         "officialRank": "1",
         "record": "10-1-0"
       },
       {
-        "rank": 6,
+        "rank": 5,
         "id": "7468010a5070b907",
         "name": "Lerone Murphy",
-        "score": 91.86,
-        "finalRating": 1593.58,
-        "elo": 1577.3,
+        "score": 91.85,
+        "finalRating": 1593.56,
+        "elo": 1577.27,
         "officialRank": "3",
         "record": "9-1-1"
       },
       {
-        "rank": 7,
+        "rank": 6,
         "id": "fa859b94c8582c26",
         "name": "Jean Silva",
         "score": 91.51,
@@ -2083,27 +2073,27 @@
         "record": "7-1-0"
       },
       {
-        "rank": 8,
+        "rank": 7,
         "id": "40b55b6c6b38eb80",
         "name": "Pat Sabatini",
-        "score": 86.73,
-        "finalRating": 1578.9,
-        "elo": 1563.02,
+        "score": 86.72,
+        "finalRating": 1578.88,
+        "elo": 1563,
         "officialRank": "13",
         "record": "9-2-0"
       },
       {
-        "rank": 9,
+        "rank": 8,
         "id": "7b2ab75a34942757",
         "name": "Arnold Allen",
-        "score": 84.5,
-        "finalRating": 1573.49,
-        "elo": 1561.48,
+        "score": 84.49,
+        "finalRating": 1573.47,
+        "elo": 1561.46,
         "officialRank": "7",
         "record": "12-3-0"
       },
       {
-        "rank": 10,
+        "rank": 9,
         "id": "5817d60924c7a7e0",
         "name": "Joanderson Brito",
         "score": 83.66,
@@ -2113,17 +2103,17 @@
         "record": "8-3-0"
       },
       {
-        "rank": 11,
+        "rank": 10,
         "id": "a49129adb0dad63b",
         "name": "Steve Garcia",
         "score": 80.5,
-        "finalRating": 1563.79,
-        "elo": 1541.38,
+        "finalRating": 1563.78,
+        "elo": 1541.37,
         "officialRank": "10",
         "record": "8-3-0"
       },
       {
-        "rank": 12,
+        "rank": 11,
         "id": "006859adbc880edd",
         "name": "Tommy McMillen",
         "score": 76.73,
@@ -2133,17 +2123,17 @@
         "record": "3-0-0"
       },
       {
-        "rank": 13,
+        "rank": 12,
         "id": "645456ef09c3ad72",
         "name": "Youssef Zalal",
-        "score": 74.91,
-        "finalRating": 1550.21,
-        "elo": 1538.39,
+        "score": 74.9,
+        "finalRating": 1550.19,
+        "elo": 1538.38,
         "officialRank": "9",
         "record": "8-4-1"
       },
       {
-        "rank": 14,
+        "rank": 13,
         "id": "2c5a8031b203a4e5",
         "name": "Luke Riley",
         "score": 73.3,
@@ -2153,22 +2143,32 @@
         "record": "4-0-0"
       },
       {
-        "rank": 15,
+        "rank": 14,
         "id": "5a9c4dff8eee3cd8",
         "name": "Yair Rodriguez",
-        "score": 72.09,
-        "finalRating": 1544.19,
-        "elo": 1528.96,
+        "score": 72.08,
+        "finalRating": 1544.15,
+        "elo": 1528.93,
         "officialRank": "8",
         "record": "11-4-0"
       },
       {
-        "rank": 16,
+        "rank": 15,
         "id": "9676911f60bd8e0e",
         "name": "Chepe Mariscal",
         "score": 71.63,
-        "finalRating": 1543.27,
-        "elo": 1544.14,
+        "finalRating": 1543.25,
+        "elo": 1544.12,
+        "officialRank": null,
+        "record": "5-1-0"
+      },
+      {
+        "rank": 16,
+        "id": "aad8e24798f0a89f",
+        "name": "Vinicius Oliveira",
+        "score": 70.08,
+        "finalRating": 1540.15,
+        "elo": 1542.22,
         "officialRank": null,
         "record": "5-1-0"
       },
@@ -2197,8 +2197,8 @@
         "id": "645d371635f46171",
         "name": "William Gomis",
         "score": 65.28,
-        "finalRating": 1530.57,
-        "elo": 1528.39,
+        "finalRating": 1530.55,
+        "elo": 1528.38,
         "officialRank": null,
         "record": "5-2-0"
       },
@@ -2207,23 +2207,33 @@
         "id": "a238e2e4c9670e90",
         "name": "Sean Woodson",
         "score": 65.09,
-        "finalRating": 1530.19,
+        "finalRating": 1530.18,
         "elo": 1526.06,
         "officialRank": null,
         "record": "8-2-1"
       },
       {
         "rank": 21,
+        "id": "941e2615d914d962",
+        "name": "Jose Aldo",
+        "score": 62.92,
+        "finalRating": 1525.84,
+        "elo": 1525.64,
+        "officialRank": null,
+        "record": "14-9-0"
+      },
+      {
+        "rank": 22,
         "id": "fdacef13c6f1d17a",
         "name": "Cub Swanson",
         "score": 62.7,
         "finalRating": 1525.4,
-        "elo": 1522.33,
+        "elo": 1522.32,
         "officialRank": null,
         "record": "16-10-0"
       },
       {
-        "rank": 22,
+        "rank": 23,
         "id": "2f88f17add7669c5",
         "name": "Jose Delgado",
         "score": 62.26,
@@ -2233,27 +2243,27 @@
         "record": "4-2-0"
       },
       {
-        "rank": 23,
+        "rank": 24,
         "id": "5ae43941a38cb123",
         "name": "David Onama",
         "score": 61.69,
-        "finalRating": 1523.39,
-        "elo": 1518.61,
+        "finalRating": 1523.38,
+        "elo": 1518.6,
         "officialRank": "14",
         "record": "6-3-0"
       },
       {
-        "rank": 24,
+        "rank": 25,
         "id": "a8cd76e59b7c49ab",
         "name": "Christian Rodriguez",
-        "score": 61.23,
-        "finalRating": 1522.45,
-        "elo": 1518.14,
+        "score": 61.22,
+        "finalRating": 1522.44,
+        "elo": 1518.13,
         "officialRank": null,
         "record": "6-4-0"
       },
       {
-        "rank": 25,
+        "rank": 26,
         "id": "47dfe6ac6c9121a0",
         "name": "Yadier del Valle",
         "score": 60.06,
@@ -2263,7 +2273,7 @@
         "record": "3-1-0"
       },
       {
-        "rank": 26,
+        "rank": 27,
         "id": "a7a6034e8fa43cf3",
         "name": "Dooho Choi",
         "score": 58.75,
@@ -2273,7 +2283,7 @@
         "record": "6-4-1"
       },
       {
-        "rank": 27,
+        "rank": 28,
         "id": "536f76dbf452163c",
         "name": "Daniel Santos",
         "score": 58.75,
@@ -2283,7 +2293,7 @@
         "record": "5-2-0"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "id": "c91e400809d7f272",
         "name": "Aaron Pico",
         "score": 56.5,
@@ -2293,17 +2303,17 @@
         "record": "2-1-0"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "07f69c437c68f468",
         "name": "Danny Silva",
         "score": 55.52,
         "finalRating": 1513.13,
-        "elo": 1516.57,
+        "elo": 1516.56,
         "officialRank": null,
         "record": "3-1-0"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "d42c88019231799d",
         "name": "Jamall Emmers",
         "score": 55.5,
@@ -2313,17 +2323,17 @@
         "record": "6-4-0"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "0651190a213d45b2",
         "name": "Jack Shore",
-        "score": 50.28,
+        "score": 50.27,
         "finalRating": 1505.09,
         "elo": 1504.95,
         "officialRank": null,
         "record": "6-3-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "c62d07b2a13212ac",
         "name": "Jonathan Pearce",
         "score": 49.16,
@@ -2333,7 +2343,7 @@
         "record": "5-4-0"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "b62e595027ceacad",
         "name": "Kaan Ofli",
         "score": 47.52,
@@ -2343,7 +2353,7 @@
         "record": "3-2-0"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "3739a7ad389dcac5",
         "name": "Giga Chikadze",
         "score": 47.17,
@@ -2353,17 +2363,17 @@
         "record": "8-5-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "12c6b847f7f28593",
         "name": "Jordan Leavitt",
         "score": 46.97,
         "finalRating": 1500.02,
-        "elo": 1497.13,
+        "elo": 1497.14,
         "officialRank": null,
         "record": "6-4-0"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "5a1004a74203b5f2",
         "name": "Marwan Rahiki",
         "score": 45.57,
@@ -2373,7 +2383,7 @@
         "record": "2-1-0"
       },
       {
-        "rank": 37,
+        "rank": 38,
         "id": "470ffc8f48859da9",
         "name": "Josh Emmett",
         "score": 45.43,
@@ -2383,34 +2393,24 @@
         "record": "10-7-0"
       },
       {
-        "rank": 38,
+        "rank": 39,
         "id": "ce7d7ddb1d8b6120",
         "name": "Alex Caceres",
         "score": 45.34,
         "finalRating": 1497.52,
-        "elo": 1496.86,
+        "elo": 1496.87,
         "officialRank": null,
         "record": "16-13-0"
       },
       {
-        "rank": 39,
+        "rank": 40,
         "id": "292dbb8896fa15dd",
         "name": "Josh Culibao",
-        "score": 43.65,
+        "score": 43.66,
         "finalRating": 1493.64,
         "elo": 1494.87,
         "officialRank": null,
         "record": "3-4-1"
-      },
-      {
-        "rank": 40,
-        "id": "56adb35526c59c88",
-        "name": "Muhammad Naimov",
-        "score": 43.07,
-        "finalRating": 1492.17,
-        "elo": 1498.3,
-        "officialRank": null,
-        "record": "5-3-0"
       }
     ],
     "Bantamweight": [
@@ -2439,8 +2439,8 @@
         "id": "bbcaf7b57144df14",
         "name": "Sean O'Malley",
         "score": 94.6,
-        "finalRating": 1595.79,
-        "elo": 1581.64,
+        "finalRating": 1595.76,
+        "elo": 1581.61,
         "officialRank": "2",
         "record": "12-3-0"
       },
@@ -2469,8 +2469,8 @@
         "id": "fb2821134f28cffd",
         "name": "Mario Bautista",
         "score": 94.11,
-        "finalRating": 1600.73,
-        "elo": 1580.53,
+        "finalRating": 1600.7,
+        "elo": 1580.5,
         "officialRank": "5",
         "record": "12-3-0"
       },
@@ -2478,9 +2478,9 @@
         "rank": 7,
         "id": "6268180e745a1e23",
         "name": "Farid Basharat",
-        "score": 86.89,
-        "finalRating": 1579.3,
-        "elo": 1574.45,
+        "score": 86.88,
+        "finalRating": 1579.27,
+        "elo": 1574.43,
         "officialRank": null,
         "record": "7-0-0"
       },
@@ -2518,9 +2518,9 @@
         "rank": 11,
         "id": "bf88971d31a1367b",
         "name": "Cory Sandhagen",
-        "score": 79.97,
-        "finalRating": 1562.49,
-        "elo": 1565.45,
+        "score": 79.96,
+        "finalRating": 1562.47,
+        "elo": 1565.43,
         "officialRank": "6",
         "record": "11-6-0"
       },
@@ -2568,9 +2568,9 @@
         "rank": 16,
         "id": "a5430ac842baa304",
         "name": "Aiemann Zahabi",
-        "score": 75.88,
-        "finalRating": 1552.56,
-        "elo": 1535.68,
+        "score": 75.87,
+        "finalRating": 1552.55,
+        "elo": 1535.67,
         "officialRank": "9",
         "record": "8-3-0"
       },
@@ -2579,8 +2579,8 @@
         "id": "b28df5607a6b1db8",
         "name": "Bryce Mitchell",
         "score": 75.41,
-        "finalRating": 1551.43,
-        "elo": 1542.91,
+        "finalRating": 1551.42,
+        "elo": 1542.9,
         "officialRank": "15",
         "record": "10-3-0"
       },
@@ -2619,8 +2619,8 @@
         "id": "fe96fd653f562e98",
         "name": "Daniel Marcos",
         "score": 71.11,
-        "finalRating": 1542.23,
-        "elo": 1537.59,
+        "finalRating": 1542.22,
+        "elo": 1537.58,
         "officialRank": null,
         "record": "5-1-0"
       },
@@ -2628,9 +2628,9 @@
         "rank": 22,
         "id": "f11750d4f48eb942",
         "name": "Adrian Yanez",
-        "score": 66.65,
-        "finalRating": 1533.3,
-        "elo": 1532.76,
+        "score": 66.64,
+        "finalRating": 1533.29,
+        "elo": 1532.75,
         "officialRank": null,
         "record": "7-3-1"
       },
@@ -2649,7 +2649,7 @@
         "id": "40a4d73f3a51ca65",
         "name": "Santiago Luna",
         "score": 62.24,
-        "finalRating": 1524.48,
+        "finalRating": 1524.47,
         "elo": 1515.46,
         "officialRank": null,
         "record": "3-1-0"
@@ -2670,7 +2670,7 @@
         "name": "Said Nurmagomedov",
         "score": 61.27,
         "finalRating": 1522.54,
-        "elo": 1519.95,
+        "elo": 1519.94,
         "officialRank": null,
         "record": "7-4-0"
       },
@@ -2679,8 +2679,8 @@
         "id": "deb2e9b4a9179872",
         "name": "Rob Font",
         "score": 60.66,
-        "finalRating": 1521.32,
-        "elo": 1520.91,
+        "finalRating": 1521.31,
+        "elo": 1520.9,
         "officialRank": null,
         "record": "12-9-0"
       },
@@ -2698,9 +2698,9 @@
         "rank": 29,
         "id": "b7b781c36eec84ca",
         "name": "Jonathan Martinez",
-        "score": 60.07,
-        "finalRating": 1520.13,
-        "elo": 1522.93,
+        "score": 60.05,
+        "finalRating": 1520.11,
+        "elo": 1522.9,
         "officialRank": null,
         "record": "10-5-0"
       },
@@ -2718,8 +2718,8 @@
         "rank": 31,
         "id": "d711c2758350cbf5",
         "name": "Victor Henry",
-        "score": 55.74,
-        "finalRating": 1513.46,
+        "score": 55.73,
+        "finalRating": 1513.45,
         "elo": 1507.83,
         "officialRank": null,
         "record": "4-2-0"
@@ -2728,9 +2728,9 @@
         "rank": 32,
         "id": "64f842aa46e8b2d6",
         "name": "Taylor Lapilus",
-        "score": 53.97,
-        "finalRating": 1510.75,
-        "elo": 1510.77,
+        "score": 53.96,
+        "finalRating": 1510.74,
+        "elo": 1510.76,
         "officialRank": null,
         "record": "6-2-0"
       },
@@ -2738,9 +2738,9 @@
         "rank": 33,
         "id": "99142b6b0a8bdbba",
         "name": "Jean Matsumoto",
-        "score": 52.29,
+        "score": 52.28,
         "finalRating": 1508.17,
-        "elo": 1514.64,
+        "elo": 1514.63,
         "officialRank": null,
         "record": "4-2-0"
       },
@@ -2788,14 +2788,24 @@
         "rank": 38,
         "id": "1f5d82279eb460df",
         "name": "Serhiy Sidey",
-        "score": 48.4,
-        "finalRating": 1502.21,
-        "elo": 1507.35,
+        "score": 48.39,
+        "finalRating": 1502.2,
+        "elo": 1507.34,
         "officialRank": null,
         "record": "2-1-0"
       },
       {
         "rank": 39,
+        "id": "070750e76792d168",
+        "name": "Rafael Estevam",
+        "score": 47.99,
+        "finalRating": 1501.59,
+        "elo": 1506.68,
+        "officialRank": null,
+        "record": "3-1-0"
+      },
+      {
+        "rank": 40,
         "id": "a27631e299d32a0d",
         "name": "Colby Thicknesse",
         "score": 47.21,
@@ -2803,16 +2813,6 @@
         "elo": 1513.37,
         "officialRank": null,
         "record": "3-1-0"
-      },
-      {
-        "rank": 40,
-        "id": "53d8cc811f1d597c",
-        "name": "Rani Yahya",
-        "score": 46.67,
-        "finalRating": 1499.56,
-        "elo": 1503.77,
-        "officialRank": null,
-        "record": "13-6-1"
       }
     ],
     "Flyweight": [
@@ -2830,9 +2830,9 @@
         "rank": 2,
         "id": "8b558a8b79942698",
         "name": "Tatsuro Taira",
-        "score": 86.18,
-        "finalRating": 1577.57,
-        "elo": 1570.4,
+        "score": 86.17,
+        "finalRating": 1577.54,
+        "elo": 1570.37,
         "officialRank": "4",
         "record": "8-2-0"
       },
@@ -2841,8 +2841,8 @@
         "id": "0cdf094ed2a15c5e",
         "name": "Manel Kape",
         "score": 85.54,
-        "finalRating": 1576.03,
-        "elo": 1558.24,
+        "finalRating": 1576.01,
+        "elo": 1558.22,
         "officialRank": "1",
         "record": "8-3-0"
       },
@@ -2870,9 +2870,9 @@
         "rank": 6,
         "id": "5cb64276b6b9ea55",
         "name": "Muhammad Mokaev",
-        "score": 75.84,
-        "finalRating": 1552.46,
-        "elo": 1544.8,
+        "score": 75.81,
+        "finalRating": 1552.4,
+        "elo": 1544.74,
         "officialRank": null,
         "record": "7-0-0"
       },
@@ -2901,7 +2901,7 @@
         "id": "22c9882008036ba4",
         "name": "Brandon Royval",
         "score": 69.92,
-        "finalRating": 1539.85,
+        "finalRating": 1539.84,
         "elo": 1519.67,
         "officialRank": "3",
         "record": "8-5-0"
@@ -2940,9 +2940,9 @@
         "rank": 13,
         "id": "b4e998ae245c303e",
         "name": "Tagir Ulanbekov",
-        "score": 62.1,
-        "finalRating": 1524.2,
-        "elo": 1523.67,
+        "score": 62.09,
+        "finalRating": 1524.19,
+        "elo": 1523.66,
         "officialRank": "14",
         "record": "6-2-0"
       },
@@ -2950,9 +2950,9 @@
         "rank": 14,
         "id": "f5f171343461fc38",
         "name": "Kai Kara-France",
-        "score": 56.5,
-        "finalRating": 1514.63,
-        "elo": 1509.7,
+        "score": 56.49,
+        "finalRating": 1514.62,
+        "elo": 1509.69,
         "officialRank": null,
         "record": "8-5-0"
       },
@@ -3020,9 +3020,9 @@
         "rank": 21,
         "id": "02a12331a51dc780",
         "name": "Nate Maness",
-        "score": 46.37,
-        "finalRating": 1499.1,
-        "elo": 1505.08,
+        "score": 46.36,
+        "finalRating": 1499.09,
+        "elo": 1505.07,
         "officialRank": null,
         "record": "5-2-0"
       },
@@ -3061,7 +3061,7 @@
         "id": "d85578e821c6185f",
         "name": "Steve Erceg",
         "score": 44.73,
-        "finalRating": 1490.14,
+        "finalRating": 1490.15,
         "elo": 1487.9,
         "officialRank": "12",
         "record": "5-4-0"
@@ -3081,7 +3081,7 @@
         "id": "f9289606c5dd9dc2",
         "name": "Matheus Nicolau",
         "score": 44.1,
-        "finalRating": 1494.75,
+        "finalRating": 1494.76,
         "elo": 1495.26,
         "officialRank": null,
         "record": "7-4-0"
@@ -3101,8 +3101,8 @@
         "id": "d060e977f1b102a4",
         "name": "Tyson Nam",
         "score": 39.44,
-        "finalRating": 1483.1,
-        "elo": 1490,
+        "finalRating": 1483.11,
+        "elo": 1490.01,
         "officialRank": null,
         "record": "3-5-0"
       },
@@ -3112,7 +3112,7 @@
         "name": "Jose Ochoa",
         "score": 38.83,
         "finalRating": 1481.57,
-        "elo": 1490.65,
+        "elo": 1490.66,
         "officialRank": null,
         "record": "2-2-0"
       },
@@ -3141,7 +3141,7 @@
         "id": "59fcc641cfc67b7d",
         "name": "Ronaldo Rodriguez",
         "score": 37.24,
-        "finalRating": 1477.6,
+        "finalRating": 1477.61,
         "elo": 1498.82,
         "officialRank": null,
         "record": "2-1-0"
@@ -3180,9 +3180,9 @@
         "rank": 37,
         "id": "edf83b64bd3557d4",
         "name": "Victor Altamirano",
-        "score": 32.81,
-        "finalRating": 1466.04,
-        "elo": 1475.48,
+        "score": 32.82,
+        "finalRating": 1466.07,
+        "elo": 1475.51,
         "officialRank": null,
         "record": "2-4-0"
       },
@@ -3190,9 +3190,9 @@
         "rank": 38,
         "id": "6cc637cd5f5cb08b",
         "name": "Malcolm Gordon",
-        "score": 32.74,
-        "finalRating": 1465.67,
-        "elo": 1473.59,
+        "score": 32.75,
+        "finalRating": 1465.7,
+        "elo": 1473.62,
         "officialRank": null,
         "record": "2-5-0"
       },
@@ -3200,9 +3200,9 @@
         "rank": 39,
         "id": "71b1dc219f0b4ff4",
         "name": "Denys Bondar",
-        "score": 31.3,
-        "finalRating": 1458.3,
-        "elo": 1472.77,
+        "score": 31.31,
+        "finalRating": 1458.34,
+        "elo": 1472.8,
         "officialRank": null,
         "record": "0-3-0"
       },
@@ -3210,9 +3210,9 @@
         "rank": 40,
         "id": "185ca098bbf84581",
         "name": "Mateus Mendonca",
-        "score": 31.29,
-        "finalRating": 1458.24,
-        "elo": 1475.44,
+        "score": 31.3,
+        "finalRating": 1458.27,
+        "elo": 1475.47,
         "officialRank": null,
         "record": "0-3-0"
       }
@@ -3222,9 +3222,9 @@
         "rank": 1,
         "id": "934bd39fbb77e527",
         "name": "Zhang Weili",
-        "score": 89.3,
-        "finalRating": 1585.9,
-        "elo": 1560.39,
+        "score": 89.29,
+        "finalRating": 1585.88,
+        "elo": 1560.36,
         "officialRank": "1",
         "record": "10-3-0"
       },
@@ -3232,7 +3232,7 @@
         "rank": 2,
         "id": "1868597de911ab05",
         "name": "Mackenzie Dern",
-        "score": 89.3,
+        "score": 89.29,
         "finalRating": 1561.4,
         "elo": 1546.11,
         "officialRank": "C",
@@ -3272,9 +3272,9 @@
         "rank": 6,
         "id": "989a52c826c894ee",
         "name": "Fatima Kline",
-        "score": 76.53,
-        "finalRating": 1554.14,
-        "elo": 1537.49,
+        "score": 76.45,
+        "finalRating": 1553.95,
+        "elo": 1537.48,
         "officialRank": "5",
         "record": "4-1-0"
       },
@@ -3302,9 +3302,9 @@
         "rank": 9,
         "id": "2ed6f3c1f715f23d",
         "name": "Mizuki",
-        "score": 68.4,
-        "finalRating": 1534.2,
-        "elo": 1519.48,
+        "score": 68.39,
+        "finalRating": 1534.19,
+        "elo": 1519.47,
         "officialRank": "15",
         "record": "3-1-0"
       },
@@ -3312,9 +3312,9 @@
         "rank": 10,
         "id": "1930fd17e9ee8a27",
         "name": "Jaqueline Amorim",
-        "score": 68.4,
-        "finalRating": 1536.8,
-        "elo": 1535.66,
+        "score": 68.39,
+        "finalRating": 1536.79,
+        "elo": 1535.64,
         "officialRank": null,
         "record": "5-2-0"
       },
@@ -3332,8 +3332,8 @@
         "rank": 12,
         "id": "49c2ef91fb4491f6",
         "name": "Iasmin Lucindo",
-        "score": 63.49,
-        "finalRating": 1526.98,
+        "score": 63.47,
+        "finalRating": 1526.93,
         "elo": 1530.5,
         "officialRank": null,
         "record": "6-2-0"
@@ -3342,9 +3342,9 @@
         "rank": 13,
         "id": "3285bd6966dffe99",
         "name": "Stephanie Luciano",
-        "score": 61.83,
-        "finalRating": 1523.65,
-        "elo": 1523.67,
+        "score": 61.82,
+        "finalRating": 1523.64,
+        "elo": 1523.66,
         "officialRank": null,
         "record": "3-1-0"
       },
@@ -3392,7 +3392,7 @@
         "rank": 18,
         "id": "b228d39d964f5931",
         "name": "Tecia Pennington",
-        "score": 52.17,
+        "score": 52.16,
         "finalRating": 1507.99,
         "elo": 1504.47,
         "officialRank": null,
@@ -3402,8 +3402,8 @@
         "rank": 19,
         "id": "f27df41475ce0c44",
         "name": "Tabatha Ricci",
-        "score": 47.28,
-        "finalRating": 1500.49,
+        "score": 47.27,
+        "finalRating": 1500.47,
         "elo": 1510.34,
         "officialRank": "9",
         "record": "7-5-0"
@@ -3413,7 +3413,7 @@
         "id": "194c30e0b6259280",
         "name": "Josefine Knutsson",
         "score": 44.83,
-        "finalRating": 1496.57,
+        "finalRating": 1496.56,
         "elo": 1502.54,
         "officialRank": null,
         "record": "2-1-0"
@@ -3443,8 +3443,8 @@
         "id": "c42bb75b660872de",
         "name": "Marina Rodriguez",
         "score": 43.06,
-        "finalRating": 1492.14,
-        "elo": 1491.86,
+        "finalRating": 1492.15,
+        "elo": 1491.87,
         "officialRank": null,
         "record": "7-6-2"
       },
@@ -3452,9 +3452,9 @@
         "rank": 24,
         "id": "2b4f0961dd196d20",
         "name": "Loma Lookboonmee",
-        "score": 42.49,
+        "score": 42.5,
         "finalRating": 1490.74,
-        "elo": 1492.18,
+        "elo": 1492.19,
         "officialRank": null,
         "record": "7-4-0"
       },
@@ -3492,14 +3492,24 @@
         "rank": 28,
         "id": "dddaac197e3946ca",
         "name": "Angela Hill",
-        "score": 39.18,
-        "finalRating": 1482.44,
-        "elo": 1480.42,
+        "score": 39.37,
+        "finalRating": 1477.96,
+        "elo": 1477.33,
         "officialRank": "14",
         "record": "15-16-0"
       },
       {
         "rank": 29,
+        "id": "1a5943119d358e11",
+        "name": "Shanelle Dyer",
+        "score": 39.37,
+        "finalRating": 1482.94,
+        "elo": 1500.92,
+        "officialRank": null,
+        "record": "2-1-0"
+      },
+      {
+        "rank": 30,
         "id": "1be2a80e36f38a46",
         "name": "Julia Polastri",
         "score": 38.96,
@@ -3509,114 +3519,104 @@
         "record": "3-3-0"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "623bd6b0fd789a01",
         "name": "Emily Ducote",
-        "score": 38.02,
-        "finalRating": 1479.55,
-        "elo": 1483.8,
+        "score": 38.03,
+        "finalRating": 1479.57,
+        "elo": 1483.82,
         "officialRank": null,
         "record": "2-3-0"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "d2f5ea74eafaebd7",
         "name": "Cory McKenna",
-        "score": 37.87,
-        "finalRating": 1479.18,
-        "elo": 1490.45,
+        "score": 37.88,
+        "finalRating": 1479.19,
+        "elo": 1490.46,
         "officialRank": null,
         "record": "3-3-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "987a31b24ac333ea",
         "name": "Ketlen Souza",
-        "score": 35.15,
-        "finalRating": 1472.37,
+        "score": 35.14,
+        "finalRating": 1472.35,
         "elo": 1482.98,
         "officialRank": null,
         "record": "4-4-0"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "09257c82f023e752",
         "name": "Molly McCann",
-        "score": 34.67,
-        "finalRating": 1471.18,
-        "elo": 1471.41,
+        "score": 34.68,
+        "finalRating": 1471.21,
+        "elo": 1471.45,
         "officialRank": null,
         "record": "7-7-0"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "9f310e095342e68c",
         "name": "Viktoriia Dudakova",
         "score": 33.03,
-        "finalRating": 1467.07,
-        "elo": 1483.43,
+        "finalRating": 1467.09,
+        "elo": 1483.45,
         "officialRank": null,
         "record": "2-2-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "dd08899a91fb108b",
         "name": "Jessica Penne",
-        "score": 32.86,
-        "finalRating": 1466.3,
-        "elo": 1480.35,
+        "score": 32.87,
+        "finalRating": 1466.32,
+        "elo": 1480.38,
         "officialRank": null,
         "record": "3-6-0"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "e5e9129255fd285f",
         "name": "Melissa Martinez",
         "score": 32.7,
-        "finalRating": 1465.46,
-        "elo": 1479.43,
+        "finalRating": 1465.47,
+        "elo": 1479.44,
         "officialRank": null,
         "record": "1-2-0"
       },
       {
-        "rank": 37,
+        "rank": 38,
         "id": "c9ff426866e8dfd3",
         "name": "Michelle Waterson-Gomez",
-        "score": 32.14,
-        "finalRating": 1462.61,
-        "elo": 1470.64,
+        "score": 32.15,
+        "finalRating": 1462.65,
+        "elo": 1470.67,
         "officialRank": null,
         "record": "6-9-0"
       },
       {
-        "rank": 38,
+        "rank": 39,
         "id": "da2e5ecb2d502d25",
         "name": "Jinh Yu Frey",
-        "score": 31.97,
-        "finalRating": 1461.73,
-        "elo": 1471.96,
+        "score": 31.98,
+        "finalRating": 1461.76,
+        "elo": 1471.99,
         "officialRank": null,
         "record": "2-6-0"
       },
       {
-        "rank": 39,
+        "rank": 40,
         "id": "ede82a372dc9444c",
         "name": "Ariane Carnelossi",
-        "score": 30.95,
-        "finalRating": 1456.52,
-        "elo": 1472.58,
+        "score": 30.96,
+        "finalRating": 1456.53,
+        "elo": 1472.59,
         "officialRank": null,
         "record": "3-4-0"
-      },
-      {
-        "rank": 40,
-        "id": "21a656cdfc9d8398",
-        "name": "Karolina Kowalkiewicz",
-        "score": 30.65,
-        "finalRating": 1454.95,
-        "elo": 1463.18,
-        "officialRank": null,
-        "record": "9-10-0"
       }
     ],
     "Women's Flyweight": [
@@ -3624,7 +3624,7 @@
         "rank": 1,
         "id": "a47925a4d8ea3a25",
         "name": "Natalia Silva",
-        "score": 96.3,
+        "score": 96.29,
         "finalRating": 1612.74,
         "elo": 1590.31,
         "officialRank": "C",
@@ -3634,9 +3634,9 @@
         "rank": 2,
         "id": "db8b8bd90a46f35f",
         "name": "Valentina Shevchenko",
-        "score": 96.3,
-        "finalRating": 1615.32,
-        "elo": 1590.42,
+        "score": 96.29,
+        "finalRating": 1615.28,
+        "elo": 1590.38,
         "officialRank": "1",
         "record": "15-3-1"
       },
@@ -3684,9 +3684,9 @@
         "rank": 7,
         "id": "41197a2ac800612c",
         "name": "Rose Namajunas",
-        "score": 74.64,
-        "finalRating": 1549.55,
-        "elo": 1538.22,
+        "score": 74.63,
+        "finalRating": 1549.53,
+        "elo": 1538.21,
         "officialRank": "6",
         "record": "12-7-0"
       },
@@ -3695,8 +3695,8 @@
         "id": "c9bce4b58587da90",
         "name": "Maycee Barber",
         "score": 74.56,
-        "finalRating": 1549.37,
-        "elo": 1534.77,
+        "finalRating": 1549.35,
+        "elo": 1534.76,
         "officialRank": "7",
         "record": "10-3-0"
       },
@@ -3734,9 +3734,9 @@
         "rank": 12,
         "id": "00cc7715cc0d4b51",
         "name": "Miranda Maverick",
-        "score": 65.75,
-        "finalRating": 1531.49,
-        "elo": 1518.54,
+        "score": 65.74,
+        "finalRating": 1531.47,
+        "elo": 1518.51,
         "officialRank": "10",
         "record": "8-4-0"
       },
@@ -3765,8 +3765,8 @@
         "id": "f23f5caaf463e283",
         "name": "Tracy Cortez",
         "score": 54.07,
-        "finalRating": 1510.91,
-        "elo": 1513.54,
+        "finalRating": 1510.9,
+        "elo": 1513.53,
         "officialRank": "9",
         "record": "6-3-0"
       },
@@ -3796,7 +3796,7 @@
         "name": "Jennifer Maia",
         "score": 45.05,
         "finalRating": 1497.08,
-        "elo": 1496.86,
+        "elo": 1496.87,
         "officialRank": null,
         "record": "6-6-0"
       },
@@ -3805,7 +3805,7 @@
         "id": "1fdd3b0f7c74e3b8",
         "name": "JJ Aldrich",
         "score": 44.7,
-        "finalRating": 1495.58,
+        "finalRating": 1495.59,
         "elo": 1496.6,
         "officialRank": null,
         "record": "11-7-0"
@@ -3816,7 +3816,7 @@
         "name": "Jamey-Lyn Horth",
         "score": 44.7,
         "finalRating": 1496.25,
-        "elo": 1497.79,
+        "elo": 1497.8,
         "officialRank": null,
         "record": "4-3-0"
       },
@@ -3835,7 +3835,7 @@
         "id": "5b6371044f5a293b",
         "name": "Montana De La Rosa",
         "score": 42.79,
-        "finalRating": 1491.47,
+        "finalRating": 1491.48,
         "elo": 1495.48,
         "officialRank": null,
         "record": "6-5-1"
@@ -3865,8 +3865,8 @@
         "id": "7155981bfdf4c28b",
         "name": "Joanne Wood",
         "score": 41.78,
-        "finalRating": 1488.94,
-        "elo": 1486.45,
+        "finalRating": 1488.96,
+        "elo": 1486.47,
         "officialRank": null,
         "record": "9-8-0"
       },
@@ -3884,9 +3884,9 @@
         "rank": 27,
         "id": "05af8dd8adafc68a",
         "name": "Maryna Moroz",
-        "score": 39.28,
-        "finalRating": 1482.7,
-        "elo": 1489.34,
+        "score": 39.29,
+        "finalRating": 1482.72,
+        "elo": 1489.36,
         "officialRank": null,
         "record": "6-6-0"
       },
@@ -3922,83 +3922,103 @@
       },
       {
         "rank": 31,
+        "id": "b4ee0bfbd422d135",
+        "name": "Lucie Pudilova",
+        "score": 32.84,
+        "finalRating": 1466.16,
+        "elo": 1471.96,
+        "officialRank": null,
+        "record": "3-8-0"
+      },
+      {
+        "rank": 32,
         "id": "8fbbef9a4ec1f6cb",
         "name": "Tereza Bleda",
         "score": 31.37,
-        "finalRating": 1458.64,
+        "finalRating": 1458.65,
         "elo": 1475.46,
         "officialRank": null,
         "record": "1-2-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "d64eea071f4c4273",
         "name": "Andrea Lee",
-        "score": 31.36,
-        "finalRating": 1458.6,
-        "elo": 1465.19,
+        "score": 31.37,
+        "finalRating": 1458.64,
+        "elo": 1465.23,
         "officialRank": null,
         "record": "5-9-0"
       },
       {
-        "rank": 33,
+        "rank": 34,
         "id": "f1ab1276d646f580",
         "name": "Ariane da Silva",
-        "score": 30.87,
-        "finalRating": 1456.07,
-        "elo": 1462.61,
+        "score": 30.88,
+        "finalRating": 1456.11,
+        "elo": 1462.66,
         "officialRank": null,
         "record": "6-8-0"
       },
       {
-        "rank": 34,
+        "rank": 35,
         "id": "d77d7e2d8258cc82",
         "name": "Victoria Leonardo",
-        "score": 30.02,
-        "finalRating": 1451.72,
-        "elo": 1464.61,
+        "score": 30.03,
+        "finalRating": 1451.77,
+        "elo": 1464.65,
         "officialRank": null,
         "record": "1-4-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "9a0d9b9d8c551d65",
         "name": "Ivana Petrovic",
         "score": 29.96,
-        "finalRating": 1451.41,
-        "elo": 1466.92,
+        "finalRating": 1451.44,
+        "elo": 1466.96,
         "officialRank": null,
         "record": "1-3-0"
       },
       {
-        "rank": 36,
+        "rank": 37,
         "id": "545699be41b1d282",
         "name": "Brogan Walker",
-        "score": 29.51,
-        "finalRating": 1449.13,
-        "elo": 1464.46,
+        "score": 29.52,
+        "finalRating": 1449.14,
+        "elo": 1464.47,
         "officialRank": null,
         "record": "0-3-0"
       },
       {
-        "rank": 37,
-        "id": "0797fc8692d8f81a",
-        "name": "Liang Na",
-        "score": 27.95,
-        "finalRating": 1441.11,
-        "elo": 1461.52,
+        "rank": 38,
+        "id": "1a133fa4bd27aca5",
+        "name": "Tainara Lisboa",
+        "score": 29.26,
+        "finalRating": 1447.83,
+        "elo": 1459.91,
         "officialRank": null,
-        "record": "0-4-0"
+        "record": "2-3-0"
       },
       {
-        "rank": 38,
-        "id": "8e35a9fe9a57b69f",
-        "name": "Julija Stoliarenko",
-        "score": 27.73,
-        "finalRating": 1439.97,
-        "elo": 1449.14,
+        "rank": 39,
+        "id": "4c2501ed3cec6b3c",
+        "name": "Diana Belbita",
+        "score": 27.99,
+        "finalRating": 1441.33,
+        "elo": 1451.68,
         "officialRank": null,
-        "record": "2-7-0"
+        "record": "2-6-0"
+      },
+      {
+        "rank": 40,
+        "id": "0797fc8692d8f81a",
+        "name": "Liang Na",
+        "score": 27.96,
+        "finalRating": 1441.15,
+        "elo": 1461.56,
+        "officialRank": null,
+        "record": "0-4-0"
       }
     ],
     "Women's Bantamweight": [
@@ -4037,8 +4057,8 @@
         "id": "651799fdf8054334",
         "name": "Joselyne Edwards",
         "score": 75.14,
-        "finalRating": 1550.78,
-        "elo": 1533.19,
+        "finalRating": 1550.76,
+        "elo": 1533.18,
         "officialRank": "2",
         "record": "9-4-0"
       },
@@ -4046,9 +4066,9 @@
         "rank": 5,
         "id": "f1e147aea98607af",
         "name": "Michelle Montague",
-        "score": 70.62,
-        "finalRating": 1541.25,
-        "elo": 1538.51,
+        "score": 72.93,
+        "finalRating": 1545.85,
+        "elo": 1541.13,
         "officialRank": "8",
         "record": "3-0-0"
       },
@@ -4076,9 +4096,9 @@
         "rank": 8,
         "id": "045c822cfbde9b37",
         "name": "Raquel Pennington",
-        "score": 67.03,
-        "finalRating": 1534.06,
-        "elo": 1522.14,
+        "score": 67.02,
+        "finalRating": 1534.03,
+        "elo": 1522.11,
         "officialRank": "9",
         "record": "13-6-0"
       },
@@ -4096,9 +4116,9 @@
         "rank": 10,
         "id": "34c605d6f3e6a96b",
         "name": "Ketlen Vieira",
-        "score": 59.6,
+        "score": 61.46,
         "finalRating": 1513.29,
-        "elo": 1519.6,
+        "elo": 1519.59,
         "officialRank": null,
         "record": "10-5-0"
       },
@@ -4106,9 +4126,9 @@
         "rank": 11,
         "id": "6b78ac6d81912745",
         "name": "Jacqueline Cavalcanti",
-        "score": 59.6,
-        "finalRating": 1519.38,
-        "elo": 1516.06,
+        "score": 61.46,
+        "finalRating": 1522.93,
+        "elo": 1519.71,
         "officialRank": "11",
         "record": "5-2-0"
       },
@@ -4116,9 +4136,9 @@
         "rank": 12,
         "id": "539a8690e6be156e",
         "name": "Julianna Pena",
-        "score": 57.2,
-        "finalRating": 1515.7,
-        "elo": 1506.77,
+        "score": 57.19,
+        "finalRating": 1515.69,
+        "elo": 1506.76,
         "officialRank": "3",
         "record": "8-4-0"
       },
@@ -4156,9 +4176,9 @@
         "rank": 16,
         "id": "1b1d9afb92063b51",
         "name": "Irene Aldana",
-        "score": 47.81,
-        "finalRating": 1501.31,
-        "elo": 1509.56,
+        "score": 47.8,
+        "finalRating": 1501.3,
+        "elo": 1509.55,
         "officialRank": null,
         "record": "8-6-0"
       },
@@ -4187,8 +4207,8 @@
         "id": "607dc533c6850458",
         "name": "Holly Holm",
         "score": 43.45,
-        "finalRating": 1493.12,
-        "elo": 1495.17,
+        "finalRating": 1493.13,
+        "elo": 1495.18,
         "officialRank": null,
         "record": "8-7-0"
       },
@@ -4196,9 +4216,9 @@
         "rank": 20,
         "id": "adae0f478fafba7e",
         "name": "Miesha Tate",
-        "score": 42.25,
-        "finalRating": 1490.14,
-        "elo": 1489.98,
+        "score": 42.26,
+        "finalRating": 1490.15,
+        "elo": 1489.99,
         "officialRank": null,
         "record": "7-7-0"
       },
@@ -4214,36 +4234,46 @@
       },
       {
         "rank": 22,
+        "id": "64d5a5e924312934",
+        "name": "Luana Carolina",
+        "score": 41.73,
+        "finalRating": 1488.82,
+        "elo": 1490.46,
+        "officialRank": null,
+        "record": "6-4-0"
+      },
+      {
+        "rank": 23,
         "id": "eb1777d4ea8e9571",
         "name": "Stephanie Egger",
-        "score": 41.65,
-        "finalRating": 1488.63,
-        "elo": 1490.7,
+        "score": 41.66,
+        "finalRating": 1488.64,
+        "elo": 1490.71,
         "officialRank": null,
         "record": "3-4-0"
       },
       {
-        "rank": 23,
+        "rank": 24,
         "id": "c9abda4e3d5582ad",
         "name": "Montse Rendon",
         "score": 36.12,
-        "finalRating": 1474.8,
-        "elo": 1485.54,
+        "finalRating": 1474.81,
+        "elo": 1485.55,
         "officialRank": null,
         "record": "2-2-0"
       },
       {
-        "rank": 24,
+        "rank": 25,
         "id": "42ef43eb5a5e2399",
         "name": "Josiane Nunes",
-        "score": 34.89,
-        "finalRating": 1471.73,
-        "elo": 1482.91,
+        "score": 34.92,
+        "finalRating": 1471.81,
+        "elo": 1482.93,
         "officialRank": null,
         "record": "3-3-0"
       },
       {
-        "rank": 25,
+        "rank": 26,
         "id": "fe5b6eb764fa7cf7",
         "name": "Klaudia Sygula",
         "score": 34.87,
@@ -4253,17 +4283,17 @@
         "record": "2-2-0"
       },
       {
-        "rank": 26,
+        "rank": 27,
         "id": "f9a5ee6982ab08de",
         "name": "Pannie Kianzad",
-        "score": 34.71,
-        "finalRating": 1471.27,
-        "elo": 1478.73,
+        "score": 34.72,
+        "finalRating": 1471.29,
+        "elo": 1478.75,
         "officialRank": null,
         "record": "5-6-0"
       },
       {
-        "rank": 27,
+        "rank": 28,
         "id": "882b8b96d9e44fdf",
         "name": "Macy Chiasson",
         "score": 32.9,
@@ -4273,37 +4303,37 @@
         "record": "8-7-0"
       },
       {
-        "rank": 28,
+        "rank": 29,
         "id": "623decd8a3a04ba3",
         "name": "Julia Avila",
-        "score": 32.75,
-        "finalRating": 1465.73,
-        "elo": 1481.77,
+        "score": 32.76,
+        "finalRating": 1465.76,
+        "elo": 1481.79,
         "officialRank": null,
         "record": "3-3-0"
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "a11db5b1e98120ae",
         "name": "Melissa Mullins",
-        "score": 32.34,
-        "finalRating": 1463.63,
-        "elo": 1469.67,
+        "score": 32.35,
+        "finalRating": 1463.64,
+        "elo": 1469.68,
         "officialRank": null,
         "record": "2-3-0"
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "45b16cfb5fe8e1ce",
         "name": "Mayra Bueno Silva",
-        "score": 31.28,
-        "finalRating": 1458.19,
-        "elo": 1463.06,
+        "score": 31.29,
+        "finalRating": 1458.26,
+        "elo": 1463.07,
         "officialRank": null,
         "record": "5-7-1"
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "d2806a494d582f8d",
         "name": "Daria Zhelezniakova",
         "score": 30.38,
@@ -4313,37 +4343,37 @@
         "record": "2-3-0"
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "90ac0050b15a98ba",
         "name": "Tamires Vidal",
-        "score": 29.73,
-        "finalRating": 1450.25,
-        "elo": 1468.61,
-        "officialRank": null,
-        "record": "1-3-0"
-      },
-      {
-        "rank": 33,
-        "id": "98b743255b1f5f64",
-        "name": "Irina Alekseeva",
-        "score": 28.68,
-        "finalRating": 1444.86,
-        "elo": 1462.61,
+        "score": 29.74,
+        "finalRating": 1450.29,
+        "elo": 1468.65,
         "officialRank": null,
         "record": "1-3-0"
       },
       {
         "rank": 34,
+        "id": "98b743255b1f5f64",
+        "name": "Irina Alekseeva",
+        "score": 28.68,
+        "finalRating": 1444.87,
+        "elo": 1462.62,
+        "officialRank": null,
+        "record": "1-3-0"
+      },
+      {
+        "rank": 35,
         "id": "ba79f6bac3682eb1",
         "name": "Hailey Cowan",
         "score": 25,
-        "finalRating": 1415.82,
-        "elo": 1430.26,
+        "finalRating": 1415.84,
+        "elo": 1430.28,
         "officialRank": null,
         "record": "0-4-0"
       },
       {
-        "rank": 35,
+        "rank": 36,
         "id": "29f2d5ce1eef7082",
         "name": "Priscila Cachoeira",
         "score": 25,

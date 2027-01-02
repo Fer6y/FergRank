@@ -70,7 +70,8 @@ Everything else is a local file.
   builder, IDs resolved by name). **Changed between 2026-11-22 and 11-29**: the site now
   301s to `https://www.ufcstats.com` and writes the gate's difficulty as a literal
   (`target="00"`); same proof-of-work, robots.txt allows all. Bout rows changed too, from
-  `data-link` to a relative `data-href`; a card that parses to 0 bouts now aborts the run. The default window
+  `data-link` to a relative `data-href`; a card that parses to 0 bouts now aborts the run. Text arrives HTML-escaped
+  since December 2026 (`Women&#x27;s`); the parser decodes it. The default window
   reaches back to the newest card already held (min 8 days), so missed weeks catch
   up on the next good run; `--days N` overrides.
   `buildUpcomingFromUfcStats.ts` (announced
@@ -152,6 +153,9 @@ Originally derived from **UFC.com stats** via the `scrape_ufc_stats` project
   fight record at load time (own named bout → that division; else the opponent's
   division); open-weight rows stay blank on purpose. Never read `Gender` as
   evidence on a row with a blank `Weight_Class` (see CHANGELOG 2026-09-12).
+  ⚠️ **`Weight_Class` is fixed when the file is built**, so it goes stale on every
+  weight move. `loadData` replaces it with the fighter's current home division
+  (`src/lib/homeDivision.ts`).
 - **`Fights.csv`** (PRIMARY, ~8,700 fights): `Fight_Id`, `Fighter_Id_1/2`
   (**~88% unreliable — re-resolved by name at load**), `Fighter_1/2`,
   `Result_1/2` (W/L/D/NC per fighter), `Method` (KO/TKO, SUB, U-DEC, M-DEC,

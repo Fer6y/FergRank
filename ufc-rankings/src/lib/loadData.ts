@@ -1,8 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import Papa from 'papaparse';
-import { ALL_DIVISIONS, type Fighter, type Fight, type Event } from './types';
+import type { Fighter, Fight, Event } from './types';
 import { getRegistry } from './registry';
+import { readOfficialSnapshot } from './fetchOfficialRankings';
+import { latestDivision, namedDivision, officialDivisionsById, officialNameResolver, placeFighter } from './homeDivision';
+import { rankingsNow } from './clock';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -232,11 +235,6 @@ function pairKey(a: string, b: string): string {
 // never touched. Scoring-neutral by construction for the current data: a
 // placed row still needs `minUFCFights` + two in-division fights to be ranked,
 // and every row this fills today has ≤ 2 UFC bouts (golden master unchanged).
-const DIVISION_SET: ReadonlySet<string> = new Set(ALL_DIVISIONS);
-function namedDivision(wc: string): string | null {
-  const w = (wc || '').trim().replace(/^Interim\s+/i, '');
-  return DIVISION_SET.has(w) ? w : null;
-}
 export function inferMissingDivision(
   fighter: Fighter,
   fights: Fight[],
@@ -430,6 +428,21 @@ export function loadAllData(): LoadedData {
     if (inf) { f.weightClass = inf.weightClass; f.gender = inf.gender; placed++; }
   }
   if (placed) console.log(`[loadData] division inference: ${placed} divisionless roster row(s) placed from the fight record`);
+
+  // Move each fighter to their current division (see homeDivision.ts). Gender is never
+  // touched: a fighter's divisions all share one.
+  const now = rankingsNow();
+  const official = officialDivisionsById(readOfficialSnapshot() ?? {}, officialNameResolver(rosterFighters));
+  let moved = 0;
+  for (const f of rosterFighters) {
+    const home = placeFighter(
+      f.weightClass,
+      latestDivision(fighterFights.get(f.fighterId) || [], now),
+      official.get(f.fighterId) ?? [],
+    );
+    if (home !== f.weightClass) { f.weightClass = home; moved++; }
+  }
+  console.log(`[loadData] home divisions: ${moved} fighter(s) moved from their CSV class`);
 
   return { fighters: rosterFighters, fights, events, fighterMap, fighterFights };
 }

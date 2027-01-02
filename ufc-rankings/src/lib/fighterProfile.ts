@@ -116,14 +116,13 @@ function isChampion(f: RankedFighter): boolean {
   return f.officialRank === 'C' || f.belt;
 }
 
-// Which division to rank this fighter in. Prefer the caller-supplied hint (the
-// division page they were clicked from); fall back to their CSV weight class.
+// Which division to rank this fighter in: their home division. The caller's hint (the
+// page they were clicked from) only helps when there is none, so an old link to a
+// division they have left still finds their rank.
 function resolveDivision(fighter: Fighter, hint?: string | null): string | null {
-  if (hint && ALL_DIVISIONS.includes(hint as (typeof ALL_DIVISIONS)[number])) return hint;
-  if (ALL_DIVISIONS.includes(fighter.weightClass as (typeof ALL_DIVISIONS)[number])) {
-    return fighter.weightClass;
-  }
-  return null;
+  const isDivision = (d?: string | null) => ALL_DIVISIONS.includes(d as (typeof ALL_DIVISIONS)[number]);
+  if (isDivision(fighter.weightClass)) return fighter.weightClass;
+  return hint && isDivision(hint) ? hint : null;
 }
 
 export async function getFighterProfile(

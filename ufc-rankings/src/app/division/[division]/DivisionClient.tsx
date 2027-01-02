@@ -129,7 +129,7 @@ export default function DivisionClient({
             <p className="fr-note">
               Ranked on fight results only: no media votes, no popularity. The UFC ranks 15 per division and we rank{' '}
               {displayRankings.fighters.length}.
-              {missing.length > 0 && <> Not on our list: {missing.map((m) => `${m.name} (UFC ${m.ufcRank})`).join(', ')}.</>}{' '}
+              {missing.length > 0 && <> Not on our list: {missing.map((m) => `${m.name} (UFC ${m.ufcRank}${m.listedIn ? `, we rank them at ${m.listedIn}` : ''})`).join(', ')}.</>}{' '}
               Updated {monthYear(displayRankings.generatedAt)}.
             </p>
           </section>

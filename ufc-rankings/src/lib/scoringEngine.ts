@@ -3,7 +3,7 @@
 //
 //  The heavy lifting (opponent quality, recency, finishes, weight-class moves)
 //  lives in eloEngine.ts. This file:
-//    1. Decides who is eligible for a division (official rank OR fight history).
+//    1. Decides who is eligible for a division (one each — see homeDivision.ts).
 //    2. Reads each fighter's Elo and layers BOUNDED adjustments:
 //         finalRating = elo + metricsBonus + sosNudge + officialBonus
 //       Elo dominates; the rest only refine ties and edge cases.
@@ -15,24 +15,14 @@
 import { RANKING_CONFIG } from './rankingConfig';
 import { rankingsNow } from './clock';
 import { fetchOfficialRankings, getOfficialRankingsForDivision } from './fetchOfficialRankings';
-import { buildNameIndex, resolveNameToId } from './nameResolver';
+import { isBeyondCutoff, monthsBetween, officialNameResolver } from './homeDivision';
 import { buildEloRatings, getElo, getFighterHistory, eloToDisplayScore, sosEloToDisplayScore, normalizeWeightClassForMove, getTracedRecordString, type EloMap } from './eloEngine';
-import { getRegistry } from './registry';
 import { effectiveEngine, DEFAULT_FILTERS, type FilterParams, type EffectiveEngine } from './filters';
 import { loadPedigreeStrength } from './pedigreeSeed';
 import type { Fight, RankedFighter, DivisionRankings } from './types';
 import type { LoadedData } from './loadData';
 
 // ─── Helpers ─────────────────────────────────────────────────
-
-function monthsBetween(d1: Date, d2: Date): number {
-  return (d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
-}
-
-function isBeyondCutoff(fightDate: Date | null, now: Date): boolean {
-  if (!fightDate) return true;
-  return monthsBetween(fightDate, now) > RANKING_CONFIG.recencyCutoffMonths;
-}
 
 // Era filter: only count fights from the chosen start year onward (null = all).
 function inEra(fightDate: Date | null, eraStartYear: number | null): boolean {
@@ -216,14 +206,11 @@ async function computeDivisionRankings(
   const officialRankMap = new Map<string, string>();   // fighterId → "C"/"1"/…
   const officiallyInDivision = new Set<string>();
   const removedFromDivision = new Set<string>();
-  const nameIndex = buildNameIndex(fighters);
   // Resolve official-ranking / override names through the canonical registry
   // first (curated aliases unified across all sources), falling back to the
   // fuzzy resolver. A SUPERSET of the legacy resolution — may seed a few more
   // fighters whose UFC.com spelling the fuzzy matcher missed.
-  const registry = getRegistry();
-  const resolveOfficial = (name: string): string | null =>
-    registry.resolve(name) ?? resolveNameToId(name, nameIndex);
+  const resolveOfficial = officialNameResolver(fighters);
 
   for (const [name, override] of Object.entries(RANKING_CONFIG.divisionOverrides)) {
     const fighterId = resolveOfficial(name);
@@ -272,24 +259,16 @@ async function computeDivisionRankings(
     return df;
   };
 
-  // 2. Eligibility — official membership OR fight history says this is the division.
+  // 2. Eligibility — a fighter is ranked only in their home division, which the load
+  //    step already settled (homeDivision.ts: UFC listing, else latest fight). A UFC
+  //    listing is enough; anyone else needs two in-window bouts at any weight, so one
+  //    fight in a new division moves a fighter instead of dropping them from both.
   const eligibleFighters = fighters.filter((f) => {
-    if (removedFromDivision.has(f.fighterId)) return false;
+    if (f.weightClass !== division || removedFromDivision.has(f.fighterId)) return false;
     const allFights = fighterFights.get(f.fighterId) || [];
     if (allFights.length < RANKING_CONFIG.minUFCFights) return false;
     if (officiallyInDivision.has(f.fighterId)) return true;
-    if (f.weightClass !== division) return false;
-
-    if (getDivFights(f.fighterId).length < 2) return false;
-
-    // Most recent in-window fight across ALL divisions — a max-scan, no sort.
-    let mostRecent: Fight | null = null;
-    for (const fight of allFights) {
-      if (!fight.eventDate || isBeyondCutoff(fight.eventDate, now) || !inEra(fight.eventDate, eraStartYear)) continue;
-      if (!mostRecent || fight.eventDate.getTime() > mostRecent.eventDate!.getTime()) mostRecent = fight;
-    }
-    if (mostRecent && effectiveDivision(mostRecent.weightClass, division) !== division) return false;
-    return true;
+    return allFights.filter((x) => !isBeyondCutoff(x.eventDate, now) && inEra(x.eventDate, eraStartYear)).length >= 2;
   });
 
   // 3. Score each eligible fighter off their Elo + bounded adjustments.

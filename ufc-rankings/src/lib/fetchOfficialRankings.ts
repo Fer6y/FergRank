@@ -30,7 +30,7 @@ export async function fetchOfficialRankings(): Promise<OfficialRankingsMap> {
     return cachedRankings;
   }
 
-  const snapshot = readSnapshot();
+  const snapshot = readOfficialSnapshot();
   if (snapshot && Object.keys(snapshot).length > 0) {
     cachedRankings = snapshot;
     cacheTimestamp = now;
@@ -46,7 +46,7 @@ export async function fetchOfficialRankings(): Promise<OfficialRankingsMap> {
 // Read the committed rankings snapshot from disk. Returns null when the file is
 // absent/unreadable so the caller can fall back to the live fetch. Row order is
 // preserved (champion "C" then #1..#15), though the `rank` field is authoritative.
-function readSnapshot(): OfficialRankingsMap | null {
+export function readOfficialSnapshot(): OfficialRankingsMap | null {
   try {
     if (!fs.existsSync(SNAPSHOT_PATH)) return null;
     const raw = fs.readFileSync(SNAPSHOT_PATH, 'utf-8');

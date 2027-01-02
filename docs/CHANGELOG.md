@@ -12,6 +12,26 @@ below; leave them where they are — scripts diff against them.
 
 ## 2027-01-01
 
+- **SCORING: one home division per fighter, set by their latest fight.** Defect: the CSV division is
+  fixed when the file is built, so anyone who moved later was dropped from the old list (latest fight
+  elsewhere) and never joined the new one (class mismatch). **16 fighters** who belonged in a top 40
+  were on no list (Page, Santos, Pinas, Luque, V. Oliveira, Dolidze, Costa…), and two the UFC lists
+  twice (Pereira, Lopes) were ranked twice. New `homeDivision.ts`; it replaces the old
+  two-fights-in-division plus latest-fight test, adds no config key, and leaves every Elo unchanged.
+  **Evidence** (fighters with 3+ bouts who had just fought outside their settled division; how often
+  the rule named their next bout's division, 2010–18 n=188 / 2019–26 n=185): latest fight
+  **79.8% / 58.9%**, wait for two fights 18.6% / 41.1%, move on a win or after two 64.4% / 64.3%.
+  Latest fight beats waiting in both halves; the win rule beats it only in the recent half
+  (38 vs 48 discordant, not significant) and is more complex, so it was not taken. Known weak spot:
+  since 2019, 55% of fighters who LOST the first bout in a new division went straight back.
+  Impact: 16 in, 2 second listings out (LHW and FW #2), the rest of the exits ranked #37–40. Profiles,
+  search, prospects and prediction adjustments follow the same division. Golden master re-blessed.
+  Revert step 3 of `homeDivision.ts` if the CSV is ever rebuilt with each ingest.
+- **DATA FIX: two Dec 12 women's bouts carried `Women&#x27;s …` as their division**, introduced by this
+  day's own ingest: ufcstats now escapes apostrophes and the parser did not decode them. The bouts
+  counted as weight moves, so Shanelle Dyer fell off the strawweight list and Hill, Montague and
+  Cavalcanti were 3–4 Elo off. Parser decodes names, divisions and titles; the saved pages were
+  re-read offline and only those two rows changed. Test added to `gate.test.ts`.
 - **Ingest: December cards recovered; a second ufcstats markup change was losing them silently.** The
   first live run since the 2026-12-28 gate fix cleared the gate and downloaded every missed card, then
   reported success with zero new bouts: the bout rows now carry `data-href` (relative) where they had

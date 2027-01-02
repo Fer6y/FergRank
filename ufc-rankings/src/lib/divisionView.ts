@@ -36,7 +36,9 @@ export async function buildDivisionView(
     const ufcRank = officialNumber(o.rank);
     if (ufcRank == null) return [];
     const id = registry.resolve(o.name) ?? resolveNameToId(o.name, index);
-    return id && ours.has(id) ? [] : [{ ufcRank, name: o.name }];
+    if (id && ours.has(id)) return [];
+    const home = id ? data.fighterMap.get(id)?.weightClass : undefined;
+    return [{ ufcRank, name: o.name, listedIn: home && home !== rankings.division ? home : undefined }];
   });
 
   return { ...rankings, notInOurList };
